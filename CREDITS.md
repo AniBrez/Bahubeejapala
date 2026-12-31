@@ -1,0 +1,145 @@
+# Sources and credits
+
+Photographs are offline WebP copies resized for study. Some covers are cropped in the interface. Follow each file link for its original and copyright information. Photos retain their individual licenses. Share-alike adaptations retain the same license as their originals. The interface provides the credits again after each answer.
+
+## Maps, fonts and study material
+
+- [Turkey](https://github.com/theaiagent/turkiye_iller_geojson) uses data © OpenStreetMap contributors under the [ODbL](https://opendatacommons.org/licenses/odbl/1-0/).
+- [Philippines](https://github.com/faeldon/philippines-json-maps) by James Faeldon. See Atlas/assets/PH-license.txt.
+- [France](https://github.com/gregoiredavid/france-geojson) from IGN and INSEE via Grégoire David.
+- [US states](https://github.com/PublicaMundi/MappingAPI) via PublicaMundi.
+- [Russian regions](https://github.com/imsha/russia_geojson_regions_2021) via imsha, 2021.
+- [Indonesia](https://github.com/denyherianto/indonesia-geojson-topojson-maps-with-38-provinces) by denyherianto under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/). Simplified coordinates were projected and converted into local drawing paths.
+- DM Sans, SIL Open Font License, included in Atlas/assets/OFL.txt.
+- Learning text draws on the earlier Turkey deck, [Plonk It](https://www.plonkit.net/turkey), and RMRG guides for [Turkey](https://rmrg.me/turkey/), [the Philippines](https://rmrg.me/philippines/) and [Indonesia](https://rmrg.me/indonesia/). Teaching text is shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/).
+- Regional practice links refer to the [Learnable Meta catalogue](https://learnablemeta.com/docs/api). Bahubeejapala is an independent study app.
+- Additional references include [NANPA](https://www.nanpa.com/), [FHWA](https://www.fhwa.dot.gov/planning/national_highway_system/), [vehicle registration prefixes](https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Indonesia) and [Indonesian police notices](https://korlantas.polri.go.id/kode-pelat-nomor-kendaraan-3-provinsi-di-papua-berubah/). See Progress → Sources and credits for further references.
+
+## Images
+
+- FR-001 · [Mellionnec - panneau d'entrée bilingue.jpg](https://commons.wikimedia.org/wiki/File:Mellionnec_-_panneau_d'entr%C3%A9e_bilingue.jpg) · Skimel · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- FR-002 · [Houses in Petite Venise 1.jpg](https://commons.wikimedia.org/wiki/File:Houses_in_Petite_Venise_1.jpg) · Einaz80 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- FR-003 · [France Provence lavender fields.jpg](https://commons.wikimedia.org/wiki/File:France_Provence_lavender_fields.jpg) · Dmytro Ivashchenko · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- FR-004 · [Vineyard in St. Emilion, France.jpg](https://commons.wikimedia.org/wiki/File:Vineyard_in_St._Emilion%2C_France.jpg) · Bahugala · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+- FR-005 · [Lille — Maisons à l'entrée de la rue Jeanne d'Arc.jpg](https://commons.wikimedia.org/wiki/File:Lille_%E2%80%94_Maisons_%C3%A0_l'entr%C3%A9e_de_la_rue_Jeanne_d'Arc.jpg) · Jpcuvelier · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- FR-006 · [Street sign avenue de Tourville Paris.jpg](https://commons.wikimedia.org/wiki/File:Street_sign_avenue_de_Tourville_Paris.jpg) · Jastrow · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+- FR-007 · [Etretat beach and cliffs.JPG](https://commons.wikimedia.org/wiki/File:Etretat_beach_and_cliffs.JPG) · Demeester · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- FR-008 · [France Agen maison en brique.jpg](https://commons.wikimedia.org/wiki/File:France_Agen_maison_en_brique.jpg) · John Seb Barber from Leeds, UK · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+- FR-009 · [Eurotram Strasbourg Langstross tram A (2004).jpg](https://commons.wikimedia.org/wiki/File:Eurotram_Strasbourg_Langstross_tram_A_%282004%29.jpg) · C. Horwitz · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- FR-010 · [View of Clermont-Ferrand with its black cathedral.jpg](https://commons.wikimedia.org/wiki/File:View_of_Clermont-Ferrand_with_its_black_cathedral.jpg) · Thibdx · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- FR-011 · [Citadel and cliffs of Bonifacio.jpg](https://commons.wikimedia.org/wiki/File:Citadel_and_cliffs_of_Bonifacio.jpg) · Einaz80 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- FR-012 · [Château de la Loire - Chambord.jpg](https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_la_Loire_-_Chambord.jpg) · Capucine Jacquotte · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- ID-R11 · [Meuseujid Raya Baiturrahman, Aceh.jpg](https://commons.wikimedia.org/wiki/File:Meuseujid_Raya_Baiturrahman%2C_Aceh.jpg) · Si Gam · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- ID-R12 · [Lake Toba, North Sumatra (71).JPG](https://commons.wikimedia.org/wiki/File:Lake_Toba%2C_North_Sumatra_%2871%29.JPG) · Wagino 20100516 · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- ID-R13 · [Kantor Walikota Bukit Tinggi.jpg](https://commons.wikimedia.org/wiki/File:Kantor_Walikota_Bukit_Tinggi.jpg) · Official Website of National Library of Indonesia · Public domain
+- ID-R31 · [Bundaran Hotel Indonesia (2025) (cropped).jpg](https://commons.wikimedia.org/wiki/File:Bundaran_Hotel_Indonesia_%282025%29_%28cropped%29.jpg) · Medelam · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- ID-R32 · [Gedung Sate Oktober 2024 - Rahmatdenas (cropped).jpg](https://commons.wikimedia.org/wiki/File:Gedung_Sate_Oktober_2024_-_Rahmatdenas_%28cropped%29.jpg) · Rahmatdenas · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- ID-R33 · [Slamet & Serayu, Watu Meja,.jpg](https://commons.wikimedia.org/wiki/File:Slamet_%26_Serayu%2C_Watu_Meja%2C.jpg) · Tyo Satriany · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- ID-R34 · [Jogja - Tugu Monument (2025) - img 06.jpg](https://commons.wikimedia.org/wiki/File:Jogja_-_Tugu_Monument_%282025%29_-_img_06.jpg) · Chainwit. · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- ID-R35 · [Bromo-Semeru-Batok-Widodaren.jpg](https://commons.wikimedia.org/wiki/File:Bromo-Semeru-Batok-Widodaren.jpg) · Riza Nugraha · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+- ID-R51 · [Ubud Palace (2022).jpg](https://commons.wikimedia.org/wiki/File:Ubud_Palace_%282022%29.jpg) · Chainwit. · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- ID-R52 · [South Lombok.jpg](https://commons.wikimedia.org/wiki/File:South_Lombok.jpg) · Pixelated Pixels · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- ID-R53 · [FloresFishingBoat.jpg](https://commons.wikimedia.org/wiki/File:FloresFishingBoat.jpg) · Markofjohnson at English Wikipedia · Public domain
+- ID-R61 · [Equator Pontianak Monument.jpg](https://commons.wikimedia.org/wiki/File:Equator_Pontianak_Monument.jpg) · baka_neko_baka · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+- ID-R73 · [Ke'te' Kesu' 1.jpg](https://commons.wikimedia.org/wiki/File:Ke%27te%27_Kesu%27_1.jpg) · Jorge Franganillo · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+- ID-R81 · [Ambon.jpg](https://commons.wikimedia.org/wiki/File:Ambon.jpg) · OGS · [CC BY 2.5](https://creativecommons.org/licenses/by/2.5/)
+- ID-R91-A · [Jembatan Youtefa 2.jpg](https://commons.wikimedia.org/wiki/File:Jembatan_Youtefa_2.jpg) · Ministry of Public Works and Housing of Indonesia · Public domain
+- PH-001 · [Mayon Volcano 20240707.jpg](https://commons.wikimedia.org/wiki/File:Mayon_Volcano_20240707.jpg) · Juntivi · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- PH-002 · [Banaue Rice Terraces - Banaue, Ifugao.jpg](https://commons.wikimedia.org/wiki/File:Banaue_Rice_Terraces_-_Banaue%2C_Ifugao.jpg) · Ian B. Alvarez · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- PH-003 · [Bohol - Chocolate Hills.jpg](https://commons.wikimedia.org/wiki/File:Bohol_-_Chocolate_Hills.jpg) · Theglennpalacio · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- PH-004 · [Calle Crisologo in Vigan, Ilocos Sur Philippines.jpg](https://commons.wikimedia.org/wiki/File:Calle_Crisologo_in_Vigan%2C_Ilocos_Sur_Philippines.jpg) · Malousmagno · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- PH-005 · [Downtown Davao City.jpg](https://commons.wikimedia.org/wiki/File:Downtown_Davao_City.jpg) · Herbertkikoy · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- PH-006 · [Jeepney in Cebu City route 04L Lahug-JY-Ayala-SM January 2021.jpg](https://commons.wikimedia.org/wiki/File:Jeepney_in_Cebu_City_route_04L_Lahug-JY-Ayala-SM_January_2021.jpg) · Martin Michlmayr · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- PH-007 · [MRT-3 Train Taft Avenue 1.jpg](https://commons.wikimedia.org/wiki/File:MRT-3_Train_Taft_Avenue_1.jpg) · Mithril Cloud at English Wikipedia · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- PH-008 · [Zamboanga vinta boats along RT Lim Boulevard 07 (Zamboanga City; 10-06-2023).jpg](https://commons.wikimedia.org/wiki/File:Zamboanga_vinta_boats_along_RT_Lim_Boulevard_07_%28Zamboanga_City%3B_10-06-2023%29.jpg) · Patrickroque01 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- PH-009 · [Limestone island in Bacuit Bay, El Nido, Palawan, Philippines.jpg](https://commons.wikimedia.org/wiki/File:Limestone_island_in_Bacuit_Bay%2C_El_Nido%2C_Palawan%2C_Philippines.jpg) · Vyacheslav Argenberg · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- PH-010 · [Baguio skyline - residential villages (Baguio, Benguet)(2018-02-25).jpg](https://commons.wikimedia.org/wiki/File:Baguio_skyline_-_residential_villages_%28Baguio%2C_Benguet%29%282018-02-25%29.jpg) · Patrickroque01, English Wikipedia · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- PH-011 · [Batanes Chavayan Village.jpg](https://commons.wikimedia.org/wiki/File:Batanes_Chavayan_Village.jpg) · EMMAN A. FORONDA · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- PH-012 · [Bangui windmills.jpg](https://commons.wikimedia.org/wiki/File:Bangui_windmills.jpg) · Iandelgado · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- RU-001 · [VladivostokGoldenHorn.jpg](https://commons.wikimedia.org/wiki/File:VladivostokGoldenHorn.jpg) · Роберт Рэй · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- RU-002 · [Irkutsk, Russia (29053377641).jpg](https://commons.wikimedia.org/wiki/File:Irkutsk%2C_Russia_%2829053377641%29.jpg) · Sergio Tittarini from Shanghai, China · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+- RU-003 · [Petropavlovsk-Kamchatsky, Lake Kultuchnoye, city center.jpg](https://commons.wikimedia.org/wiki/File:Petropavlovsk-Kamchatsky%2C_Lake_Kultuchnoye%2C_city_center.jpg) · Nikita Zhuravlev · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- RU-004 · [Kazan Kulsharif.jpg](https://commons.wikimedia.org/wiki/File:Kazan_Kulsharif.jpg) · Ncnever · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/)
+- RU-005 · [Spb 06-2012 Griboedov Canal.jpg](https://commons.wikimedia.org/wiki/File:Spb_06-2012_Griboedov_Canal.jpg) · A.Savin · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- RU-006 · [Morskoi vokzal Sochi, Russia.jpg](https://commons.wikimedia.org/wiki/File:Morskoi_vokzal_Sochi%2C_Russia.jpg) · Жанетта Багаджиян · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- RU-007 · [Murmansk - view from hills.jpg](https://commons.wikimedia.org/wiki/File:Murmansk_-_view_from_hills.jpg) · Separation51 · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- RU-008 · [Moscow Kotelnicheskaya Embankment Building 2024-08 1724102898.jpg](https://commons.wikimedia.org/wiki/File:Moscow_Kotelnicheskaya_Embankment_Building_2024-08_1724102898.jpg) · Safa.daneshvar · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- RU-009 · [Mountains of dagestan.jpg](https://commons.wikimedia.org/wiki/File:Mountains_of_dagestan.jpg) · Vladislav Bychkov Petrovich · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- RU-010 · [Yakutsk flat 14-7 building on permafrost.jpg](https://commons.wikimedia.org/wiki/File:Yakutsk_flat_14-7_building_on_permafrost.jpg) · Zwiet150 · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+- RU-011 · [Novosibirsk Ob.jpg](https://commons.wikimedia.org/wiki/File:Novosibirsk_Ob.jpg) · User:Aladux · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- RU-012 · [Kaliningrad - Fishery Village view from water.jpg](https://commons.wikimedia.org/wiki/File:Kaliningrad_-_Fishery_Village_view_from_water.jpg) · Alexander Grebenkov · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+- TR-001 · [Rize Tea culture 4532.jpg](https://commons.wikimedia.org/wiki/File:Rize_Tea_culture_4532.jpg) · Dosseman · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- TR-002 · [Tanzimat St., Kadıköy.jpg](https://commons.wikimedia.org/wiki/File:Tanzimat_St.%2C_Kad%C4%B1k%C3%B6y.jpg) · Adem · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- TR-003 · [Tuz Gölü 2.jpg](https://commons.wikimedia.org/wiki/File:Tuz_G%C3%B6l%C3%BC_2.jpg) · Wokege · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- TR-004 · [Amasya river houses and tombs from SW (1993) 01a.jpg](https://commons.wikimedia.org/wiki/File:Amasya_river_houses_and_tombs_from_SW_%281993%29_01a.jpg) · Mark Landon · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- TR-005 · [Kale-Demre 26 09 2003 Demre Gewächshäuser.jpg](https://commons.wikimedia.org/wiki/File:Kale-Demre_26_09_2003_Demre_Gew%C3%A4chsh%C3%A4user.jpg) · Volker Höhfeld · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- TR-006 · [Iğdır'dan Kışın Ağrı Dağı'nın Görünümü.jpg](https://commons.wikimedia.org/wiki/File:I%C4%9Fd%C4%B1r'dan_K%C4%B1%C5%9F%C4%B1n_A%C4%9Fr%C4%B1_Da%C4%9F%C4%B1'n%C4%B1n_G%C3%B6r%C3%BCn%C3%BCm%C3%BC.jpg) · Sabri76 · Public domain
+- TR-007 · [Konya'da levha 20210310 150610 03.jpg](https://commons.wikimedia.org/wiki/File:Konya'da_levha_20210310_150610_03.jpg) · Satirdan kahraman · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- TR-008 · [Traditional Houses in Safranbolu - 2014.10 - panoramio.jpg](https://commons.wikimedia.org/wiki/File:Traditional_Houses_in_Safranbolu_-_2014.10_-_panoramio.jpg) · rheins · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+- TR-009 · [Gulf of Antalya and the Taurus Mountains from the cliffs - October 2025.jpg](https://commons.wikimedia.org/wiki/File:Gulf_of_Antalya_and_the_Taurus_Mountains_from_the_cliffs_-_October_2025.jpg) · Tetiana Stepanets · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- TR-010 · [Landscape with Outer Walls - Ani (Ancient Armenian Capital) - Near Kars - Turkey - 01 (5812409140).jpg](https://commons.wikimedia.org/wiki/File:Landscape_with_Outer_Walls_-_Ani_%28Ancient_Armenian_Capital%29_-_Near_Kars_-_Turkey_-_01_%285812409140%29.jpg) · Adam Jones from Kelowna, BC, Canada · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+- TR-011 · [Hazelnut orchard, Giresun 02.jpg](https://commons.wikimedia.org/wiki/File:Hazelnut_orchard%2C_Giresun_02.jpg) · Zeynel Cebeci · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- TR-012 · [Bosphorus Bridge in 2026.jpg](https://commons.wikimedia.org/wiki/File:Bosphorus_Bridge_in_2026.jpg) · Joseolgon · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- TR-013 · [Göreme Surroundings Fairy Chimneys.jpg](https://commons.wikimedia.org/wiki/File:G%C3%B6reme_Surroundings_Fairy_Chimneys.jpg) · OzzOnTheRoad · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- TR-014 · [TramEskişehir (2).jpg](https://commons.wikimedia.org/wiki/File:TramEski%C5%9Fehir_%282%29.jpg) · CeeGee · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- TR-015 · [Diyarbakır surları.jpg](https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_surlar%C4%B1.jpg) · İbrahimtrn00 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- TR-016 · [Uzungöl, Trabzon.jpg](https://commons.wikimedia.org/wiki/File:Uzung%C3%B6l%2C_Trabzon.jpg) · Ozbakanelwan · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- TR-017 · [Skyline of Ankara at golden hour - January 2023.jpg](https://commons.wikimedia.org/wiki/File:Skyline_of_Ankara_at_golden_hour_-_January_2023.jpg) · Tetiana Stepanets · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- TR-018 · [Süphan Dağı Süphan Mountain.jpg](https://commons.wikimedia.org/wiki/File:S%C3%BCphan_Da%C4%9F%C4%B1_S%C3%BCphan_Mountain.jpg) · Ecehanarslan · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- TR-019 · [İzmir Clock Tower 1.jpg](https://commons.wikimedia.org/wiki/File:%C4%B0zmir_Clock_Tower_1.jpg) · Dudva · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- TR-020 · [Urfa-Harran Ovası 25 09 1989 ohne GAP-Bewässerung.jpg](https://commons.wikimedia.org/wiki/File:Urfa-Harran_Ovas%C4%B1_25_09_1989_ohne_GAP-Bew%C3%A4sserung.jpg) · Volker Höhfeld · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- TR-021 · [Mount Erciyes from Kayseri 01.jpg](https://commons.wikimedia.org/wiki/File:Mount_Erciyes_from_Kayseri_01.jpg) · MirkoS18 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- TR-022 · [Mardin - View of town and nearby country 2364.jpg](https://commons.wikimedia.org/wiki/File:Mardin_-_View_of_town_and_nearby_country_2364.jpg) · Dosseman · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- TR-023 · [00 3385 Akdamar Island - Lake Van.jpg](https://commons.wikimedia.org/wiki/File:00_3385_Akdamar_Island_-_Lake_Van.jpg) · W. Bulach · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- TR-024 · [Street signs in Ankara 20220224 152010.jpg](https://commons.wikimedia.org/wiki/File:Street_signs_in_Ankara_20220224_152010.jpg) · Jelican9 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- TR-025 · [Pamukkale 1998 05.jpg](https://commons.wikimedia.org/wiki/File:Pamukkale_1998_05.jpg) · LBM1948 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- US-001 · [2022-06-13 USA, AZ, Saguaro DSC 5254 DxO.jpg](https://commons.wikimedia.org/wiki/File:2022-06-13_USA%2C_AZ%2C_Saguaro_DSC_5254_DxO.jpg) · Laurens R. Krol · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- US-002 · [Florida Keys - the Overseas Highway - Seven Mile Bridge on US Route 1 - panoramio (16).jpg](https://commons.wikimedia.org/wiki/File:Florida_Keys_-_the_Overseas_Highway_-_Seven_Mile_Bridge_on_US_Route_1_-_panoramio_%2816%29.jpg) · David Broad · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+- US-003 · [Media PA Keystone Marker.jpg](https://commons.wikimedia.org/wiki/File:Media_PA_Keystone_Marker.jpg) · Smallbones · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- US-004 · [Austin, Texas Skyline.jpg](https://commons.wikimedia.org/wiki/File:Austin%2C_Texas_Skyline.jpg) · Tony Webster · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+- US-005 · [Santa Fe adobe.jpg](https://commons.wikimedia.org/wiki/File:Santa_Fe_adobe.jpg) · karol m from arizona, USA · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+- US-006 · [Columbia River Gorge (2).jpg](https://commons.wikimedia.org/wiki/File:Columbia_River_Gorge_%282%29.jpg) · Eric Guinther (Marshman at en.wikipedia) · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- US-007 · [Seattle skyline from Kerry Park, Sept. 2015 (21418893286).jpg](https://commons.wikimedia.org/wiki/File:Seattle_skyline_from_Kerry_Park%2C_Sept._2015_%2821418893286%29.jpg) · SounderBruce from Seattle, United States · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+- US-008 · [Moab, Utah from Arches NP, Utah 8-25-12 (7993174735).jpg](https://commons.wikimedia.org/wiki/File:Moab%2C_Utah_from_Arches_NP%2C_Utah_8-25-12_%287993174735%29.jpg) · inkknife_2000 (7.5 million views +) · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+- US-009 · [Classic new orleans shotgun house.jpg](https://commons.wikimedia.org/wiki/File:Classic_new_orleans_shotgun_house.jpg) · Nicolás Boullosa · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+- US-010 · [Portland Head Light ME.jpg](https://commons.wikimedia.org/wiki/File:Portland_Head_Light_ME.jpg) · Cliff from I now live in Arlington, VA (Outside Washington DC), USA · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+- US-011 · [Taftsville Covered Bridge - Vermont 101605 086.jpg](https://commons.wikimedia.org/wiki/File:Taftsville_Covered_Bridge_-_Vermont_101605_086.jpg) · Dougtone · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+- US-012 · [Mountains of Rocky Mountain National Park.jpg](https://commons.wikimedia.org/wiki/File:Mountains_of_Rocky_Mountain_National_Park.jpg) · sbmeaper1 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- US-R01 · [Int65sRoad-Exit261AB-Int20ewInt59ns-TwoMiles (33269753202).jpg](https://commons.wikimedia.org/wiki/File:Int65sRoad-Exit261AB-Int20ewInt59ns-TwoMiles_%2833269753202%29.jpg) · formulanone from Huntsville, United States · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+- US-R02 · [SewardHwyMM97.jpg](https://commons.wikimedia.org/wiki/File:SewardHwyMM97.jpg) · Xnatedawgx · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- US-R05 · [Hawksbill Crag Trail 011.jpg](https://commons.wikimedia.org/wiki/File:Hawksbill_Crag_Trail_011.jpg) · Brandonrush · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- US-R06 · [Mugu Rock on California Route 1.jpg](https://commons.wikimedia.org/wiki/File:Mugu_Rock_on_California_Route_1.jpg) · Tim (Timothy) Pearce from Los Gatos, California, USA. Cropped and color-corrected prior to upload by Daniel Case · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
+- US-R09 · [Entering the Merritt Parkway in Greenwich.jpg](https://commons.wikimedia.org/wiki/File:Entering_the_Merritt_Parkway_in_Greenwich.jpg) · Mirandalovely · Public domain
+- US-R10 · [US 13 NB past Marl Pit Road.jpeg](https://commons.wikimedia.org/wiki/File:US_13_NB_past_Marl_Pit_Road.jpeg) · Dough4872 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- US-R13 · [US 19 US 41 GA 3 in Hampton, GA at the western terminus of GA 20.jpg](https://commons.wikimedia.org/wiki/File:US_19_US_41_GA_3_in_Hampton%2C_GA_at_the_western_terminus_of_GA_20.jpg) · Mccunicano · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- US-R15 · [Wailua Valley State Wayside.jpg](https://commons.wikimedia.org/wiki/File:Wailua_Valley_State_Wayside.jpg) · Boydsk2000 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- US-R16 · [USRoute95Mile419.9.jpg](https://commons.wikimedia.org/wiki/File:USRoute95Mile419.9.jpg) · T85cr1ft19m1n · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- US-R17 · [IL 53 NB past Romeo Road.jpeg](https://commons.wikimedia.org/wiki/File:IL_53_NB_past_Romeo_Road.jpeg) · Dough4872 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- US-R18 · [Perry Township, Indianapolis, IN, USA - panoramio (2).jpg](https://commons.wikimedia.org/wiki/File:Perry_Township%2C_Indianapolis%2C_IN%2C_USA_-_panoramio_%282%29.jpg) · Evan Nichols · [CC BY 3.0](https://creativecommons.org/licenses/by/3.0/)
+- US-R19 · [Lincoln Hwy PA140789.jpg](https://commons.wikimedia.org/wiki/File:Lincoln_Hwy_PA140789.jpg) · Chris Light · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- US-R20 · [US 54 400 Kansas.JPG](https://commons.wikimedia.org/wiki/File:US_54_400_Kansas.JPG) · GTSinc · Public domain
+- US-R21 · [Kentucky horse farm.JPEG](https://commons.wikimedia.org/wiki/File:Kentucky_horse_farm.JPEG) · Peter Fitzgerald · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/)
+- US-R24 · [2021-08-07 11 15 00 View east along U.S. Route 40 (National Pike) just after entering Strawn, Garrett County, Maryland from Addison Township, Somerset County, Pennsylvania.jpg](https://commons.wikimedia.org/wiki/File:2021-08-07_11_15_00_View_east_along_U.S._Route_40_%28National_Pike%29_just_after_entering_Strawn%2C_Garrett_County%2C_Maryland_from_Addison_Township%2C_Somerset_County%2C_Pennsylvania.jpg) · Famartin · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- US-R25 · [US 6 Provincetown MA.JPG](https://commons.wikimedia.org/wiki/File:US_6_Provincetown_MA.JPG) · Jlinko · Public domain
+- US-R26 · [CoveredTrailUS41.jpg](https://commons.wikimedia.org/wiki/File:CoveredTrailUS41.jpg) · Royalbroil · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- US-R27 · [Downtown Grand Marais from MN 61.JPG](https://commons.wikimedia.org/wiki/File:Downtown_Grand_Marais_from_MN_61.JPG) · E tac at English Wikipedia · Public domain
+- US-R28 · [ClarksdaleMS Crossroads.jpg](https://commons.wikimedia.org/wiki/File:ClarksdaleMS_Crossroads.jpg) · Joe Mazzola · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+- US-R29 · [US 60 in Mountain Grove, MO (facing west).jpg](https://commons.wikimedia.org/wiki/File:US_60_in_Mountain_Grove%2C_MO_%28facing_west%29.jpg) · Brandonrush · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- US-R30 · [US 2 in Essex.jpg](https://commons.wikimedia.org/wiki/File:US_2_in_Essex.jpg) · Adam Moss · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+- US-R31 · [Nebraska Sandhills NE97 Hooker County 3.JPG](https://commons.wikimedia.org/wiki/File:Nebraska_Sandhills_NE97_Hooker_County_3.JPG) · Ammodramus · Public domain
+- US-R32 · [Us route 50 nevada.jpg](https://commons.wikimedia.org/wiki/File:Us_route_50_nevada.jpg) · Regulator78 at English Wikipedia · Public domain
+- US-R33 · [US3LincolnNH.jpg](https://commons.wikimedia.org/wiki/File:US3LincolnNH.jpg) · Ken Gallager at en.wikipedia · Public domain
+- US-R34 · [US 9 NB past US 30.jpeg](https://commons.wikimedia.org/wiki/File:US_9_NB_past_US_30.jpeg) · Dough4872 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- US-R36 · [US 20 west of Alexander, NY.jpg](https://commons.wikimedia.org/wiki/File:US_20_west_of_Alexander%2C_NY.jpg) · Daniel Case · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- US-R37 · [Entering Nags Head, North Carolina, U.S. 64 (14467823683).jpg](https://commons.wikimedia.org/wiki/File:Entering_Nags_Head%2C_North_Carolina%2C_U.S._64_%2814467823683%29.jpg) · Ken Lund from Reno, Nevada, USA · [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0/)
+- US-R38 · [Hwy 2 ND.jpg](https://commons.wikimedia.org/wiki/File:Hwy_2_ND.jpg) · Masterhatch · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- US-R39 · [I-70 at US 33, Columbus, Ohio.jpg](https://commons.wikimedia.org/wiki/File:I-70_at_US_33%2C_Columbus%2C_Ohio.jpg) · Central Avenue · [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)
+- US-R40 · [Arcadia Round Barn (NRHP).jpg](https://commons.wikimedia.org/wiki/File:Arcadia_Round_Barn_%28NRHP%29.jpg) · DBinfo at en.wikipedia · Public domain
+- US-R44 · [US 1 North Kingstown RI.jpg](https://commons.wikimedia.org/wiki/File:US_1_North_Kingstown_RI.jpg) · Rai • me · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- US-R45 · [US 17 in the ACE Basin South Carolina.jpg](https://commons.wikimedia.org/wiki/File:US_17_in_the_ACE_Basin_South_Carolina.jpg) · Mist6820 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- US-R46 · [Badlands in South Dakota.jpg](https://commons.wikimedia.org/wiki/File:Badlands_in_South_Dakota.jpg) · National Park Service; Photographer: D. Luchsinger · Public domain
+- US-R47 · [US 70 Broadway WB past 1st Avenue.jpg](https://commons.wikimedia.org/wiki/File:US_70_Broadway_WB_past_1st_Avenue.jpg) · Dough4872 · [CC BY-SA 3.0](https://creativecommons.org/licenses/by-sa/3.0/)
+- US-R51 · [US 11 and US 19.jpg](https://commons.wikimedia.org/wiki/File:US_11_and_US_19.jpg) · JJBers · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+- US-R54 · [US 19 North of Hico WV Corridor L.jpg](https://commons.wikimedia.org/wiki/File:US_19_North_of_Hico_WV_Corridor_L.jpg) · ActivBowser9177 · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
+- US-R55 · [Interstate39NorthernWisconsinForest.jpg](https://commons.wikimedia.org/wiki/File:Interstate39NorthernWisconsinForest.jpg) · Royalbroil · [CC BY-SA 2.5](https://creativecommons.org/licenses/by-sa/2.5/)
+- US-R56 · [-mypubliclandsroadtrip 2016- On The Way To, Dubois Badlands Wilderness Study Area (28314432190).jpg](https://commons.wikimedia.org/wiki/File:-mypubliclandsroadtrip_2016-_On_The_Way_To%2C_Dubois_Badlands_Wilderness_Study_Area_%2828314432190%29.jpg) · mypubliclands · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
