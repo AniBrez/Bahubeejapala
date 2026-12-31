@@ -6,8 +6,8 @@ with ui() as p:
  ev=p.evaluate
  p.screenshot(path='home.png')
  print(ev('codes.map(c=>[c,deck(c).length,areas(c).length,deck(c).filter(x=>x.pic).length])'))
- assert ev("CARDS.length===360 && new Set(CARDS.map(c=>c.id)).size===360 && areas('US').length===50 && areas('ID').length===38")
- assert ev("areas('US').every(k=>['Area codes','Photos','Junctions'].every(f=>topic(deck('US'),f).some(c=>c.r.includes(k))))")
+ assert ev("CARDS.length===324 && new Set(CARDS.map(c=>c.id)).size===324 && areas('US').length===50 && areas('ID').length===38")
+ assert ev("areas('US').every(k=>stateNotes[k] && deck('US').some(c=>!c.extra&&c.r.length===1&&c.r.includes(k)))")
  for cc,n in [('ID',38),('US',50)]:
   ev("countryOpen('"+cc+"')")
   p.screenshot(path=cc+'page.png')
@@ -25,15 +25,15 @@ with ui() as p:
   ev("go('home')")
  p.locator('[aria-label=Settings]').tap()
  p.get_by_text('App updates').first.tap()
- for code,desc in [(2,'up to date'),(3,'Download 1.2.0'),(0,'verify')]:
-  p.route('https://raw.githubusercontent.com/**',lambda r:r.fulfill(status=200,json={'package':'app.atlas.field','versionCode':code,'versionName':'1.2.0' if code==3 else '1.1.0','sha256':'a'*64},headers={'Access-Control-Allow-Origin':'*'}))
+ for code,desc in [(3,'up to date'),(4,'Download 1.3.0'),(0,'verify')]:
+  p.route('https://raw.githubusercontent.com/**',lambda r:r.fulfill(status=200,json={'package':'app.atlas.field','versionCode':code,'versionName':'1.3.0' if code==4 else '1.2.0','sha256':'a'*64},headers={'Access-Control-Allow-Origin':'*'}))
   p.locator('.checkVersion').tap()
   p.locator(".checkVersion:enabled").wait_for()
   print(p.locator('#updateStatus').inner_text())
   assert desc in p.locator('#overlay').inner_text()
-  if code==3:p.screenshot(path='update.png')
+  if code==4:p.screenshot(path='update.png')
   p.unroute('https://raw.githubusercontent.com/**')
  ev("closeSheet();go('home')")
- for i,id in enumerate(['US-J20','ID-D91-B','ID-P13','US-R02','ID-R73']):
+ for i,id in enumerate(['US-cue-pole','ID-cue-trident','ID-cue-palm','US-R02','ID-R73']):
   ev('D.session=null;launch([byID["'+id+'"]],"Test")');p.screenshot(path='card'+str(i)+'.png')
  print(errors);assert not errors

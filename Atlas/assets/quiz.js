@@ -1,11 +1,11 @@
 'use strict';
 function daily(){
  const seed=Number(day().replaceAll('-',''));
- const a=codes.map((cc,i)=>{let pool=deck(cc).filter(c=>c.pic);return pool[(seed*13+7*i)%pool.length]});
+ const a=codes.map((cc,i)=>{let pool=deck(cc).filter(c=>c.pic&&c.common);return pool[(seed+7*i)%pool.length]});
  launch(a,'Daily challenge',true)
 }
-function startMix(){launch(CARDS,'Mixed practice')}
-function startDue(){launch(CARDS.filter(due),'Due for review')}
+function startMix(){launch(CARDS.filter(c=>!c.extra),'Mixed practice')}
+function startDue(){launch(CARDS.filter(c=>!c.extra&&due(c)),'Due for review')}
 function startTopic(f){launch(topic(CARDS,f),f==='Photos'?'Photo clues':f==='Diagrams'?'Regional clues':'Local codes')}
 function startCountry(){launch(topic(deck(country),filter),NAMES[country])}
 function queueRank(d){return due(d)?0:!seen(d)?1:2}
@@ -22,7 +22,11 @@ function launch(items,title,isDaily=false,full=false){
 function active(){return byID[session.ids[session.i]]}
 function prepare(){
  const c=active();session.pick=null;session.graded=false;session.hinted=false;session.reveal=false;
- let candidates=shuffle(deck(c.c).filter(d=>!d.r.some(k=>c.r.includes(k))));
+ buildOptions();D.session=session;save();go('quiz')
+}
+function buildOptions(){
+ const c=active();
+ let candidates=shuffle(deck(c.c).filter(d=>d.r.length===1&&!c.r.includes(d.r[0])));
  candidates.sort((a,b)=>Number(b.cat===c.cat)-Number(a.cat===c.cat));
  let used=new Set(c.r),choices=[c.id];
  // Keep guided markers apart on the initial phone-sized map.
@@ -35,11 +39,11 @@ function prepare(){
    used.add(k);choices.push(d.id)
   }
  }
- session.options=shuffle(choices);D.session=session;save();go('quiz')
+ session.shown=shuffle(c.r)[0];session.options=shuffle(choices)
 }
 function pause(){modal('Pause practice?',`<p>Your place and answers are saved on this device.</p>${btn('Keep going','closeSheet()')}<div class="space"></div>${btn('Save and exit',"go('home')",'secondary')}`)}
-function resume(){session=D.session;go('quiz')}
-function options(){return session.mode==='guided'||session.hinted?session.options.map(id=>byID[id]):[]}
+function resume(){session=D.session;if(!session.options){buildOptions();save()}go('quiz')}
+function options(){return session.mode==='guided'||session.hinted?session.options.map(id=>{let d=byID[id];return d===active()&&session.shown?{...d,r:[session.shown]}:d}):[]}
 function clueMedia(d){
  if(d.art)return `<div class="sign"><small>${d.cat.toUpperCase()}</small>${diagram(d)}<small>ILLUSTRATION</small></div>`;
  if(d.pic)return btn(img(d.pic,'scene')+'<span class="tag">'+d.cat+'</span><span class="zoom">'+icon('expand')+'</span>',`magnify('${d.id}')`,'photo');
@@ -58,12 +62,12 @@ function cardDetail(){
  let c=detail;app.innerHTML=`<div class="top">${round('back','Back','goBack()')}<h3>${NAMES[c.c]}</h3><span class="bookmark">${markButton(c.id)}</span></div>${clueMedia(c)}<h3 class="clue">${esc(c.q)}</h3>${feedback(c)}${mapMarkup(c.c)}${attribution(c)}${btn('Back to list','goBack()','secondary')}`;
  openMap(c.c,{targets:c.r})
 }
-function feedback(c){let extra=MAPS[c.c].r[c.r[0]].ru;return `<div class="answer"><h2>${esc(place(c))}</h2><div class="muted">${[extra,c.place].filter(Boolean).join(' · ')}</div><p class="txt">${esc(c.why)}</p></div>`}
+function feedback(c){let extra=MAPS[c.c].r[c.r[0]].ru;return `<div class="answer">${c.r.length>1?'<div class="eyebrow">Accepted areas</div><p class="areas">'+esc(place(c))+'</p>':'<h2>'+esc(place(c))+'</h2>'}<div class="muted">${[extra,c.place].filter(Boolean).join(' · ')}</div><p class="txt">${esc(c.why)}</p></div>`}
 function quiz(){
  const c=active(),a=options(),done=session.graded,last=session.results.at(-1);
  app.innerHTML=`<div class="top">${round('close','Pause','pause()')}<div class="row"><span class="flag">${flags[c.c]}</span><b>${NAMES[c.c]}</b></div><small>${session.i+1} / ${session.ids.length}</small><span class="bookmark">${markButton(c.id)}</span></div>
  ${meter(session.i+Number(done),session.ids.length)}${clueMedia(c)}<div class="clue strong">${!done&&c.pic&&session.caption==='hide'&&!session.reveal?btn('Reveal caption',"session.reveal=true;save();this.parentNode.textContent=active().q",'link'):esc(c.q)}</div>
- ${done?`<div class="between ${last.ok?'good':'bad'}"><b>${last.ok?'Correct':session.pick?'You chose '+regionName(c.c,session.pick):'Skipped'}</b><small>${last.ok?'+10 XP':'Review again'}</small></div>`:`<div class="between rubric"><b class="mini">Choose a ${unit[c.c]}</b>${btn(a.length?'Map help':'Show four choices',a.length?'guessHelp()':'hint()','link')}</div>`}
+ ${done?`<div class="between ${last.ok?'good':'bad'}"><b>${last.ok?'Correct':session.pick?'You chose '+regionName(c.c,session.pick):'Skipped'}</b><small>${last.ok?'+10 XP':'Review again'}</small></div>`:`<div class="between rubric"><b class="mini">${c.r.length>1?(a.length?'Choose a marked area':targetLabel(c)):"Choose a "+unit[c.c]}</b>${btn(a.length?'Map help':'Show four choices',a.length?'guessHelp()':'hint()','link')}</div>`}
  ${mapMarkup(c.c)}
  <section id="response"></section>`;
  openMap(c.c,{opts:a.map(d=>d.r[0]),pick:session.pick,targets:done?c.r:[],choose:done?null:selectRegion});
@@ -76,15 +80,14 @@ function hint(){session.hinted=true;session.pick=null;save();go('quiz',true)}
 function selectRegion(k){
  if(session.graded)return;
  if(options().length&&!options().some(x=>x.r[0]===k)){
-  if(!active().r.includes(k)||active().r.length===1){toast(regionName(active().c,k)+' · Select a marked area');return}
-  k=active().r[0]
+  toast(regionName(active().c,k)+' · Select a marked area');return
  }
  session.pick=k;save();currentMap.select(k);paintOptions();
  if($('.map.big'))$('.expand').click();
 }
 function paintOptions(){
  let c=active(),k=session.pick,a=options();
- $('#response').innerHTML=(a.length?`<div class="choices">${a.map((d,i)=>btn(`<span class="letter">${'ABCD'[i]}</span><span>${esc(regionName(c.c,d.r[0]))}<small>${esc(d.place)}</small></span>`,`selectRegion('${d.r[0]}')`,'choice '+(k===d.r[0]?'selected':''))).join('')}</div>`:`<div class="space"></div>${btn(icon('pin')+(k?regionName(c.c,k):'Select on map or search by name'),'placeList()','secondary')}<div class="space"></div>`)+`<div class="foot">${btn('Not sure','grade(true)','secondary')}${btn('Confirm guess '+icon('arrow'),'grade(false)','primary',!k)}</div>`
+ $('#response').innerHTML=(a.length?`<div class="choices">${a.map((d,i)=>btn(`<span class="letter">${'ABCD'[i]}</span><span>${esc(regionName(c.c,d.r[0]))}<small>${candidateNames(d,d.r[0])}</small></span>`,`selectRegion('${d.r[0]}')`,'choice '+((k===d.r[0]||d.id===c.id&&c.r.includes(k))?'selected':''))).join('')}</div>`:`<div class="space"></div>${btn(icon('pin')+(k?regionName(c.c,k):'Select on map or search by name'),'placeList()','secondary')}<div class="space"></div>`)+`<div class="foot">${btn('Not sure','grade(true)','secondary')}${btn('Confirm guess '+icon('arrow'),'grade(false)','primary',!k)}</div>`
 }
 function grade(skip){
  if(session.graded||!session.pick&&!skip)return;
@@ -121,7 +124,7 @@ function finish(){
 }
 function retry(){launch(session.results.filter(r=>!r.ok).map(r=>byID[r.id]),'Missed clues')}
 function stats(){
- let list=Object.values(D.progress),attempts=list.reduce((a,x)=>a+x.n,0),ok=list.reduce((a,x)=>a+x.correct,0),days=Array.from({length:7},(_,i)=>D.days[day(i-6)]?.n||0);
+ let list=CARDS.filter(seen),attempts=Object.values(D.days).reduce((a,x)=>a+x.n,0),ok=Object.values(D.days).reduce((a,x)=>a+x.correct,0),days=Array.from({length:7},(_,i)=>D.days[day(i-6)]?.n||0);
  let rank=['Scout','Explorer','Navigator','Cartographer','Guide'][[10,30,60,100,999].findIndex(t=>list.length<t)];
  app.innerHTML=`<div class="top"><h1>Progress</h1>${round('gear','Settings','settings()')}</div>
  <div class="panel"><span class="eyebrow">${rank} · ${ok*10} XP</span><h2 style="margin:7px 0">${list.length} of ${CARDS.length} clues studied</h2>${meter(list.length,CARDS.length)}
@@ -132,9 +135,10 @@ function stats(){
  ${collections()}${bar('redo','App updates','Check GitHub · '+VERSION,'updates()')}${btn('Sources and credits','about()','secondary')}`
 }
 function about(){
- modal('About Bahubeejapala',`<p>Version 1.1.0 · Personal study edition</p><p>Each correct guess earns 10 XP. Three consecutive correct answers master a clue. A miss or lucky guess schedules a review in ten minutes. Hard, Good and Easy increase intervals up to 180 days. This is a simple interval scheduler.</p><p>Map guesses are graded by area. Country boundaries are simplified for study. City names describe examples inside the highlighted area.</p>
+ modal('About Bahubeejapala',`<p>Version 1.2.0 · Personal study edition</p><p>Each correct guess earns 10 XP. Three consecutive correct answers master a clue. A miss or lucky guess schedules a review in ten minutes. Hard, Good and Easy increase intervals up to 180 days. This is a simple interval scheduler.</p><p>Map guesses are graded by area. Country boundaries are simplified for study. City names describe examples inside the highlighted area.</p>
  <details><summary>Photographs and guides</summary><p>Photographs are WebP reproductions from Wikimedia Commons. Open a clue for its creator and licence. Cover photos are cropped to fit. Text adapted from the Turkey study deck with guidance from <a href="https://www.plonkit.net/turkey">Plonk It</a> and <a href="https://rmrg.me/turkey/">RMRG</a>. Roadside exercises draw on the <a href="https://rmrg.me/philippines/">RMRG Philippines guide</a>. Teaching text shared under <a href="https://creativecommons.org/licenses/by-nc-sa/4.0/">CC BY-NC-SA 4.0</a>. Media retain their individual licences. Public map references from <a href="https://learnablemeta.com/docs/api">Learnable Meta</a> are linked inside each deck.</p>
  ${Object.entries(SOURCES).map(([id,v])=>'<div class="attributes">'+id+attribution(byID[id])+'</div>').join('')}</details>
- <details><summary>Maps and code references</summary>${[['Turkish utilities','https://www.tbb.gov.tr/en/affiliated-administration'],['EGO transport','https://www.ego.gov.tr/'],['US route shapes','https://www.routemarkers.com/'],['Texas farm roads','https://www.txdot.gov/manuals/itd/glo/f.html'],['Republic names','https://en.wikipedia.org/wiki/List_of_Russian_federal_subject_name_etymologies'],['Turkish provinces · © OpenStreetMap contributors / ODbL','https://github.com/theaiagent/turkiye_iller_geojson'],['Open Database Licence','https://opendatacommons.org/licenses/odbl/1-0/'],['Philippines · James Faeldon','https://github.com/faeldon/philippines-json-maps'],['French regions · IGN / INSEE via Grégoire David','https://github.com/gregoiredavid/france-geojson'],['US states · PublicaMundi','https://github.com/PublicaMundi/MappingAPI'],['Russia · imsha, 2021','https://github.com/imsha/russia_geojson_regions_2021'],['Russian plate codes','https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Russia'],['Turkish plate codes','https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Turkey'],['Philippine landlines','https://en.wikipedia.org/wiki/Telephone_numbers_in_the_Philippines'],['US area codes','https://www.nanpa.com/'],['French postal codes','https://www.data.gouv.fr/fr/datasets/base-officielle-des-codes-postaux/']].map(([t,url])=>`<a href="${url}">${t} ↗</a>`).join('')}</details><details><summary>US and Indonesia field guides</summary><p>Road pairs are study diagrams. Area codes indicate service areas and can travel with a phone. Indonesian plates show regional prefixes, with fictional numbers. Issuing regions can differ from province boundaries. Older plates in Papua may predate the new codes.</p><a href="https://www.fhwa.dot.gov/planning/national_highway_system/">FHWA highway network ↗</a><a href="https://www.nanpa.com/">NANPA area codes ↗</a><a href="https://rmrg.me/indonesia/">RMRG Indonesia ↗</a><a href="https://en.wikipedia.org/wiki/Vehicle_registration_plates_of_Indonesia">Indonesian registration prefixes ↗</a><a href="https://korlantas.polri.go.id/kode-pelat-nomor-kendaraan-3-provinsi-di-papua-berubah/">Korlantas Polri · Papua ↗</a><p>Indonesian boundaries from denyherianto, projected and simplified into paths for this app.</p><a href="https://github.com/denyherianto/indonesia-geojson-topojson-maps-with-38-provinces">Original dataset ↗</a><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 ↗</a></details><details><summary>Map and font licences</summary><p class="mini" style="white-space:pre-wrap">${esc(LEGAL)}</p></details>`)
+ <details><summary>Maps and code references</summary>${[['Turkish utilities','https://www.tbb.gov.tr/en/affiliated-administration'],['EGO transport','https://www.ego.gov.tr/'],['US route shapes','https://www.routemarkers.com/'],['Texas farm roads','https://www.txdot.gov/manuals/itd/glo/f.html'],['Republic names','https://en.wikipedia.org/wiki/List_of_Russian_federal_subject_name_etymologies'],['Turkish provinces · © OpenStreetMap contributors / ODbL','https://github.com/theaiagent/turkiye_iller_geojson'],['Open Database Licence','https://opendatacommons.org/licenses/odbl/1-0/'],['Philippines · James Faeldon','https://github.com/faeldon/philippines-json-maps'],['French regions · IGN / INSEE via Grégoire David','https://github.com/gregoiredavid/france-geojson'],['US states · PublicaMundi','https://github.com/PublicaMundi/MappingAPI'],['Russia · imsha, 2021','https://github.com/imsha/russia_geojson_regions_2021'],['Philippine landlines','https://en.wikipedia.org/wiki/Telephone_numbers_in_the_Philippines'],['US area codes','https://www.nanpa.com/'],['French postal codes','https://www.data.gouv.fr/fr/datasets/base-officielle-des-codes-postaux/']].map(([t,url])=>`<a href="${url}">${t} ↗</a>`).join('')}</details><details><summary>US and Indonesia field guides</summary><p>Common clues are a practical inspection order, without measured appearance rates. A multi-area exercise accepts the highlighted training regions. Natural features cross borders. The photo illustrates the clue and may come from just one of these areas.</p><a href="https://geo.magnusmagi.com/en/guide/united-states">MagiGeo · USA ↗</a><a href="https://geo.magnusmagi.com/en/guide/indonesia">MagiGeo · Indonesia ↗</a><a href="https://rmrg.me/indonesia/">RMRG · Indonesia ↗</a><a href="https://www.epa.gov/eco-research/ecoregions">EPA · Ecoregions ↗</a><p>Indonesian boundaries from denyherianto, projected and simplified into paths for this app.</p><a href="https://github.com/denyherianto/indonesia-geojson-topojson-maps-with-38-provinces">Original dataset ↗</a><a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0 ↗</a></details><details><summary>Map and font licences</summary><p class="mini" style="white-space:pre-wrap">${esc(LEGAL)}</p></details>`)
 }
+migrate();
 go('home');

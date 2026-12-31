@@ -1,8 +1,8 @@
 {
   "package": "app.atlas.field",
-  "versionCode": 2,
-  "versionName": "1.1.0",
-  "sha256": "91ae1d9be674adb9ced8297b0b5eb525c07bd52d62a45e2d97d13b1b351134f5",
-  "sizeBytes": 12302965,
-  "notes": "New US and Indonesia field guides, 50-state and 38-province challenges, and manual GitHub update checks."
+  "versionCode": 3,
+  "versionName": "1.2.0",
+  "sha256": "9d6da392d0d83a17705bb3c3dbb486fa14abaf580327d2cae9db17980d1ea8ed",
+  "sizeBytes": 11672212,
+  "notes": "Common clues for six countries, 50 US state checklists and new Indonesian road, roof and landscape clues. Removed junction and plate drills. Open map accepts multiple regions for shared clues."
 }

@@ -1,1 +1,1 @@
-New US and Indonesia field guides, 50-state and 38-province challenges, and manual GitHub update checks.
+Common clues for six countries, 50 US state checklists and new Indonesian road, roof and landscape clues. Removed junction and plate drills. Open map accepts multiple regions for shared clues.

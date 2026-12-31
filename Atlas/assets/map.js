@@ -28,7 +28,7 @@ function openMap(cc,{opts=[],targets=[],pick=null,choose=null,atlas=false}={}){
    ctx.fillStyle=fill;ctx.strokeStyle='#13252d';ctx.fill(rs[k].path,'evenodd');ctx.stroke(rs[k].path)
   }ctx.restore();
   labels=[];
-  let priority=[...new Set([...targets,pick,...(targets.length?[]:opts)].filter(k=>rs[k]))];
+  let priority=[...new Set([...(targets.length>3?[]:targets),pick,...(targets.length?[]:opts)].filter(k=>rs[k]))];
   const marks=priority.map(k=>xy(k)),reserve=marks.map(([a,b])=>[a-10,b-10,a+10,b+10]);
   reserve.push([w-42,0,w,119],[0,h-42,42,h]);
   function label(k,strong){
