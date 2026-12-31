@@ -1,8 +1,8 @@
 {
   "package": "app.atlas.field",
-  "versionCode": 3,
-  "versionName": "1.2.0",
-  "sha256": "9d6da392d0d83a17705bb3c3dbb486fa14abaf580327d2cae9db17980d1ea8ed",
-  "sizeBytes": 11672212,
-  "notes": "Common clues for six countries, 50 US state checklists and new Indonesian road, roof and landscape clues. Removed junction and plate drills. Open map accepts multiple regions for shared clues."
+  "versionCode": 4,
+  "versionName": "1.3.0",
+  "sha256": "21430bbc05b7caba199a0db54957b493bcd067c7279ceb1b11f25507f6c4d11b",
+  "sizeBytes": 12337178,
+  "notes": "Learn 33 Russian letters, match 21 republics to their capitals and locate 100 cities. Explore 73 Philippine and Indonesian roadside examples with pole diagrams, bridge markings and plant photos."
 }

@@ -141,3 +141,35 @@ Photographs are offline WebP copies resized for study. Some covers are cropped i
 - US-cue-neweng · [Town common - Shrewsbury, MA - DSC03887.jpg](https://commons.wikimedia.org/wiki/File:Town_common_-_Shrewsbury%2C_MA_-_DSC03887.jpg) · Daderot · [CC0](https://creativecommons.org/publicdomain/zero/1.0/)
 - US-cue-plains · [North Dakota Native Prairie.jpg](https://commons.wikimedia.org/wiki/File:North_Dakota_Native_Prairie.jpg) · USFWS Mountain-Prairie · [CC BY 2.0](https://creativecommons.org/licenses/by/2.0/)
 - US-cue-x · [Great-Smoky-Mountains Panorama.jpg](https://commons.wikimedia.org/wiki/File:Great-Smoky-Mountains_Panorama.jpg) · Tetra09 · [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0/)
+
+## Russian reading practice
+
+- [RussianLessons alphabet](https://www.russianlessons.net/lessons/lesson1_main.php), [GeoNames federal subjects and capitals](https://www.geonames.de/couru.html), [republics](https://en.wikipedia.org/wiki/Republics_of_Russia) and [cities by population](https://en.wikipedia.org/wiki/List_of_cities_and_towns_in_Russia_by_population). The app uses a simplified teaching key, so transliterations differ from formal systems.
+
+## Roadside guide
+
+The practice prompts and schematic drawings are study aids. The teaching material is shared under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). Maps and images retain their own terms.
+
+- Learnable Meta public map lists by [Oliver](https://learnablemeta.com/maps/678821e4ea6d67d630d365f8) and [Bandoeng](https://learnablemeta.com/maps/6730c7e71067595212e11a4d).
+- Real Meta Research Group, [Philippines](https://rmrg.me/philippines/), [Indonesia](https://rmrg.me/indonesia/), [Sumatra](https://rmrg.me/sumatra/), [Kalimantan](https://rmrg.me/kalimantan/) and [Sulawesi and Maluku](https://rmrg.me/sulawesi-maluku/). Cues were condensed, rewritten as questions and grouped by region.
+- MagiGeo visual guides to the [Philippines](https://geo.magnusmagi.com/en/guide/philippines) and [Indonesia](https://geo.magnusmagi.com/en/guide/indonesia), with further resources at Plonk It for the [Philippines](https://www.plonkit.net/philippines) and [Indonesia](https://www.plonkit.net/indonesia).
+- Philippine utility details cross-checked with Learnable Meta listings for [Bohol](https://metaguessr.io/en/meta/137957-bohol-thick-insulator-stem), [Eastern Samar](https://metaguessr.io/en/meta/129205-infrastructure-double-pancake-insulator), [Davao Occidental](https://metaguessr.io/en/meta/129208-infrastructure-quad-pancake-insulator) and [Panay and Guimaras](https://metaguessr.io/en/meta/135138-infrastructure-yellow-backboards).
+
+### Plant reference photos
+
+Wikimedia Commons photographs resized and converted to WebP. The existing oil palm photo also illustrates the plant for the Philippines. Some images come from outside the target area.
+
+- [Sugarcane field in Salem.jpg](https://commons.wikimedia.org/wiki/File:Sugarcane_field_in_Salem.jpg) · Thamizhpparithi Maari · CC BY-SA 4.0
+- [Pol pineappleshore.jpg](https://commons.wikimedia.org/wiki/File:Pol_pineappleshore.jpg) · Juneprudente · CC BY-SA 3.0
+- [Bananal REFON.jpg](https://commons.wikimedia.org/wiki/File:Bananal_REFON.jpg) · José Reynaldo da Fonseca · CC BY-SA 3.0
+- [ZeaMays.jpg](https://commons.wikimedia.org/wiki/File:ZeaMays.jpg) · Christian Fischer · CC BY-SA 3.0
+- [Tapped rubber tree.jpg](https://commons.wikimedia.org/wiki/File:Tapped_rubber_tree.jpg) · Irvin calicut · Public domain
+- [Citrus × microcarpa kz1.jpg](https://commons.wikimedia.org/wiki/File:Citrus_%C3%97_microcarpa_kz1.jpg) · Krzysztof Ziarnek, Kenraiz · CC BY-SA 4.0
+- [Starr 070215-4478 Falcataria moluccana.jpg](https://commons.wikimedia.org/wiki/File:Starr_070215-4478_Falcataria_moluccana.jpg) · Forest & Kim Starr · CC BY 3.0
+- [Senna alata.jpg](https://commons.wikimedia.org/wiki/File:Senna_alata.jpg) · Tauʻolunga · CC BY-SA 3.0
+- [Alocasia macrorrhizos1.jpg](https://commons.wikimedia.org/wiki/File:Alocasia_macrorrhizos1.jpg) · KENPEI · CC BY-SA 3.0
+- [Cassava cultivation in Kerala (cropped).jpg](https://commons.wikimedia.org/wiki/File:Cassava_cultivation_in_Kerala_%28cropped%29.jpg) · Gannu03 · CC BY-SA 4.0
+- [Nilambur Teak Plantation 0666.jpg](https://commons.wikimedia.org/wiki/File:Nilambur_Teak_Plantation_0666.jpg) · Vengolis · CC BY-SA 4.0
+- [Matadecacao.jpg](https://commons.wikimedia.org/wiki/File:Matadecacao.jpg) · Luisovalles · CC BY 3.0
+- [Palymyra in Tamil Nadu.jpg](https://commons.wikimedia.org/wiki/File:Palymyra_in_Tamil_Nadu.jpg) · Lokeswaran Kaliyappan · CC BY-SA 4.0
+- [Aren pinna 070612 042 stgd.jpg](https://commons.wikimedia.org/wiki/File:Aren_pinna_070612_042_stgd.jpg) · W.A. Djatmiko ( Wie146 ) · CC BY-SA 3.0

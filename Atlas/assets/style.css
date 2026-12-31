@@ -54,3 +54,31 @@
 .signalrow .grow{min-width:0}
 .signalrow small{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 .range{color:var(--l);font-size:12px}.common .primary{margin-bottom:8px}
+
+/* Reading desk and roadside references */
+.letters{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px;margin:14px 0}
+.letters button{background:var(--p);border:1px solid var(--b);padding:11px 0;display:flex;flex-direction:column;gap:4px;border-radius:15px}
+.letters button.learned{border-color:#47745c}
+.letters strong{font:700 24px/1.2 system-ui,sans-serif}
+.letters small{color:var(--l);font-size:12px}
+.academy .panel p,.reading .answer h3{margin:11px 0 8px}
+.academy .grow,.readDone .grow,.reading .choice span,.answer,.rusign,.readsign{min-width:0;overflow-wrap:anywhere}
+.academy .panel .mini{margin-bottom:0}
+.readsign,.rusign{border-radius:15px;padding:22px 13px;background:linear-gradient(142deg,#285886,#173e63);display:grid;place-content:center;text-align:center;min-height:138px;box-shadow:inset 0 0 0 4px #234e7b,inset 0 0 0 6px #e4f1ffcc;color:white;font:700 clamp(20px,6.3vw,30px)/1.27 system-ui,sans-serif}
+.rusign{min-height:72px;max-width:min(80vw,505px);padding:13px 14px;font-size:clamp(17px,5vw,24px)}
+.readsign{margin:18px 0 16px}
+.readsign strong{min-width:0;overflow-wrap:anywhere}
+.readsign small{font:700 12px DM,sans-serif;color:#b9dcff;letter-spacing:1px;margin-bottom:10px;text-transform:uppercase}
+.bigtype{font-size:clamp(26px,10vw,47px);min-height:186px}
+.readchoices{display:grid;gap:9px;grid-template-columns:minmax(0,1fr);margin-bottom:14px}
+.readchoices.compact{grid-template-columns:repeat(2,minmax(0,1fr))}
+.readchoices .choice{font-size:15px;min-height:55px;line-height:1.3;padding:10px;gap:9px}
+.compact .choice{font-size:17px;min-height:68px}
+.readchoices .choice:disabled{opacity:.57}
+.readchoices .choice.selected,.readchoices .choice.fail{opacity:1}
+.choice.fail{background:#392523;color:#ffb6a4;border-color:#e08173}
+.reading .answer p{margin:8px 0}
+.reading .answer{padding:13px 15px;background:var(--p);border-radius:16px}
+.reading .answer h3{margin:6px 0}
+.roads .focusbox{margin:8px 0}
+@media(max-width:355px){.roads .tabs button,.academy .tabs button{font-size:12px;padding-inline:3px}.letters small{font-size:11px}.compact .choice{font-size:15px}.readchoices .choice{padding:8px}}

@@ -73,9 +73,9 @@ function openMap(cc,{opts=[],targets=[],pick=null,choose=null,atlas=false}={}){
   let k=near&&near[0]< (opts.length?15:10)?near[1]:opts.includes(label)?label:null;
   if(!k&&!opts.length){
    // A very small region can occupy less than one CSS pixel at the initial scale.
-   k=ids.filter(id=>rs[id].a*s*s<20).map(id=>{
+   k=ids.filter(id=>rs[id].a*s*s<42).map(id=>{
      const [cx,cy]=xy(id);return [Math.hypot(cx-a,cy-b),id]
-   }).sort((p,q)=>p[0]-q[0]).find(e=>e[0]<1.2)?.[1]
+   }).sort((p,q)=>p[0]-q[0]).find(e=>e[0]<(rs[e[1]].a*s*s<20?1.2:.8))?.[1]
   }
   if(!k){ctx.save();ctx.resetTransform();k=ids.slice().reverse().find(k=>ctx.isPointInPath(rs[k].path,(a-x)/s,(b-y)/s,'evenodd'));ctx.restore()}
   if(!k)k=label;

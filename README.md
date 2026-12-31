@@ -1,6 +1,6 @@
 # Bahubeejapala
 
-An Android geography trainer with six offline decks, 324 map-based flashcards and 124 photographs. Previously called Waymark.
+An Android geography trainer with six offline decks, 494 map-based flashcards and 138 photographs. Previously called Waymark.
 
 [Download the signed APK](https://github.com/AniBrez/Bahubeejapala/raw/refs/heads/main/Bahubeejapala.apk) · [Version and checksum](version.json) · [Source credits](CREDITS.md)
 
@@ -10,17 +10,35 @@ Open the APK on Android with a current System WebView. If Waymark is installed, 
 
 From version 1.1.0 onward, open **Settings → App updates → Check for updates**. The app retrieves version.json over HTTPS from this repository only when requested. If the version code is higher, it offers a download from the fixed GitHub repository. Android checks the signing identity at installation. The app does not silently install packages. The checksum is displayed for manual comparison. Study history stays in WebView local storage. There is no account, analytics service or background polling.
 
+## New in 1.3.0
+
+Open **Read Cyrillic** from Today or Russia. Tap any of the 33 letter pairs for a memory tip and an example. Quiz in either direction. Latin readings use an English-friendly spelling key, with marks for soft and hard signs. Map names such as Moscow appear alongside readings such as Moskva. The map covers the 21 republics in the internationally recognized borders of Russia.
+
+- **Republics** includes a second quiz matching a republic in Cyrillic to its capital in Cyrillic. The solution shows both Latin readings.
+- **Cities** starts with the 16 biggest cities. Switch to the 21 republic capitals or the full collection of 100 cities across 83 federal subjects. These sets overlap.
+- **Locate on the map** uses the standard regional scoring. Choose the federal subject containing the city. The 121 new Russian map cards are optional and stay out of mixed visual sessions.
+- Reading and map rounds save separately. Change the session size to **All** to work through a whole set. Reading rounds prioritise misses and unseen items, award daily credit and allow retries.
+
+Open **Roadside guide** from Today, the Philippines or Indonesia. Switch between countries to compare the same topic. Tap a row to inspect a clue and see the accepted areas. The guide combines 49 new clues and 24 earlier examples.
+
+| Deck | Poles | Rails and road edges | Crops | Terrain and vegetation |
+|---|---:|---:|---:|---:|
+| Philippines | 9 | 9 | 7 | 9 |
+| Indonesia | 12 | 12 | 9 | 6 |
+
+A star marks a common clue. Plant reference photos show identifying features and can come from other countries. Use the caption for the regional question. Hardware illustrations simplify real equipment and paint patterns. Road maintenance, harvests and seasons can change a scene.
+
 ## Practice
 
-Open **Common clues** on Today or inside any country. Each list gives a short inspection order with tappable examples, an explanation and a map. There are 69 examples in the six lists. These are curated priorities for ordinary street scenes. The app does not claim to measure how often they appear in a particular map pool.
+Open **Common clues** on Today or inside any country. Each list gives a short inspection order with tappable examples, an explanation and a map. There are 87 examples in the six lists. These are curated priorities for ordinary street scenes. The app does not claim to measure how often they appear in a particular map pool.
 
 | Deck | Cards | Examples |
 |---|---:|---|
 | United States | 135 | Roadside reflectors, utility pole bands, road paint, route marker shapes, crops and regional building styles |
-| Indonesia | 92 | Roof materials, road posts, pole crossarms, crops, village terminology and local banners |
+| Indonesia | 118 | Roof materials, road posts, pole crossarms, crops, village terminology and local banners |
 | Turkey | 30 | Agricultural patterns, urban signs and municipal services |
-| Philippines | 25 | Roadside blocks, agriculture and public transport |
-| Russia | 17 | Building details, language and terrain |
+| Philippines | 48 | Pole tops, insulators, guardrails, terrain, plantations and public transport |
+| Russia | 138 | 21 republics, 100 cities, building details, language and terrain |
 | Metropolitan France | 25 | Wall materials, town signs and local languages |
 
 - **Visual** is the default country practice filter. Phone and postal codes, and the Indonesian district-name drills, remain available through their own filters. Mixed practice excludes those optional drills.
@@ -33,6 +51,8 @@ Open **Common clues** on Today or inside any country. Each list gives a short in
 
 Open Atlas/assets/index.html locally in a current browser to preview the interface. Plain JavaScript, CSS and canvas handle the interface and maps. The Android wrapper lives in Atlas/smali. Its local asset location preserves upgrade continuity.
 
+- russian.js supplies the alphabet, reading key, cities and republics. academy.js handles the reading quizzes.
+- roads.js contains regional practice data and plant credits. hardware.js draws pole and barrier illustrations and displays the roadside guide.
 - app.js handles navigation, settings, collections and progress.
 - quiz.js handles sessions, reviews, explanations and statistics.
 - field.js handles state and province guides, nationwide challenges and updates.
@@ -52,6 +72,7 @@ python3 maptest.py
 python3 allmap.py
 python3 release-test.py
 python3 regress.py
+python3 study-test.py
 ```
 
 These are browser tests. Also test real APK installation, resuming a previous session, internet access and Android back navigation on a device before distribution.

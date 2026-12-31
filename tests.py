@@ -48,6 +48,6 @@ with ui() as p:
  assert ev("view==='library' && query==='Rize'")
  print('Daily, bookmarks, pause, reload, settings, filter, open map, hint, skip, retry, stats, credits, library passed.')
  report=ev("""()=>{let issues=[]; D.mode='guided';D.count=999;launch(CARDS,'Test');while(view==='quiz'){let c=active();if(options().length!==4||document.documentElement.scrollWidth>innerWidth)issues.push(c.id);selectRegion(session.shown||c.r[0]);grade(false);if(!session.results.at(-1).ok)issues.push(c.id);advance(2)}return [session.results.length,issues]}""")
- print(report);assert report==[324,[]]
+ print(report);assert report==[494,[]]
  print(ev("""()=>{let cv=document.createElement('canvas').getContext('2d');return codes.map(cc=>[cc,Object.entries(MAPS[cc].r).filter(([id,r])=>!cv.isPointInPath(r.path,r.x,r.y,'evenodd')).map(([id,r])=>r.n)])}"""))
  assert not errors

@@ -9,12 +9,12 @@ const quick={
  ],
  ID:[
  ['Shopfronts and posters','Look for Kab. before a regency, or Jabar, Jatim, Sulsel and similar province abbreviations. Multiple addresses beat a passing vehicle.'],
- ['Roofs and street edges','Compare curved red tiles with corrugated sheets. Scan several roof ends for upturned tips, slotted gables, shrines and offerings.'],
+ ['Bridge details','Compare the solid end block, rail colour and roadside posts. Look for a crown, diagonal bands or two red stripes.'],['Roofs and street edges','Compare curved red tiles with corrugated sheets. Scan several roof ends for upturned tips, slotted gables, shrines and offerings.'],
  ['Crops and moisture','Distinguish rows of oil palms from tall coconut trees, clipped tea from flooded rice, and dry eastern hills from wet plantation belts.'],
  ['Village names and poles','Look for repeated Ci, Wono, Huta or Way names. Check the upper crossarms on several plain distribution poles.']
  ],
  TR:[['Terrain and crops','Compare the wet tea and hazelnut slopes of the Black Sea with dry interior fields and Mediterranean greenhouse clusters.'],['Street and utility signs','Read the municipal abbreviation on a bus, water cover or works sign. Look for the same text more than once.']],
- PH:[['Road edges','Watch for repeated concrete block colors, then check elevation and vegetation.'],['Transport and relief','Read route lettering on jeepneys and compare densely built mountain slopes with lower agricultural valleys.']],
+ PH:[['Poles and meters','Check the shaft for grooves or an open lattice. Look for yellow panels behind electricity meters.'],['Plantations','Compare low pineapple rosettes, broad banana leaves and upright cane. Look for a whole field.'],['Road edges','Watch for repeated concrete block colors, then check elevation and vegetation.'],['Transport and relief','Read route lettering on jeepneys and compare densely built mountain slopes with lower agricultural valleys.']],
  RU:[['Housing and terrain','Inspect window surrounds, building foundations and how much tree cover the hills support.'],['Local language','A second script or distinctive letters beside Russian can narrow the republic. Calibrate it with the landscape.']],
  FR:[['Street plates and language','Check for a second local name on town signs, street plate colors and district numbering.'],['Walls and roofs','Compare red brick, light stone and timber framing across several buildings. Look at the slope of their roofs as well.']]
 };
