@@ -32,7 +32,7 @@ function shuffle(list){let a=[...list];for(let i=a.length-1;i>0;i--){let j=Math.
 function streak(){let n=0,i=D.days[day()]?0:-1;while(D.days[day(i--)]?.n)n++;return n}
 let view='home',country='TR',atlasCountry='TR',atlasPick='',filter='All',timer,session=null,detail=null,backView='home',prior='',query='',lastScroll=0;
 function toast(t){let el=$('#toast');el.textContent=t;el.hidden=false;clearTimeout(timer);timer=setTimeout(()=>el.hidden=true,2000)}
-function closeSheet(){overlay.hidden=true;overlay.innerHTML='';document.body.style.overflow=''}
+function closeSheet(){overlay.style.background='';overlay.hidden=true;overlay.innerHTML='';document.body.style.overflow=''}
 function modal(title,body){overlay.innerHTML=`<section class="sheet"><div class="top"><h2>${title}</h2>${round('close','Close','closeSheet()')}</div>${body}</section>`;overlay.hidden=false;document.body.style.overflow='hidden'}
 overlay.onclick=e=>{if(e.target===overlay)closeSheet()};
 function round(ic,aria,action,on=false){return `<button class="round ${on?'green':''}" aria-label="${aria}" onclick="${action}">${icon(ic,on)}</button>`}
@@ -43,17 +43,19 @@ function heading(t,more=''){return `<div class="section"><h2>${t}</h2>${more}</d
 function bar(ic,t,sub,action,disabled=false){return btn(`<span class="sym">${icon(ic)}</span><span class="grow">${t}<small>${sub}</small></span>${icon('chev')}`,action,'barrow',disabled)}
 function tabs(labels,active,func){return `<div class="tabs">${Object.entries(labels).map(([k,t])=>btn(t,func+"('"+k+"')",active==k?'active':'')).join('')}</div>`}
 function drawNav(){
- nav.hidden=['quiz','finish','detail','reading','readDone','locate','phDone'].includes(view);
+ nav.hidden=['quiz','finish','detail','reading','readDone','locate','phDone','streetRound','streetStudy'].includes(view);
  nav.innerHTML=[['home','Today','home'],['decks','Decks','layers'],['atlas','Map','map'],['stats','Progress','stats']].map(([k,t,ic])=>btn(icon(ic)+t,"go('"+k+"')",view===k||k==='decks'&&view==='country'?'on':'')).join('')
 }
 function go(k,keep=false){
  closeSheet();mapObserver?.disconnect();view=k;app.className=k==='country'?'deckPage':k==='stats'?'statsPage':k==='guide'?'guidePage':k;drawNav();
  if(!keep)window.scrollTo(0,0);
- ({home,decks,country:countryPage,quiz,finish,stats,atlas,detail:cardDetail,library,guide,common,roads,academy,reading,readDone,provinces,phAtlas,locate,phDone,pairQuiz,vnGuide})[k]();
+ ({home,decks,country:countryPage,quiz,finish,stats,atlas,detail:cardDetail,library,guide,common,roads,academy,reading,readDone,provinces,phAtlas,locate,phDone,pairQuiz,vnGuide,streetHub,streetRound,streetStudy:streetRound})[k]();
 }
 function goBack(){
  if(!overlay.hidden){if(overlay.querySelector('.map.big')){overlay.querySelector('.expand').click();return}closeSheet();return}
  if($('.map.big')){$('.expand').click();return}
+ if(view==='streetRound'||view==='streetStudy'){svRoundExit();return}
+ if(view==='streetHub'){svExit();return}
  if(view==='provinces'){go(phFrom);return}
  if(['phAtlas','locate','phDone'].includes(view)){go('provinces');return}
  if(view==='quiz'){pause();return}
@@ -81,6 +83,7 @@ function home(){
  <section class="hero">${img('p1')}<div class="eyebrow">${paused?'Resume session':done?'Free practice':'Daily challenge'}</div><h1>${paused?esc(paused.title):done?'Mixed practice':'Seven countries'}</h1><p>${paused?('Round '+(paused.i+1)+' of '+paused.ids.length):done?'Daily score '+done.score+' / '+(done.total||5)+'  ·  Keep exploring':'Seven clues. One map guess per country.'}</p>
  ${btn((paused?'Continue':done?'Practice now':'Start challenge')+icon('arrow'),paused?'resume()':done?"startMix()":"daily()")}</section>
  <div class="goal"><div class="between"><b>Daily goal</b><small>${n} / ${D.goal} guesses</small></div>${meter(n,D.goal)}</div>
+ ${streetEntry()}
  ${bar('focus','Common clues','What to look for first in each country',"showCommon('US')")}
  ${bar('redo',dueN?'Review '+dueN+' due':'Quick practice',dueN?'Refresh clues before they fade':'Visual practice across all seven decks',dueN?'startDue()':'startMix()')}
  ${vnEntry()}${phEntry()}${lessonEntry('RU')}${bar('layers','Roadside guide','Philippines & Indonesia · Poles, rails and crops',"openRoads('PH')")}
@@ -98,7 +101,7 @@ function countryPage(){
  let a=deck(country),n=a.filter(seen).length,pool=topic(a,filter);
  app.innerHTML=`${headerBar(NAMES[country])}<div class="hero">${img(covers[country])}<span class="eyebrow">${flags[country]}  ${a.length} clues</span><h1>${NAMES[country]}</h1><p>${n} studied · ${a.filter(due).length} due · ${a.filter(master).length} mastered</p>
  ${btn('Start practice '+icon('arrow'),'startCountry()', 'primary',!pool.length)}</div>
- ${country==='VN'?vnEntry():''}${modeTabs()}${lessonEntry(country)}${bar('focus','Common clues','First checks and '+commonCards(country).length+' examples','showCommon(country)')}${guideEntry(country)}${bar('map','Explore the map',Object.keys(MAPS[country].r).length+' mapped areas','openAtlas()')}
+ ${['PH','ID','VN'].includes(country)?streetEntry(country):''}${country==='VN'?vnEntry():''}${modeTabs()}${lessonEntry(country)}${bar('focus','Common clues','First checks and '+commonCards(country).length+' examples','showCommon(country)')}${guideEntry(country)}${bar('map','Explore the map',Object.keys(MAPS[country].r).length+' mapped areas','openAtlas()')}
  <details class="panel"><summary>Learnable Meta practice maps</summary><p class="txt">Community maps open in your browser.</p>${LINKS[country].map(([id,t])=>`<p><a href="https://learnablemeta.com/maps/${id}">${t} ↗</a></p>`).join('')}</details>
  <p class="mini muted">Visual practice skips number drills and district memorization. Select a topic below to study it separately.</p>${heading('Clue library','<small>'+pool.length+' clues</small>')}${pills(['Visual','Common','Photos',...(a.some(c=>c.sign)?['Codes']:[]),'All','Due',...new Set(a.map(d=>d.cat))])}${pool.length?btn('Practice '+filter.toLowerCase(),'startCountry()','secondary'):''}${cardRows(pool)}`
 }
@@ -112,7 +115,7 @@ function markButton(id){return round('save','Bookmark',`bookmark('${id}')`,D.sav
 function modeTabs(){return tabs({guided:'Four choices',open:'Open map'},D.mode,'modeChange')}
 function modeChange(k){D.mode=k;save();if(!overlay.hidden)settings();else go(view,true)}
 function option(k,v){D[k]=+v;save();settings()}
-function settings(){modal('Practice settings',`${bar('redo','App updates','Bahubeejapala Maps '+VERSION+' · GitHub','updates()')}<h3>Map mode</h3>${modeTabs()}<p class="txt">${D.mode==='guided'?'Tap a marked area or choose one of four place names.':'Choose any area on the country map. Search by name for small regions.'} Changes apply to the next session.</p><div class="line"></div><h3>Photo captions</h3>${tabs({show:'Show caption',hide:'Photo first'},D.caption,'setCaption')}<h3>Session size</h3>${tabs({5:'5',10:'10',20:'20',999:'All'},D.count,'setCount')}<h3>Daily goal</h3>${tabs({5:'5',10:'10',15:'15',25:'25'},D.goal,'setGoal')}<p class="txt">This device keeps your progress offline. Removing the app clears your data.</p>${bar('info','About & credits','Sources and review schedule','about()')}${btn('Done','closeSheet();go(view,true)')}`)}
+function settings(){modal('Practice settings',`${bar('redo','App updates','Bahubeejapala Maps '+VERSION+' · GitHub','updates()')}${bar('focus','Street View',streetReady()?'Manage key and test connection':'Set up your API key','svSettings()')}${streetLinks}<h3>Map mode</h3>${modeTabs()}<p class="txt">${D.mode==='guided'?'Tap a marked area or choose one of four place names.':'Choose any area on the country map. Search by name for small regions.'} Changes apply to the next session.</p><div class="line"></div><h3>Photo captions</h3>${tabs({show:'Show caption',hide:'Photo first'},D.caption,'setCaption')}<h3>Session size</h3>${tabs({5:'5',10:'10',20:'20',999:'All'},D.count,'setCount')}<h3>Daily goal</h3>${tabs({5:'5',10:'10',15:'15',25:'25'},D.goal,'setGoal')}<p class="txt">This device keeps your progress offline. Removing the app clears your data.</p>${bar('info','About & credits','Sources and review schedule','about()')}${btn('Done','closeSheet();go(view,true)')}`)}
 function setCaption(v){D.caption=v;save();settings()}
 function setCount(v){option('count',v)}function setGoal(v){option('goal',v)}
 function regionColor(cc,k){

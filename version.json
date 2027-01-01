@@ -1,8 +1,8 @@
 {
   "package": "app.atlas.provinces",
-  "versionCode": 7,
-  "versionName": "1.5.0",
-  "sha256": "a12f24c8501ce9644e365c03ee30384ca0e68943bbe5b59561e0e2e2ff5d592e",
-  "sizeBytes": 12530263,
-  "notes": "Vietnam joins the seven-country challenge. Explore 34 current areas, practise older place names on a blank map, compare pole shapes and look up towns, fixed lines and vehicle registration prefixes."
+  "versionCode": 8,
+  "versionName": "1.6.0",
+  "sha256": "65e873ba3e397ad75321319cc2b141b780ab16d555de969a6c0f062d4593e1bf",
+  "sizeBytes": 12546771,
+  "notes": "Street View pole practice for Indonesia, the Philippines and Vietnam. Add your own Street View Static API key in Settings to try 28 real viewpoints, road and close-up angles, and 12 comparisons. Offline quizzes remain available."
 }

@@ -1,1 +1,1 @@
-Vietnam joins the seven-country challenge. Explore 34 current areas, practise older place names on a blank map, compare pole shapes and look up towns, fixed lines and vehicle registration prefixes.
+Street View pole practice for Indonesia, the Philippines and Vietnam. Add your own Street View Static API key in Settings to try 28 real viewpoints, road and close-up angles, and 12 comparisons. Offline quizzes remain available.

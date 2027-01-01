@@ -30,7 +30,7 @@ const poleCard=(cc,id)=>byID[cc+'-road-'+id];
 let poleRun;
 function poleMenu(){
  const ph=roadCC==='PH';
- return bar('focus','Spot the difference','10 visual pairs · '+NAMES[roadCC],"startPairs()")+
+ return streetEntry(roadCC)+bar('focus','Spot the difference','10 visual pairs · '+NAMES[roadCC],"startPairs()")+
  `<details class="panel poleKey"><summary>How to read a pole</summary><p class="txt">${ph?'Start with the shaft. Look through it for open steel, then check for a solid recess. Move to the meter backing and any readable letters. Finally count the links or ceramic rings.':'Find a straight run of ordinary poles. Compare the arm lengths on either side of the shaft. Then count pins and inspect the shape directly below the arm.'}</p>
  <div class="polePair">${(ph?[['mesh','Open steel'],['slot','Solid groove'],['cylinder','Four ridges'],['quad','Four plates']]:[['centred','Equal arms'],['even','Equal · shifted pins'],['offset','Unequal · two braces'],['frame','Open frame']]).map(([a,t])=>'<div>'+infraGraphic({cat:'Poles',art:a})+'<small>'+t+'</small></div>').join('')}</div>
  <p class="txt">${ph?'An eight-sided metal shaft or single insulator on a side extension can help identify the Philippines. Both have little value for choosing a province.':'Round concrete or black steel shafts with red and white paint help identify Indonesia. Use the fittings and local signage to narrow the island.'}</p></details>`
@@ -50,7 +50,7 @@ function pairQuiz(){
  app.innerHTML=header+`<div class="between"><span class="eyebrow">${NAMES[s.cc]} · Poles</span><small>${s.i+1} / ${n}</small></div>${meter(s.i+Number(done),n)}<h2 class="pairQ">${q}</h2><div class="polePair">
  ${(side?[no,yes]:[yes,no]).map((a,i)=>btn((s.cc==='VN'?vnDraw({art:a,vnKind:'visual',cat:'Poles'}):infraGraphic({cat:'Poles',art:a}))+'<b>'+('AB'[i])+(done?(i===side?' ✓':pick===i?' ×':''):'')+'</b>','pickPair('+i+')',done?(i===side?'right':pick===i?'wrong':''):'',done)).join('')}</div>
  ${done?`<div class="phOutcome"><b class="${pick===side?'green':'bad'}">${pick===side?'Correct':'Answer · '+'AB'[side]} · ${card.place}</b><p class="phTip">${explain}</p></div>
- ${btn((s.i+1===n?'See results':'Next pair')+icon('arrow'),"poleRun.i++;go('pairQuiz')")}${mapMarkup(s.cc)}`:'<p class="phHint">Tap the matching illustration.</p>'}`;
+ ${btn((s.i+1===n?'See results':'Next pair')+icon('arrow'),"poleRun.i++;go('pairQuiz')")}${svRelated(card)}${mapMarkup(s.cc)}`:'<p class="phHint">Tap the matching illustration.</p>'}`;
  if(done)openMap(s.cc,{targets:card.r})
 }
 function pickPair(i){

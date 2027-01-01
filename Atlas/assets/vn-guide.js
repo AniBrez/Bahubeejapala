@@ -34,7 +34,7 @@ function vnGuide(){
   $('#vnInput').value=vnQuery;vnFind(vnQuery);return
  }
  if(vnPage==='Drills'){
-  app.innerHTML=intro+bar('focus','Spot the difference','10 side-by-side pole comparisons','vnPair()')+
+  app.innerHTML=intro+streetEntry('VN')+bar('focus','Spot the difference','10 side-by-side pole comparisons','vnPair()')+
    heading('Name → blank map')+'<p class="txt">Find the modern outline without labels. A full round covers every name once. Quick rounds use your session size.</p>'+
    ['now','old'].map(t=>`<div class="panel vnRound"><b>${vnLabels[t]}</b><small>${vnPool(t).filter(seen).length} / ${vnPool(t).length} seen</small><div class="duo">${btn('Quick round',"vnSet('"+t+"')",'secondary')}${btn('All '+vnPool(t).length,"vnSet('"+t+"',true)")}</div></div>`).join('')+
    heading('Guess from a clue')+modeTabs()+[...vnTopics,'town','phone','plate'].map(t=>bar('pin',vnLabels[t]||t,vnPool(t).length+' clues · '+vnPool(t).filter(seen).length+' seen',"vnSet('"+t+"')")).join('');return

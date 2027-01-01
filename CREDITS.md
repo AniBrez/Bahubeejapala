@@ -2,6 +2,10 @@
 
 Photographs are offline WebP copies resized for study. Some covers are cropped in the interface. Follow each file link for its original and copyright information. Photos retain their individual licenses. Share-alike adaptations retain the same license as their originals. The interface provides the credits again after each answer.
 
+## Street View practice
+
+Google Maps provides the on-demand images with credits in each frame. No Google imagery is included in this repository. The trainer uses panorama identifiers and manually selected camera parameters. Locations were selected from example links in the Plonk It guides to [Indonesia](https://www.plonkit.net/indonesia), [the Philippines](https://www.plonkit.net/philippines) and [Vietnam](https://www.plonkit.net/vietnam). Thanks to the Plonk It contributors. Their guide material and the adapted study collection in scenes.js are licensed under [CC BY-NC-SA 4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/). The exercise prompts, notes and adjusted framing are new. The imagery itself is subject to [Google’s terms](STREET-VIEW.md).
+
 ## Maps, fonts and study material
 
 ### Vietnam

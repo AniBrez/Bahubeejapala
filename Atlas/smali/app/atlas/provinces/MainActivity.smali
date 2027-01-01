@@ -26,6 +26,13 @@
     invoke-virtual {v1,v2}, Landroid/webkit/WebSettings;->setBlockNetworkLoads(Z)V
     invoke-virtual {v1,v2}, Landroid/webkit/WebSettings;->setAllowFileAccess(Z)V
     invoke-virtual {v1,v2}, Landroid/webkit/WebSettings;->setAllowContentAccess(Z)V
+    invoke-virtual {v1,v2}, Landroid/webkit/WebSettings;->setAllowUniversalAccessFromFileURLs(Z)V
+    invoke-virtual {v1,v2}, Landroid/webkit/WebSettings;->setAllowFileAccessFromFileURLs(Z)V
+    new-instance v1, Lapp/atlas/provinces/StreetClient;
+    invoke-direct {v1,p0}, Lapp/atlas/provinces/StreetClient;-><init>(Landroid/content/Context;)V
+    invoke-virtual {v0,v1}, Landroid/webkit/WebView;->setWebViewClient(Landroid/webkit/WebViewClient;)V
+    const-string v2, "Street"
+    invoke-virtual {v0,v1,v2}, Landroid/webkit/WebView;->addJavascriptInterface(Ljava/lang/Object;Ljava/lang/String;)V
     invoke-virtual {p0,v0}, Landroid/app/Activity;->setContentView(Landroid/view/View;)V
     const-string v1, "file:///android_asset/index.html"
     invoke-virtual {v0,v1}, Landroid/webkit/WebView;->loadUrl(Ljava/lang/String;)V

@@ -134,3 +134,38 @@
 .quiz.vnQuiz .sign{gap:6px;padding:12px}
 .quiz.vnQuiz .sign .symbol{height:110px}
 .quiz.vnQuiz .sign small{font-size:10px}
+
+/* Street View is a separate, photo-only exercise. */
+.svLead{padding:20px;border:1px solid #35505a;background:linear-gradient(135deg,#213e43,#18242b);border-radius:20px;margin:4px 0 16px}
+.svLead h1{margin:7px 0}.svLead p{font-size:15px;line-height:1.5;color:#dbe8ea}
+.svLead .secondary,#svTest{margin-top:12px}
+.svUsage{display:block;margin:14px 0;font-variant-numeric:tabular-nums}
+.svLegal,.svExternal{display:block;line-height:1.55;font-size:14px;margin:14px 0}
+.sheet .svLegal a{display:inline-block;margin:0}
+.svCode{user-select:text;-webkit-user-select:text;font:13px/1.65 monospace;overflow-wrap:anywhere}
+.svFrame{margin:0;width:100%;min-width:0;background:#11191d;border:1px solid #344247;padding:4px;border-radius:6px}
+.svBox{display:flex;justify-content:center;align-items:center;background:#1c292f;color:#c1d2d8;width:100%;aspect-ratio:4/3;text-align:center;font-size:14px}
+.svBox div{padding:6px}.svBox p{margin:4px}
+.svBox img{width:100%;height:100%;object-fit:contain;display:block}
+.svFrame figcaption{display:flex;align-items:center;justify-content:space-between;gap:4px;font-size:13px;padding:9px 6px 6px;color:#e4ebee}
+.svFrame figcaption a{margin:0;font-weight:bold;font-size:13px}
+.svBrand{font-family:Arial,sans-serif;font-size:14px;letter-spacing:normal;font-weight:500;color:white}
+.svGroup{display:grid;gap:10px;grid-template-columns:minmax(0,1fr)}
+.svPair{grid-template-columns:repeat(2,minmax(0,1fr))}
+.svPair figcaption{flex-wrap:wrap}
+.svPair .svBrand{width:100%;padding-bottom:4px}
+.svPair .svBox{font-size:12px}
+.svNote{margin:14px 0;padding:15px 16px;background:var(--p);border-radius:16px}
+.svNote h3{margin:8px 0}.svNote p{margin-bottom:8px}
+.svNote summary{color:var(--l);padding:8px 0;cursor:pointer}
+.svChoices{display:grid;gap:7px}
+#svResponse{margin:12px 0}
+#svResponse .svRight,#svResponse .svWrong{opacity:1}
+#svResponse .svRight{color:var(--l);border-color:var(--l);background:#24372a}
+#svResponse .svWrong{color:#ffab91;border-color:#ffab91}
+.streetHub .tabs button{font-size:12px}
+.streetHub .tabs button:first-child{flex:.45}
+.streetHub .listbtn .grow{padding-left:5px}
+.svExternal,.svLegal a,.svFrame a{color:#b7f775}
+@media(max-width:364px){.streetHub .tabs{gap:1px}.streetHub .tabs button{font-size:11px}.svPair{gap:5px}.svPair figcaption{padding:7px 2px}.svPair figcaption a,.svPair figcaption span:not(.svBrand){font-size:11px}}
+.svPair.svStack{grid-template-columns:minmax(0,1fr)}

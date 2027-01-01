@@ -61,7 +61,7 @@ function magnify(id){
 }
 function cardDetail(){
  app.classList.toggle('vnQuiz',detail.c==='VN');
- let c=detail;app.innerHTML=`<div class="top">${round('back','Back','goBack()')}<h3>${NAMES[c.c]}</h3><span class="bookmark">${markButton(c.id)}</span></div>${clueMedia(c)}<h3 class="clue">${esc(c.q)}</h3>${feedback(c)}${mapMarkup(c.c)}${attribution(c)}${btn('Back to list','goBack()','secondary')}`;
+ let c=detail;app.innerHTML=`<div class="top">${round('back','Back','goBack()')}<h3>${NAMES[c.c]}</h3><span class="bookmark">${markButton(c.id)}</span></div>${clueMedia(c)}<h3 class="clue">${esc(c.q)}</h3>${feedback(c)}${svRelated(c)}${mapMarkup(c.c)}${attribution(c)}${btn('Back to list','goBack()','secondary')}`;
  openMap(c.c,{targets:c.r})
 }
 function feedback(c){
@@ -77,7 +77,7 @@ function quiz(){
  <section id="response"></section>`;
  openMap(c.c,{blind:!!c.blind&&!done,opts:a.map(d=>d.r[0]),pick:session.pick,targets:done?c.r:[],choose:done?null:selectRegion});
  if(done){
-  $('#response').innerHTML=feedback(c)+(last.ok?`<b class="mini">How well did you know it?</b><div class="ratings">${['Guessed','Hard','Good','Easy'].map((t,i)=>btn(t+'<small>'+period(interval(i))+'</small>',`advance(${i})`,'',session.hinted&&i>1)).join('')}</div>`+(session.hinted?'<small>Hint used · review sooner</small>':''):btn((session.i+1===session.ids.length?'See results':'Next clue')+icon('arrow'),'advance(0)'))+attribution(c)
+  $('#response').innerHTML=feedback(c)+(last.ok?`<b class="mini">How well did you know it?</b><div class="ratings">${['Guessed','Hard','Good','Easy'].map((t,i)=>btn(t+'<small>'+period(interval(i))+'</small>',`advance(${i})`,'',session.hinted&&i>1)).join('')}</div>`+(session.hinted?'<small>Hint used · review sooner</small>':''):btn((session.i+1===session.ids.length?'See results':'Next clue')+icon('arrow'),'advance(0)'))+attribution(c)+svRelated(c)
  }else paintOptions();
 }
 function guessHelp(){modal('Choose a place','<p>Tap the map or a named choice, then confirm. Pinch or use + and − to zoom. The arrows expand the map.</p><p>Markers label areas. You score for the correct area, regardless of how close you are to the photo. A clue on a shared lake can accept either shore.</p>')}
@@ -143,7 +143,7 @@ function stats(){
  ${collections()}${bar('redo','App updates','Check GitHub · '+VERSION,'updates()')}${btn('Sources and credits','about()','secondary')}`
 }
 function about(){
- modal('About Bahubeejapala Maps',`<p>Version 1.5.0 · Personal study edition</p><p>Each correct guess earns 10 XP. Three consecutive correct answers master a clue. A miss or lucky guess schedules a review in ten minutes. Hard, Good and Easy increase intervals up to 180 days. This is a simple interval scheduler.</p><p>Map guesses are graded by area. Country boundaries are simplified for study. City names describe examples inside the highlighted area.</p>
+ modal('About Bahubeejapala Maps',`<p>Version 1.6.0 · Personal study edition</p><p>Each correct guess earns 10 XP. Three consecutive correct answers master a clue. A miss or lucky guess schedules a review in ten minutes. Hard, Good and Easy increase intervals up to 180 days. This is a simple interval scheduler.</p><p>Map guesses are graded by area. Country boundaries are simplified for study. City names describe examples inside the highlighted area.</p>
  <details><summary>Vietnam</summary><p>Scoring uses the 34 areas following the 2025 reorganisation. Older landlines reflect signage and are not a current dialling directory. Registration prefixes describe issuing areas. The map omits remote islands.</p>
  <a href="https://github.com/lamngockhuong/vietnam-3d-map">Lam Ngoc Khuong · MIT map and merger data ↗</a><a href="https://vietnam.travel/things-to-do/vietnam%E2%80%99s-new-provincial-system-34-names-you-should-know/">Vietnam Tourism · provincial map ↗</a>
  <a href="https://www.plonkit.net/vietnam">Plonk It · Vietnam ↗</a><a href="https://metaguessr.io/en/country/VN">MetaGuessr · Vietnam ↗</a><a href="https://learnablemeta.com/maps/68b7ff05f53f81ad9c215845">Learnable Meta · trausi ↗</a>

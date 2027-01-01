@@ -4,6 +4,16 @@ An Android geography trainer with seven offline decks, 816 map-based flashcards 
 
 [Download the signed APK](https://github.com/AniBrez/Bahubeejapala/raw/refs/heads/maps/Bahubeejapala.apk) · [Version and checksum](version.json) · [Source credits](CREDITS.md)
 
+[Terms of use](STREET-VIEW.md#terms-of-use) · [Privacy](STREET-VIEW.md#privacy)
+
+## Street View in 1.6.0
+
+Open **Settings → Street View**. Save a personal Google Maps Platform key for Street View Static API, then tap **Test with one image**. Use a dedicated key with API restrictions, billing enabled and a project quota. For Android app restrictions the release package is `app.atlas.provinces` and the SHA-1 certificate fingerprint is `29:30:87:35:4B:28:C1:9A:C4:4D:5B:A4:32:6F:BF:3B:3A:4F:3E:93`. Test your key on the device. Keep private credentials out of the repository.
+
+**Today → Street View poles** includes ten Indonesian, eight Philippine and ten Vietnamese viewpoints and twelve comparison questions. A study card starts with the detail. Region practice opens with a wide shot and asks where that specific photo was taken. Retry misses from the result screen. In a comparison, enlarge both photos to inspect fine detail without another request. Each new angle or resumed photo requires a new image. Explore opens Google Maps without passing the key. The offline exercises remain available without a key.
+
+The in-app limit is 250 image attempts per device per local day, including tests and retries. The count can reset if app data is cleared. Cloud quotas are separate. No Street View images ship in the APK. The browser preview supports links and offline content. The native Android bridge is required for key storage and in-app photographs.
+
 ## Install and update
 
 Open the signed APK on Android and choose **Update** to retain your Maps 1.4.x progress. From Maps 1.4.1 onward you can also use **Settings → App updates → Check for updates**. The updater reads version.json from this branch and links to the signed APK here.
@@ -91,6 +101,7 @@ python3 regress.py
 python3 study-test.py
 python3 province-test.py
 python3 vietnam-test.py
+python3 street-test.py
 ```
 
 These are browser tests. Also test real APK installation, resuming a previous session, internet access and Android back navigation on a device before distribution.
