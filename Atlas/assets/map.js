@@ -25,14 +25,14 @@ function openMap(cc,{opts=[],targets=[],pick=null,choose=null,atlas=false,blind=
   if(provinces){ctx.fillStyle='#49545a';ctx.fill(m.shade,'evenodd')}
   for(const k of ids){
    let fill=atlas?regionColor(cc,k):'#385361';
-   if(provinces)fill='#70a8b8';
+   if(provinces||blind)fill='#70a8b8';
    if(opts.includes(k)&&!targets.length)fill='#578799';
    if(k===pick)fill=targets.length?'#da765d':'#efac62';
    if(targets.includes(k))fill='#94d765';
    ctx.fillStyle=fill;ctx.strokeStyle=provinces?'#10252e':'#13252d';ctx.fill(rs[k].path,'evenodd');ctx.stroke(rs[k].path)
   }ctx.restore();
   labels=[];
-  if(provinces){
+  if(provinces||blind){
    // Preserve a visible tap target on tiny islands at country scale.
    for(let id of ids)if(rs[id].a*s*s<40){
     let [u,v]=xy(id);ctx.beginPath();ctx.arc(u,v,2.35,0,Math.PI*2);
@@ -86,8 +86,8 @@ function openMap(cc,{opts=[],targets=[],pick=null,choose=null,atlas=false,blind=
   if(!choose)return;
   const near=[...new Set([...opts,pick].filter(k=>rs[k]))].map(k=>{const [u,v]=xy(k);return [Math.hypot(a-u,b-v),k]}).sort((p,q)=>p[0]-q[0])[0];
   let label=labels.find(([l,t,r,h])=>a>=l&&a<=r&&b>=t&&b<=h)?.[4];
-  let k=!provinces&&near&&near[0]< (opts.length?15:10)?near[1]:opts.includes(label)?label:null;
-  if(!provinces&&!k&&!opts.length){
+  let k=!blind&&!provinces&&near&&near[0]< (opts.length?15:10)?near[1]:opts.includes(label)?label:null;
+  if(!blind&&!provinces&&!k&&!opts.length){
    // A very small region can occupy less than one CSS pixel at the initial scale.
    k=ids.filter(id=>rs[id].a*s*s<42).map(id=>{
      const [cx,cy]=xy(id);return [Math.hypot(cx-a,cy-b),id]

@@ -1,7 +1,7 @@
 'use strict';
 function daily(){
  const seed=Number(day().replaceAll('-',''));
- const a=codes.map((cc,i)=>{let pool=deck(cc).filter(c=>c.pic&&c.common&&!c.specimen);return pool[(seed+7*i)%pool.length]});
+ const a=codes.map((cc,i)=>{let pool=deck(cc).filter(c=>c.common&&!c.specimen&&(c.pic||cc==='VN'&&c.art));return pool[(seed+7*i)%pool.length]});
  launch(a,'Daily challenge',true)
 }
 function startMix(){launch(CARDS.filter(c=>!c.extra),'Mixed practice')}
@@ -43,7 +43,7 @@ function buildOptions(){
 }
 function pause(){modal('Pause practice?',`<p>Your place and answers are saved on this device.</p>${btn('Keep going','closeSheet()')}<div class="space"></div>${btn('Save and exit',"go('home')",'secondary')}`)}
 function resume(){session=D.session;if(!session.options){buildOptions();save()}go('quiz')}
-function options(){return session.mode==='guided'||session.hinted?session.options.map(id=>{let d=byID[id];return d===active()&&session.shown?{...d,r:[session.shown]}:d}):[]}
+function options(){if(active().blind)return [];return session.mode==='guided'||session.hinted?session.options.map(id=>{let d=byID[id];return d===active()&&session.shown?{...d,r:[session.shown]}:d}):[]}
 function clueMedia(d){
  if(d.art)return `<div class="sign"><small>${d.cat.toUpperCase()}</small>${diagram(d)}<small>ILLUSTRATION</small></div>`;
  if(d.pic)return btn(img(d.pic,'scene')+'<span class="tag">'+(d.specimen?"Plant reference":d.cat)+'</span><span class="zoom">'+icon('expand')+'</span>',`magnify('${d.id}')`,'photo');
@@ -60,6 +60,7 @@ function magnify(id){
  let c=byID[id];overlay.innerHTML=`<div class="full"><img onclick="this.parentNode.classList.toggle('zoomed')" src="photos/${c.pic}.webp" alt="Clue photo">${round('close','Close','closeSheet()')}${view==='quiz'&&!session.graded?'<div class="attributes">Tap photo to zoom · Credits after answering</div>':attribution(c)}</div>`;overlay.hidden=false;document.body.style.overflow='hidden'
 }
 function cardDetail(){
+ app.classList.toggle('vnQuiz',detail.c==='VN');
  let c=detail;app.innerHTML=`<div class="top">${round('back','Back','goBack()')}<h3>${NAMES[c.c]}</h3><span class="bookmark">${markButton(c.id)}</span></div>${clueMedia(c)}<h3 class="clue">${esc(c.q)}</h3>${feedback(c)}${mapMarkup(c.c)}${attribution(c)}${btn('Back to list','goBack()','secondary')}`;
  openMap(c.c,{targets:c.r})
 }
@@ -68,12 +69,13 @@ function feedback(c){
  let extra=MAPS[c.c].r[c.r[0]].ru;return `<div class="answer">${c.r.length>1?'<div class="eyebrow">Accepted areas</div><p class="areas">'+esc(place(c))+'</p>':'<h2>'+esc(place(c))+'</h2>'}<div class="muted">${[extra,c.place].filter(Boolean).join(' · ')}</div><p class="txt">${esc(c.why)}</p>${c.specimen?'<small>Plant reference only. The photograph may be from another country.</small>':''}</div>`}
 function quiz(){
  const c=active(),a=options(),done=session.graded,last=session.results.at(-1);
+ app.classList.toggle('vnQuiz',c.c==='VN');app.classList.toggle('vnBlind',!!c.blind&&!done);
  app.innerHTML=`<div class="top">${round('close','Pause','pause()')}<div class="row"><span class="flag">${flags[c.c]}</span><b>${NAMES[c.c]}</b></div><small>${session.i+1} / ${session.ids.length}</small><span class="bookmark">${markButton(c.id)}</span></div>
  ${meter(session.i+Number(done),session.ids.length)}${clueMedia(c)}<div class="clue strong">${!done&&c.pic&&session.caption==='hide'&&!session.reveal?btn('Reveal caption',"session.reveal=true;save();this.parentNode.textContent=active().q",'link'):esc(c.q)}</div>
- ${done?`<div class="between ${last.ok?'good':'bad'}"><b>${last.ok?'Correct':session.pick?'You chose '+regionName(c.c,session.pick):'Skipped'}</b><small>${last.ok?'+10 XP':'Review again'}</small></div>`:`<div class="between rubric"><b class="mini">${c.r.length>1?(a.length?'Choose a marked area':targetLabel(c)):"Choose a "+unit[c.c]}</b>${btn(a.length?'Map help':'Show four choices',a.length?'guessHelp()':'hint()','link')}</div>`}
+ ${done?`<div class="between ${last.ok?'good':'bad'}"><b>${last.ok?'Correct':session.pick?'You chose '+regionName(c.c,session.pick):'Skipped'}</b><small>${last.ok?'+10 XP':'Review again'}</small></div>`:`<div class="between rubric"><b class="mini">${c.r.length>1?(a.length?'Choose a marked area':targetLabel(c)):"Choose a "+unit[c.c]}</b>${c.blind?'<small>Pinch to zoom</small>':btn(a.length?'Map help':'Show four choices',a.length?'guessHelp()':'hint()','link')}</div>`}
  ${mapMarkup(c.c)}
  <section id="response"></section>`;
- openMap(c.c,{opts:a.map(d=>d.r[0]),pick:session.pick,targets:done?c.r:[],choose:done?null:selectRegion});
+ openMap(c.c,{blind:!!c.blind&&!done,opts:a.map(d=>d.r[0]),pick:session.pick,targets:done?c.r:[],choose:done?null:selectRegion});
  if(done){
   $('#response').innerHTML=feedback(c)+(last.ok?`<b class="mini">How well did you know it?</b><div class="ratings">${['Guessed','Hard','Good','Easy'].map((t,i)=>btn(t+'<small>'+period(interval(i))+'</small>',`advance(${i})`,'',session.hinted&&i>1)).join('')}</div>`+(session.hinted?'<small>Hint used · review sooner</small>':''):btn((session.i+1===session.ids.length?'See results':'Next clue')+icon('arrow'),'advance(0)'))+attribution(c)
  }else paintOptions();
@@ -90,7 +92,10 @@ function selectRegion(k){
 }
 function paintOptions(){
  let c=active(),k=session.pick,a=options();
- $('#response').innerHTML=(a.length?`<div class="choices">${a.map((d,i)=>btn(`<span class="letter">${'ABCD'[i]}</span><span>${esc(regionName(c.c,d.r[0]))}<small>${c.reading||c.road?'':candidateNames(d,d.r[0])}</small></span>`,`selectRegion('${d.r[0]}')`,'choice '+((k===d.r[0]||d.id===c.id&&c.r.includes(k))?'selected':''))).join('')}</div>`:`<div class="space"></div>${btn(icon('pin')+(k?regionName(c.c,k):'Select on map or search by name'),'placeList()','secondary')}<div class="space"></div>`)+`<div class="foot">${btn('Not sure','grade(true)','secondary')}${btn('Confirm guess '+icon('arrow'),'grade(false)','primary',!k)}</div>`
+ if(c.blind){
+  $('#response').innerHTML=`<p class="phHint">${k?'Orange marks your pick. Tap to change it.':'Tap an outline to select it.'}</p><div class="foot">${btn('Show answer','grade(true)','secondary')}${btn('Confirm '+icon('arrow'),'grade(false)','primary',!k)}</div>`;return
+ }
+ $('#response').innerHTML=(a.length?`<div class="choices">${a.map((d,i)=>btn(`<span class="letter">${'ABCD'[i]}</span><span>${esc(regionName(c.c,d.r[0]))}<small>${c.reading||c.road||c.c==='VN'?'':candidateNames(d,d.r[0])}</small></span>`,`selectRegion('${d.r[0]}')`,'choice '+((k===d.r[0]||d.id===c.id&&c.r.includes(k))?'selected':''))).join('')}</div>`:`<div class="space"></div>${btn(icon('pin')+(k?regionName(c.c,k):'Select on map or search by name'),'placeList()','secondary')}<div class="space"></div>`)+`<div class="foot">${btn('Not sure','grade(true)','secondary')}${btn('Confirm guess '+icon('arrow'),'grade(false)','primary',!k)}</div>`
 }
 function grade(skip){
  if(session.graded||!session.pick&&!skip)return;
@@ -122,7 +127,7 @@ function finish(){
  <section class="hero">${img('p2')}<div class="eyebrow">${esc(session.title)}</div><h1>${n} of ${r.length} correct</h1><p>${wrong.length?'Revisit the clues that caught you out.':'Every region located.'}</p></section>
  <div class="stats">${metric(pct(n,r.length)+'%','Accuracy')+metric('+'+n*10,'XP')+metric(streak(),'Day streak')}</div>
  ${wrong.length?btn('Retry '+wrong.length+' missed '+icon('redo'),'retry()'):btn('Mixed practice','startMix()')}
- <div class="space"></div>${btn('Back to Today',"go('home')",'secondary')}${session.from==='roads'?bar('layers','Roadside guide','Compare more examples',"go('roads')"):session.ids.every(id=>byID[id].reading)?bar('book','Read Cyrillic','Choose another exercise','startAcademy()'):''}${heading('Round recap')}
+ <div class="space"></div>${btn('Back to Today',"go('home')",'secondary')}${session.ids.every(id=>byID[id].c==='VN')?bar('map','Vietnam field guide','Choose another drill',"vnOpen('Drills')"):session.from==='roads'?bar('layers','Roadside guide','Compare more examples',"go('roads')"):session.ids.every(id=>byID[id].reading)?bar('book','Read Cyrillic','Choose another exercise','startAcademy()'):''}${heading('Round recap')}
  ${r.map(x=>{let d=byID[x.id];return `<div class="listbtn"><span class="${x.ok?'green':'bad'}">${icon(x.ok?'check':'close')}</span><div><b>${d.reading?d.art+' → ':''}${d.place} · ${place(d)}</b><small>${x.ok?'Correct':x.chosen?'Your guess · '+regionName(d.c,x.chosen):'Skipped'}</small></div></div>`}).join('')}`
 }
 function retry(){launch(session.results.filter(r=>!r.ok).map(r=>byID[r.id]),'Missed clues')}
@@ -138,8 +143,11 @@ function stats(){
  ${collections()}${bar('redo','App updates','Check GitHub · '+VERSION,'updates()')}${btn('Sources and credits','about()','secondary')}`
 }
 function about(){
- modal('About Bahubeejapala Maps',`<p>Version 1.4.1 · Personal study edition</p><p>Each correct guess earns 10 XP. Three consecutive correct answers master a clue. A miss or lucky guess schedules a review in ten minutes. Hard, Good and Easy increase intervals up to 180 days. This is a simple interval scheduler.</p><p>Map guesses are graded by area. Country boundaries are simplified for study. City names describe examples inside the highlighted area.</p>
- <details><summary>Reading and roadside guides</summary><p>Russian uses a simplified Latin reading key alongside common English names. Reading answers count toward your daily goal. Map reviews are scheduled separately.</p>
+ modal('About Bahubeejapala Maps',`<p>Version 1.5.0 · Personal study edition</p><p>Each correct guess earns 10 XP. Three consecutive correct answers master a clue. A miss or lucky guess schedules a review in ten minutes. Hard, Good and Easy increase intervals up to 180 days. This is a simple interval scheduler.</p><p>Map guesses are graded by area. Country boundaries are simplified for study. City names describe examples inside the highlighted area.</p>
+ <details><summary>Vietnam</summary><p>Scoring uses the 34 areas following the 2025 reorganisation. Older landlines reflect signage and are not a current dialling directory. Registration prefixes describe issuing areas. The map omits remote islands.</p>
+ <a href="https://github.com/lamngockhuong/vietnam-3d-map">Lam Ngoc Khuong · MIT map and merger data ↗</a><a href="https://vietnam.travel/things-to-do/vietnam%E2%80%99s-new-provincial-system-34-names-you-should-know/">Vietnam Tourism · provincial map ↗</a>
+ <a href="https://www.plonkit.net/vietnam">Plonk It · Vietnam ↗</a><a href="https://metaguessr.io/en/country/VN">MetaGuessr · Vietnam ↗</a><a href="https://learnablemeta.com/maps/68b7ff05f53f81ad9c215845">Learnable Meta · trausi ↗</a>
+ <a href="https://eno.vn/guides/vietnam-dialing-codes">Vietnam fixed lines ↗</a><a href="https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/6/45356/57302-1-2025887-88851-2025-tt-bca.pdf">Registration groups · Circular 51/2025 ↗</a></details><details><summary>Reading and roadside guides</summary><p>Russian uses a simplified Latin reading key alongside common English names. Reading answers count toward your daily goal. Map reviews are scheduled separately.</p>
  <a href="https://www.russianlessons.net/lessons/lesson1_main.php">Russian alphabet ↗</a><a href="https://www.geonames.de/couru.html">Names and capitals ↗</a><a href="https://en.wikipedia.org/wiki/List_of_cities_and_towns_in_Russia_by_population">City names ↗</a>
  <p>Province outlines use PSGC 2026 Q3 data from James Faeldon. The 82 province targets exclude non-province units such as Metro Manila. Areas are simplified for practice. Hardware drawings are simplified. Plant references show a species and can come from other countries. Use several clues together. Shared targets represent useful regions to practise.</p>
  <a href="https://metaguessr.io/en/country/PH">MetaGuessr · Philippines ↗</a><a href="https://metaguessr.io/en/country/ID">MetaGuessr · Indonesia ↗</a><a href="https://geo.magnusmagi.com/en/guide/philippines">MagiGeo · Philippines ↗</a><a href="https://www.plonkit.net/philippines">Plonk It · Philippines ↗</a><a href="https://www.plonkit.net/indonesia">Plonk It · Indonesia ↗</a><a href="https://rmrg.me/sumatra/">RMRG · Sumatra ↗</a><a href="https://rmrg.me/sulawesi-maluku/">RMRG · Sulawesi & Maluku ↗</a><a href="https://rmrg.me/kalimantan/">RMRG · Kalimantan ↗</a><a href="https://learnablemeta.com/maps/678821e4ea6d67d630d365f8">Learnable Meta · Philippines ↗</a><a href="https://learnablemeta.com/maps/6730c7e71067595212e11a4d">Learnable Meta · Indonesia ↗</a></details>

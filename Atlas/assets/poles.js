@@ -35,8 +35,8 @@ function poleMenu(){
  <div class="polePair">${(ph?[['mesh','Open steel'],['slot','Solid groove'],['cylinder','Four ridges'],['quad','Four plates']]:[['centred','Equal arms'],['even','Equal · shifted pins'],['offset','Unequal · two braces'],['frame','Open frame']]).map(([a,t])=>'<div>'+infraGraphic({cat:'Poles',art:a})+'<small>'+t+'</small></div>').join('')}</div>
  <p class="txt">${ph?'An eight-sided metal shaft or single insulator on a side extension can help identify the Philippines. Both have little value for choosing a province.':'Round concrete or black steel shafts with red and white paint help identify Indonesia. Use the fittings and local signage to narrow the island.'}</p></details>`
 }
-function startPairs(items=polePairs[roadCC]){
- poleRun={cc:roadCC,items:shuffle(items).map(d=>({d,side:Math.random()<.5?0:1})),i:0};
+function startPairs(items=polePairs[roadCC],cc=roadCC){
+ poleRun={cc,items:shuffle(items).map(d=>({d,side:Math.random()<.5?0:1})),i:0};
  go('pairQuiz')
 }
 function pairQuiz(){
@@ -44,11 +44,11 @@ function pairQuiz(){
  if(!entry){
   const wrong=s.items.filter(x=>x.pick!==x.side);
   app.innerHTML=header+`<div class="panel phPanel"><div class="eyebrow">${NAMES[s.cc]} · Poles</div><h1>${n-wrong.length} / ${n} correct</h1>${meter(n-wrong.length,n)}
-   ${wrong.length?btn('Retry missed pairs','startPairs(poleRun.items.filter(x=>x.pick!==x.side).map(x=>x.d))'):btn('Practise again','startPairs()')}${btn('Back to poles',"go('roads')",'secondary')}</div>`;return
+   ${wrong.length?btn('Retry missed pairs','startPairs(poleRun.items.filter(x=>x.pick!==x.side).map(x=>x.d),poleRun.cc)'):btn('Practise again','startPairs(polePairs[poleRun.cc],poleRun.cc)')}${btn(s.cc==='VN'?'Vietnam guide':'Back to poles',"goBack()",'secondary')}</div>`;return
  }
  const {d,side,pick}=entry,[yes,no,q,explain]=d,done=pick!==undefined,card=poleCard(s.cc,yes);
  app.innerHTML=header+`<div class="between"><span class="eyebrow">${NAMES[s.cc]} · Poles</span><small>${s.i+1} / ${n}</small></div>${meter(s.i+Number(done),n)}<h2 class="pairQ">${q}</h2><div class="polePair">
- ${(side?[no,yes]:[yes,no]).map((a,i)=>btn(infraGraphic({cat:'Poles',art:a})+'<b>'+('AB'[i])+(done?(i===side?' ✓':pick===i?' ×':''):'')+'</b>','pickPair('+i+')',done?(i===side?'right':pick===i?'wrong':''):'',done)).join('')}</div>
+ ${(side?[no,yes]:[yes,no]).map((a,i)=>btn((s.cc==='VN'?vnDraw({art:a,vnKind:'visual',cat:'Poles'}):infraGraphic({cat:'Poles',art:a}))+'<b>'+('AB'[i])+(done?(i===side?' ✓':pick===i?' ×':''):'')+'</b>','pickPair('+i+')',done?(i===side?'right':pick===i?'wrong':''):'',done)).join('')}</div>
  ${done?`<div class="phOutcome"><b class="${pick===side?'green':'bad'}">${pick===side?'Correct':'Answer · '+'AB'[side]} · ${card.place}</b><p class="phTip">${explain}</p></div>
  ${btn((s.i+1===n?'See results':'Next pair')+icon('arrow'),"poleRun.i++;go('pairQuiz')")}${mapMarkup(s.cc)}`:'<p class="phHint">Tap the matching illustration.</p>'}`;
  if(done)openMap(s.cc,{targets:card.r})

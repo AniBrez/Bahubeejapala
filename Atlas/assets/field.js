@@ -1,7 +1,7 @@
 'use strict';
 const REPO='https://github.com/AniBrez/Bahubeejapala';
 const FILES='https://raw.githubusercontent.com/AniBrez/Bahubeejapala/maps/';
-const VERSION='1.4.1', BUILD=6;
+const VERSION='1.5.0', BUILD=7;
 let checkSerial=0;
 function updates(){
  const link=`<a class="barrow" href="${REPO}/tree/maps">${icon('book')}<span>GitHub repository<small>AniBrez/Bahubeejapala Maps ↗</small></span></a>`;

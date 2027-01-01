@@ -112,3 +112,25 @@
 .pairQ{margin:19px 0;font-size:19px}
 .pairQuiz .meter,.pairQuiz .map{margin-top:12px}
 .pairQuiz .phOutcome{margin-top:22px}
+.vnHero{display:flex;align-items:center;background:#20343a;padding:15px 13px;gap:13px;border-radius:18px;margin:12px 0}
+.vnHero .symbol{width:39%;height:auto;flex:none;border-radius:10px}
+.vnHero h2{margin:5px 0}.vnHero p,.vnNote p{font-size:14px;color:#dbe6e4;line-height:1.5}
+.vnNote{background:#1b282e;padding:13px;border-radius:14px;margin:9px 0}
+.vnNote[open] summary{margin-bottom:12px}.vnNote summary{font-size:15px}
+.vnNote .tile{width:91px;height:65px}.vnRow .grow{min-width:0}
+.vnRow small{display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden}
+.vnRound{display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;margin:10px 0}.vnRound .duo{grid-column:1/-1}
+.vns{max-width:min(78vw,390px);padding:14px 15px;border:2px solid #d9edf3;outline:3px solid #115c9d;border-radius:6px;font:700 clamp(16px,5.2vw,23px)/1.35 system-ui,sans-serif;text-align:center;color:white;background:#115c9d;overflow-wrap:anywhere}
+.vns span{display:block;margin-top:6px;font-size:.68em}
+.vns.plate{background:white;color:#121815;outline-color:#15252a;border-color:#253844;letter-spacing:1px}
+.vns.phone{background:#fae6a5;outline-color:#e7cc86;border-color:#9a2f23;color:#973017}
+.tile .vns{width:100%;font-size:9px;padding:4px 2px;border-width:1px;outline-width:1px}
+.vnGuide .top h2{font-size:21px}.vnGuide .tabs button{padding-inline:2px}
+#overlay .map:not(.big){height:min(43vh,420px);margin:10px 0}
+.quiz.vnQuiz .map:not(.big),.detail.vnQuiz .map:not(.big){height:clamp(295px,39vh,455px)}
+.quiz.vnBlind .map:not(.big){height:clamp(320px,calc(100dvh - 335px),650px)}
+.quiz.vnBlind .sign{min-height:0;padding:14px;gap:8px}
+.quiz.vnBlind .sign small{display:none}
+.quiz.vnQuiz .sign{gap:6px;padding:12px}
+.quiz.vnQuiz .sign .symbol{height:110px}
+.quiz.vnQuiz .sign small{font-size:10px}

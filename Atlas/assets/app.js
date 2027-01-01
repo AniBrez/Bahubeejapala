@@ -17,7 +17,7 @@ book:'M3 4Q8 3 12 6Q16 3 21 4V20Q16 19 12 22Q8 19 3 20ZM12 6V22',
 info:'M22 12A10 10 0 112 12A10 10 0 1122 12M12 11V17M12 7V7.4'};
 function icon(k,fill=false){return `<svg class="icon" viewBox="0 0 24 24" fill="${fill?'currentColor':'none'}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[k]}"/></svg>`}
 const logo='<div class="brand"><svg viewBox="25 25 58 63"><path fill="#72deed" d="M26 68L47 29H59L39 68ZM45 68L65 29L82 68H69L64 55L57 68Z"/><path fill="#ffad65" d="M46 75H58L52 85Z"/></svg>Bahubeejapala Maps</div>';
-const codes=['US','ID','TR','PH','RU','FR'],covers={TR:'TR-016',PH:'p0',RU:'p14',FR:'p25',US:'p43',ID:'ID-R13'},flags={TR:'🇹🇷',PH:'🇵🇭',FR:'🇫🇷',RU:'🇷🇺',US:'🇺🇸',ID:'🇮🇩'},unit={TR:'province',PH:'region',FR:'region',RU:'federal subject',US:'state',ID:'province'};
+const codes=['US','ID','TR','PH','RU','FR','VN'],covers={VN:'VN-cover',TR:'TR-016',PH:'p0',RU:'p14',FR:'p25',US:'p43',ID:'ID-R13'},flags={VN:'🇻🇳',TR:'🇹🇷',PH:'🇵🇭',FR:'🇫🇷',RU:'🇷🇺',US:'🇺🇸',ID:'🇮🇩'},unit={VN:'province or city',TR:'province',PH:'region',FR:'region',RU:'federal subject',US:'state',ID:'province'};
 const key='bahubeejapala-maps1',byID=Object.fromEntries(CARDS.map(c=>[c.id,c]));
 let D={progress:{},days:{},saved:[],goal:10,mode:'guided',caption:'show',count:10,daily:{}},persist=true;
 try{Object.assign(D,JSON.parse(localStorage.getItem(key))||{})}catch(e){persist=false}
@@ -25,7 +25,7 @@ function save(){try{localStorage.setItem(key,JSON.stringify(D))}catch(e){persist
 const day=(offset=0)=>{let d=new Date;d.setDate(d.getDate()+offset);return [d.getFullYear(),d.getMonth()+1,d.getDate()].join('-')};
 const learn=c=>D.progress[c.id],seen=c=>!!learn(c),due=c=>learn(c)?.due<=Date.now(),miss=c=>learn(c)?.wrong,master=c=>learn(c)?.run>=3,bm=c=>D.saved.includes(c.id);
 const deck=cc=>CARDS.filter(d=>d.c===cc),regionName=(cc,k)=>MAPS[cc].r[k]?.n||'',place=d=>d.r.map(k=>regionName(d.c,k)).join(' / '),pct=(a,b)=>b?Math.round(a/b*100):0;
-const img=(id,cls='bg')=>`<img class="${cls}" src="photos/${id}.webp" alt="">`;
+const img=(id,cls='bg')=>`<img class="${cls}" src="photos/${id}.${id==='VN-cover'?'svg':'webp'}" alt="">`;
 const esc=t=>String(t).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;');
 const fold=s=>s.normalize('NFD').replace(/[\u0300-\u036f]/g,'').replaceAll('ı','i').toLowerCase();
 function shuffle(list){let a=[...list];for(let i=a.length-1;i>0;i--){let j=Math.floor(Math.random()*(i+1));[a[j],a[i]]=[a[i],a[j]]}return a}
@@ -49,18 +49,19 @@ function drawNav(){
 function go(k,keep=false){
  closeSheet();mapObserver?.disconnect();view=k;app.className=k==='country'?'deckPage':k==='stats'?'statsPage':k==='guide'?'guidePage':k;drawNav();
  if(!keep)window.scrollTo(0,0);
- ({home,decks,country:countryPage,quiz,finish,stats,atlas,detail:cardDetail,library,guide,common,roads,academy,reading,readDone,provinces,phAtlas,locate,phDone,pairQuiz})[k]();
+ ({home,decks,country:countryPage,quiz,finish,stats,atlas,detail:cardDetail,library,guide,common,roads,academy,reading,readDone,provinces,phAtlas,locate,phDone,pairQuiz,vnGuide})[k]();
 }
 function goBack(){
- if(!overlay.hidden){closeSheet();return}
+ if(!overlay.hidden){if(overlay.querySelector('.map.big')){overlay.querySelector('.expand').click();return}closeSheet();return}
  if($('.map.big')){$('.expand').click();return}
  if(view==='provinces'){go(phFrom);return}
  if(['phAtlas','locate','phDone'].includes(view)){go('provinces');return}
  if(view==='quiz'){pause();return}
- if(view==='detail'){go(prior);if(prior==='academy'&&$('.academy input')){$('.academy input').value=ruQuery;ruFind(ruQuery)}window.scrollTo(0,lastScroll);return}
+ if(view==='detail'){go(prior);if(prior==='vnGuide')document.querySelectorAll('.vnNote').forEach((d,i)=>d.open=!!vnExpanded[i]);if(prior==='academy'&&$('.academy input')){$('.academy input').value=ruQuery;ruFind(ruQuery)}window.scrollTo(0,lastScroll);return}
  if(view==='academy'){go(academyFrom);return}
  if(view==='reading'||view==='readDone'){go('academy');return}
- if(view==='pairQuiz'){go('roads');return}
+ if(view==='vnGuide'){go(vnFrom);return}
+ if(view==='pairQuiz'){go(poleRun.cc==='VN'?'vnGuide':'roads');return}
  if(view==='roads'){go(roadFrom);return}
  if(view==='common'){go(focusFrom);return}
  if(view==='guide'){go('country');return}
@@ -77,27 +78,27 @@ function countryOpen(cc){country=cc;filter='Visual';backView=view==='decks'?'dec
 function home(){
  const n=D.days[day()]?.n||0,dueN=CARDS.filter(c=>!c.extra&&due(c)).length,done=D.daily[day()],paused=D.session;
  app.innerHTML=`<header class="top">${logo}<div class="row"><button class="badge orange" onclick="go('stats')">${icon('fire')} ${streak()}</button>${round('gear','Settings','settings()')}</div></header>
- <section class="hero">${img('p1')}<div class="eyebrow">${paused?'Resume session':done?'Free practice':'Daily challenge'}</div><h1>${paused?esc(paused.title):done?'Mixed practice':'Six countries'}</h1><p>${paused?('Round '+(paused.i+1)+' of '+paused.ids.length):done?'Daily score '+done.score+' / '+(done.total||5)+'  ·  Keep exploring':'Six photos. One map guess per country.'}</p>
+ <section class="hero">${img('p1')}<div class="eyebrow">${paused?'Resume session':done?'Free practice':'Daily challenge'}</div><h1>${paused?esc(paused.title):done?'Mixed practice':'Seven countries'}</h1><p>${paused?('Round '+(paused.i+1)+' of '+paused.ids.length):done?'Daily score '+done.score+' / '+(done.total||5)+'  ·  Keep exploring':'Seven clues. One map guess per country.'}</p>
  ${btn((paused?'Continue':done?'Practice now':'Start challenge')+icon('arrow'),paused?'resume()':done?"startMix()":"daily()")}</section>
  <div class="goal"><div class="between"><b>Daily goal</b><small>${n} / ${D.goal} guesses</small></div>${meter(n,D.goal)}</div>
  ${bar('focus','Common clues','What to look for first in each country',"showCommon('US')")}
- ${bar('redo',dueN?'Review '+dueN+' due':'Quick practice',dueN?'Refresh clues before they fade':'Visual practice across all six decks',dueN?'startDue()':'startMix()')}
- ${phEntry()}${lessonEntry('RU')}${bar('layers','Roadside guide','Philippines & Indonesia · Poles, rails and crops',"openRoads('PH')")}
+ ${bar('redo',dueN?'Review '+dueN+' due':'Quick practice',dueN?'Refresh clues before they fade':'Visual practice across all seven decks',dueN?'startDue()':'startMix()')}
+ ${vnEntry()}${phEntry()}${lessonEntry('RU')}${bar('layers','Roadside guide','Philippines & Indonesia · Poles, rails and crops',"openRoads('PH')")}
  ${heading('Country decks',btn('View all '+icon('chev'),"go('decks')",'link'))}
  <div class="grid">${codes.map(countryCard).join('')}</div>
  ${heading('Your collection')}${collections()}${!persist?'<p>Storage unavailable. Progress is temporary.</p>':''}`
 }
 function collections(){return bar('save','Saved clues',D.saved.length+' bookmarked',"openLibrary('Saved')")+bar('redo','Mistakes',CARDS.filter(miss).length+' to revisit',"openLibrary('Mistakes')")}
-function decks(){app.innerHTML=`<div class="top"><h1>Decks</h1>${round('gear','Settings','settings()')}</div><div class="muted">${CARDS.length} clues · 6 countries · Offline</div><div class="space"></div><div class="grid">${codes.map(countryCard).join('')}</div>${heading('Practice by topic')}${phEntry()}${lessonEntry('RU')}${bar('layers','Roadside guide','Philippines & Indonesia',"openRoads('PH')")}${bar('shuffle','Mixed practice','All six countries','startMix()')}${bar('pin','Photo clues','Landscapes, streets and more',"startTopic('Photos')")}${bar('focus','Local codes','Optional area and postal codes',"startTopic('Codes')")}${bar('layers','Regional clues','Signs, road markings and local names',"startTopic('Diagrams')")}${collections()}${bar('book','All clues','Browse and search your collection',"openLibrary('All')")}`}
+function decks(){app.innerHTML=`<div class="top"><h1>Decks</h1>${round('gear','Settings','settings()')}</div><div class="muted">${CARDS.length} clues · 7 countries · Offline</div><div class="space"></div><div class="grid">${codes.map(countryCard).join('')}</div>${heading('Practice by topic')}${vnEntry()}${phEntry()}${lessonEntry('RU')}${bar('layers','Roadside guide','Philippines & Indonesia',"openRoads('PH')")}${bar('shuffle','Mixed practice','All seven countries','startMix()')}${bar('pin','Photo clues','Landscapes, streets and more',"startTopic('Photos')")}${bar('focus','Local codes','Optional area and postal codes',"startTopic('Codes')")}${bar('layers','Regional clues','Signs, road markings and local names',"startTopic('Diagrams')")}${collections()}${bar('book','All clues','Browse and search your collection',"openLibrary('All')")}`}
 function topic(a,f){return a.filter(d=>f==='All'||(f==='Visual'?!d.extra:f==='Common'?d.common:f==='Photos'?d.pic:f==='Codes'?d.sign:f==='Diagrams'?d.art:f==='Saved'?bm(d):f==='Mistakes'?miss(d):f==='Due'?due(d):f===d.cat))}
-function cardRows(list){return list.map(c=>btn(`${c.pic?img(c.pic,'thumb'):'<span class="sym">'+icon('focus')+'</span>'}<span class="grow"><b>${esc(c.q)}</b><small>${c.sign?c.sign+' · ':c.reading||c.cat==='Province names'?c.art+' · ':''}${esc(c.place)} · ${esc(place(c))}</small></span>${icon(bm(c)?'save':'chev',bm(c))}`,`openDetail('${c.id}')`,'listbtn')).join('')||'<div class="blank">'+icon('book')+'No matching clues yet.</div>'}
+function cardRows(list){return list.map(c=>btn(`${c.pic?img(c.pic,'thumb'):'<span class="sym">'+icon('focus')+'</span>'}<span class="grow"><b>${esc(c.q)}</b><small>${c.vnKind&&c.vnKind!=='visual'?esc(c.art)+' · ':c.sign?c.sign+' · ':c.reading||c.cat==='Province names'?c.art+' · ':''}${esc(c.place)} · ${esc(place(c))}</small></span>${icon(bm(c)?'save':'chev',bm(c))}`,`openDetail('${c.id}')`,'listbtn')).join('')||'<div class="blank">'+icon('book')+'No matching clues yet.</div>'}
 function chooseFilter(f){filter=f;go(view,true);const el=$('.pills .active');if(el)el.parentElement.scrollLeft=Math.max(0,el.offsetLeft-70)}
 function pills(a){return '<div class="pills">'+a.map(t=>btn(t,`chooseFilter('${t}')`,'pill '+(filter===t?'active':''))).join('')+'</div>'}
 function countryPage(){
  let a=deck(country),n=a.filter(seen).length,pool=topic(a,filter);
  app.innerHTML=`${headerBar(NAMES[country])}<div class="hero">${img(covers[country])}<span class="eyebrow">${flags[country]}  ${a.length} clues</span><h1>${NAMES[country]}</h1><p>${n} studied · ${a.filter(due).length} due · ${a.filter(master).length} mastered</p>
  ${btn('Start practice '+icon('arrow'),'startCountry()', 'primary',!pool.length)}</div>
- ${modeTabs()}${lessonEntry(country)}${bar('focus','Common clues','First checks and '+commonCards(country).length+' examples','showCommon(country)')}${guideEntry(country)}${bar('map','Explore the map',Object.keys(MAPS[country].r).length+' mapped areas','openAtlas()')}
+ ${country==='VN'?vnEntry():''}${modeTabs()}${lessonEntry(country)}${bar('focus','Common clues','First checks and '+commonCards(country).length+' examples','showCommon(country)')}${guideEntry(country)}${bar('map','Explore the map',Object.keys(MAPS[country].r).length+' mapped areas','openAtlas()')}
  <details class="panel"><summary>Learnable Meta practice maps</summary><p class="txt">Community maps open in your browser.</p>${LINKS[country].map(([id,t])=>`<p><a href="https://learnablemeta.com/maps/${id}">${t} ↗</a></p>`).join('')}</details>
  <p class="mini muted">Visual practice skips number drills and district memorization. Select a topic below to study it separately.</p>${heading('Clue library','<small>'+pool.length+' clues</small>')}${pills(['Visual','Common','Photos',...(a.some(c=>c.sign)?['Codes']:[]),'All','Due',...new Set(a.map(d=>d.cat))])}${pool.length?btn('Practice '+filter.toLowerCase(),'startCountry()','secondary'):''}${cardRows(pool)}`
 }

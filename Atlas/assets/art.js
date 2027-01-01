@@ -1,6 +1,7 @@
 'use strict';
 // Simplified recognition diagrams. Sizes, typography and example numbers are illustrative.
 function diagram(d){
+ if(d.c==='VN')return vnDraw(d);
  if(d.reading)return '<div class="rusign" lang="ru">'+esc(d.art)+'</div>';
  if(d.infra)return infraGraphic(d);
  if(d.pattern&&!d.id.startsWith('US-V'))return signal(d);

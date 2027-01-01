@@ -1,8 +1,8 @@
 {
   "package": "app.atlas.provinces",
-  "versionCode": 6,
-  "versionName": "1.4.1",
-  "sha256": "7749566275528f0736ed3fd813a3e14e10205fc4d1dd749a109e9745fda8176c",
-  "sizeBytes": 12480723,
-  "notes": "Bahubeejapala Maps now checks for updates on the maps branch. This release keeps your Maps 1.4.0 progress, including the Philippine province quiz and pole comparisons."
+  "versionCode": 7,
+  "versionName": "1.5.0",
+  "sha256": "a12f24c8501ce9644e365c03ee30384ca0e68943bbe5b59561e0e2e2ff5d592e",
+  "sizeBytes": 12530263,
+  "notes": "Vietnam joins the seven-country challenge. Explore 34 current areas, practise older place names on a blank map, compare pole shapes and look up towns, fixed lines and vehicle registration prefixes."
 }

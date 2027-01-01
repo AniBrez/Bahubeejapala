@@ -6,7 +6,7 @@ with ui() as p:
  ev=p.evaluate
  p.screenshot(path='home.png')
  print(ev('codes.map(c=>[c,deck(c).length,areas(c).length,deck(c).filter(x=>x.pic).length])'))
- assert ev("CARDS.length===507 && new Set(CARDS.map(c=>c.id)).size===507 && areas('US').length===50 && areas('ID').length===38")
+ assert ev("CARDS.length===816 && new Set(CARDS.map(c=>c.id)).size===816 && areas('US').length===50 && areas('ID').length===38")
  assert ev("areas('US').every(k=>stateNotes[k] && deck('US').some(c=>!c.extra&&c.r.length===1&&c.r.includes(k)))")
  for cc,n in [('ID',38),('US',50)]:
   ev("countryOpen('"+cc+"')")
@@ -25,13 +25,13 @@ with ui() as p:
   ev("go('home')")
  p.locator('[aria-label=Settings]').tap()
  p.get_by_text('App updates').first.tap()
- for code,desc in [(6,'up to date'),(7,'Download 1.5.0'),(0,'verify')]:
-  p.route('https://raw.githubusercontent.com/**',lambda r:r.fulfill(status=200,json={'package':'app.atlas.provinces','versionCode':code,'versionName':'1.5.0' if code==7 else '1.4.1','sha256':'a'*64},headers={'Access-Control-Allow-Origin':'*'}))
+ for code,desc in [(7,'up to date'),(8,'Download 1.5.1'),(0,'verify')]:
+  p.route('https://raw.githubusercontent.com/**',lambda r:r.fulfill(status=200,json={'package':'app.atlas.provinces','versionCode':code,'versionName':'1.5.1' if code==8 else '1.5.0','sha256':'a'*64},headers={'Access-Control-Allow-Origin':'*'}))
   p.locator('.checkVersion').tap()
   p.locator(".checkVersion:enabled").wait_for()
   print(p.locator('#updateStatus').inner_text())
   assert desc in p.locator('#overlay').inner_text()
-  if code==7:p.screenshot(path='update.png')
+  if code==8:p.screenshot(path='update.png')
   p.unroute('https://raw.githubusercontent.com/**')
  ev("closeSheet();go('home')")
  for i,id in enumerate(['US-cue-pole','ID-cue-trident','ID-cue-palm','US-R02','ID-R73']):

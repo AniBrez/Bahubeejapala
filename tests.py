@@ -15,7 +15,7 @@ with ui() as p:
  p.reload()
  texttap('Continue')
  assert ev("bm(active())")
- for j in range(6):
+ for j in range(7):
   assert ev('session.i')==j
   pos=ev('''()=>{let c=active(),m=MAPS[c.c],r=m.r[session.shown||c.r[0]],b=$('canvas').getBoundingClientRect(),w=b.width,h=b.height,s=Math.min((w-58)/1000,(h-30)/m.h);return [b.left+w/2-17+(r.x-500)*s,b.top+h/2+(r.y-m.h/2)*s]}''')
   p.touchscreen.tap(*pos)
@@ -23,7 +23,7 @@ with ui() as p:
   assert ev('active().r.includes(session.pick)')
   tap('.foot .primary')
   tap('.ratings button:nth-child(3)')
- assert ev('view==="finish" && D.daily[day()].score===6')
+ assert ev('view==="finish" && D.daily[day()].score===7')
  texttap('Back to Today')
  tap('[aria-label="Settings"]');texttap('Open map');texttap('Done')
  texttap('Decks')
@@ -47,7 +47,7 @@ with ui() as p:
  p.locator('input').fill('Rize');tap('#list .listbtn');tap('.bookmark button');tap('[aria-label="Back"]')
  assert ev("view==='library' && query==='Rize'")
  print('Daily, bookmarks, pause, reload, settings, filter, open map, hint, skip, retry, stats, credits, library passed.')
- report=ev("""()=>{let issues=[]; D.mode='guided';D.count=999;launch(CARDS,'Test');while(view==='quiz'){let c=active();if(options().length!==4||document.documentElement.scrollWidth>innerWidth)issues.push(c.id);selectRegion(session.shown||c.r[0]);grade(false);if(!session.results.at(-1).ok)issues.push(c.id);advance(2)}return [session.results.length,issues]}""")
- print(report);assert report==[507,[]]
+ report=ev("""()=>{let issues=[]; D.mode='guided';D.count=999;launch(CARDS,'Test');while(view==='quiz'){let c=active();if(options().length!==(c.blind?0:4)||document.documentElement.scrollWidth>innerWidth)issues.push(c.id);selectRegion(session.shown||c.r[0]);grade(false);if(!session.results.at(-1).ok)issues.push(c.id);advance(2)}return [session.results.length,issues]}""")
+ print(report);assert report==[816,[]]
  print(ev("""()=>{let cv=document.createElement('canvas').getContext('2d');return codes.map(cc=>[cc,Object.entries(MAPS[cc].r).filter(([id,r])=>!cv.isPointInPath(r.path,r.x,r.y,'evenodd')).map(([id,r])=>r.n)])}"""))
  assert not errors

@@ -4,6 +4,14 @@ Photographs are offline WebP copies resized for study. Some covers are cropped i
 
 ## Maps, fonts and study material
 
+### Vietnam
+
+- The simplified study outlines use [Lam Ngoc Khuong’s Vietnam 3D map](https://github.com/lamngockhuong/vietnam-3d-map), distributed under the [MIT license](Atlas/assets/VN-license.txt). See [Vietnam Tourism](https://vietnam.travel/things-to-do/vietnam%E2%80%99s-new-provincial-system-34-names-you-should-know/) for the post-merger map.
+- Regional clues draw on [MetaGuessr](https://metaguessr.io/en/country/VN), [Plonk It](https://www.plonkit.net/vietnam) and [Learnable Meta](https://learnablemeta.com/maps/68b7ff05f53f81ad9c215845). The drawings illustrate general features. Several areas can share the same clue.
+- [Fixed-line area codes](https://eno.vn/guides/vietnam-dialing-codes) and [Circular 51/2025 on registration groups](https://congbaocdn.chinhphu.vn/CongBaoCP/VanBan/2025/6/45356/57302-1-2025887-88851-2025-tt-bca.pdf) inform the optional number drills.
+
+### Other decks
+
 Additional pole references include [MetaGuessr Philippines](https://metaguessr.io/en/country/PH) and [MetaGuessr Indonesia](https://metaguessr.io/en/country/ID). Pole drawings are schematic. Regional tendencies can overlap.
 
 - [Turkey](https://github.com/theaiagent/turkiye_iller_geojson) uses data © OpenStreetMap contributors under the [ODbL](https://opendatacommons.org/licenses/odbl/1-0/).

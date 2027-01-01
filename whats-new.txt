@@ -1,1 +1,1 @@
-Bahubeejapala Maps now checks for updates on the maps branch. This release keeps your Maps 1.4.0 progress, including the Philippine province quiz and pole comparisons.
+Vietnam joins the seven-country challenge. Explore 34 current areas, practise older place names on a blank map, compare pole shapes and look up towns, fixed lines and vehicle registration prefixes.

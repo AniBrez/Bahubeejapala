@@ -1,14 +1,22 @@
 # Bahubeejapala Maps
 
-An Android geography trainer with six offline decks, 507 map-based flashcards and 138 photographs. The maps branch carries Android package app.atlas.provinces.
+An Android geography trainer with seven offline decks, 816 map-based flashcards and 138 photographs. The maps branch carries Android package app.atlas.provinces.
 
 [Download the signed APK](https://github.com/AniBrez/Bahubeejapala/raw/refs/heads/maps/Bahubeejapala.apk) · [Version and checksum](version.json) · [Source credits](CREDITS.md)
 
 ## Install and update
 
-Open the APK on Android. If you have **Bahubeejapala Maps 1.4.0**, choose **Update** to retain your Maps progress. Install 1.4.1 manually once. From 1.4.1 onward use **Settings → App updates → Check for updates**. The updater reads version.json from this branch and links to the signed APK here.
+Open the signed APK on Android and choose **Update** to retain your Maps 1.4.x progress. From Maps 1.4.1 onward you can also use **Settings → App updates → Check for updates**. The updater reads version.json from this branch and links to the signed APK here.
 
 If you have **Bahubeejapala 1.3.0** or **Waymark**, Maps installs alongside it. The legacy app uses a different signing key and package. Leave it installed to keep its local history. Maps cannot import that private data. The original download and update feed remain on main.
+
+## Vietnam in 1.5.0
+
+Open **Vietnam field guide** on Today or in the Vietnam deck. Read an address from the end, check the pole hardware, then compare nearby crops, buildings and terrain. The 59 field cards cover 14 pole clues, 12 landscape clues, 8 crops, 6 building styles, 12 language clues and 7 highway clues. The two plant photos show species. Original diagrams isolate the features to look for.
+
+- **Practice → Current names → All 34** shows a name above an unlabelled map. Tap an outline and confirm. The older names round includes 30 older labels and asks for the area that contains them today. The map simplifies coastlines and omits remote island groups.
+- **Spot the difference** compares ten pairs of poles with a regional map after each answer. Use these as regional tendencies and cross-check a second clue.
+- **Lookup** accepts names without accents, registration prefixes and landlines. For example, try Binh Thuan, 86 or 0252. Towns, landlines and registration prefixes have separate optional quizzes. A registration identifies the issuing area. The vehicle may have travelled.
 
 ## Province and pole practice
 
@@ -36,7 +44,7 @@ A star marks a common clue. Plant reference photos show identifying features and
 
 ## Practice
 
-Open **Common clues** on Today or inside any country. Each list gives a short inspection order with tappable examples, an explanation and a map. There are 90 examples in the six lists. These are curated priorities for ordinary street scenes. The app does not claim to measure how often they appear in a particular map pool.
+Open **Common clues** on Today or inside any country. Each list gives a short inspection order with tappable examples, an explanation and a map. There are 116 examples in the seven lists. These are curated priorities for ordinary street scenes. The app does not claim to measure how often they appear in a particular map pool.
 
 | Deck | Cards | Examples |
 |---|---:|---|
@@ -45,6 +53,7 @@ Open **Common clues** on Today or inside any country. Each list gives a short in
 | Turkey | 30 | Agricultural patterns, urban signs and municipal services |
 | Philippines | 53 | Pole tops, insulators, guardrails, terrain, plantations and public transport |
 | Russia | 138 | 21 republics, 100 cities, building details, language and terrain |
+| Vietnam | 309 | Regional clues, current and former names, town signs, landlines and registration prefixes |
 | Metropolitan France | 25 | Wall materials, town signs and local languages |
 
 - **Visual** is the default country practice filter. Phone and postal codes, and the Indonesian district-name drills, remain available through their own filters. Mixed practice excludes those optional drills.
@@ -57,6 +66,7 @@ Open **Common clues** on Today or inside any country. Each list gives a short in
 
 Open Atlas/assets/index.html locally in a current browser to preview the interface. Plain JavaScript, CSS and canvas handle the interface and maps. The Android wrapper lives in Atlas/smali. Its local asset location preserves upgrade continuity.
 
+- vietnam.js supplies the Vietnam cards. vn-map.js, vn-guide.js and vn-art.js provide the outlines, guide, lookup and diagrams.
 - russian.js supplies the alphabet, reading key, cities and republics. academy.js handles the reading quizzes.
 - roads.js contains regional practice data and plant credits. hardware.js draws pole and barrier illustrations and displays the roadside guide.
 - app.js handles navigation, settings, collections and progress.
@@ -80,6 +90,7 @@ python3 release-test.py
 python3 regress.py
 python3 study-test.py
 python3 province-test.py
+python3 vietnam-test.py
 ```
 
 These are browser tests. Also test real APK installation, resuming a previous session, internet access and Android back navigation on a device before distribution.
