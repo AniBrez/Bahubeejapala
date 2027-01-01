@@ -17,3 +17,4 @@ __pycache__/
 *.png
 cache/
 .DS_Store
+/build-sign.*/

@@ -82,3 +82,33 @@
 .reading .answer h3{margin:6px 0}
 .roads .focusbox{margin:8px 0}
 @media(max-width:355px){.roads .tabs button,.academy .tabs button{font-size:12px;padding-inline:3px}.letters small{font-size:11px}.compact .choice{font-size:15px}.readchoices .choice{padding:8px}}
+.phPanel{display:grid;gap:13px;margin:14px 0}
+.phPanel p,.phTip{color:#d4e2e9;font-size:14px;line-height:1.48}
+.phTitle,.phPrompt{text-align:center;margin:6px 0 14px}
+.phPrompt h1{font-size:clamp(21px,6vw,28px);margin-top:4px;line-height:1.2}
+.phTitle h2{font-size:20px}
+.phHint{font-size:13px;color:var(--m);margin:13px 0;text-align:center}
+.locate{padding-bottom:18px}
+.locate .top{min-height:53px}
+.phTip{margin:10px 0 16px}
+.phOutcome{margin-top:11px;gap:10px}
+.phOutcome button{flex:none}
+.locate .map:not(.big){height:clamp(300px,calc(100dvh - 336px),660px)}
+.locate:has(.phHint) .map:not(.big){height:clamp(315px,calc(100dvh - 260px),710px)}
+.phAtlas .map:not(.big){height:clamp(280px,calc(100dvh - 388px),620px)}
+.phAtlas .mini{margin-top:15px}
+.provinces .tabs button{padding-inline:1px;font-size:12px}
+.phAtlas .tools button,.locate .tools button{height:37px;width:37px}
+.phAtlas .map,.locate .map{background:radial-gradient(ellipse at 47% 47%,#1e3947,#142530)}
+.poleKey{margin:12px 0}
+.poleKey p{margin:12px 0 4px}
+.polePair{display:grid;grid-template-columns:1fr 1fr;gap:9px;margin:12px 0;text-align:center}
+.polePair>*{display:flex;flex-direction:column;gap:7px;min-width:0}
+.polePair button{background:var(--p);border:2px solid var(--b);padding:5px 5px 8px;border-radius:13px}
+.polePair .symbol{width:100%;height:auto}
+.polePair .right{border-color:var(--l);color:var(--l)}
+.polePair .wrong{border-color:#ff9e89;color:#ff9e89}
+.polePair button:disabled{opacity:1}
+.pairQ{margin:19px 0;font-size:19px}
+.pairQuiz .meter,.pairQuiz .map{margin-top:12px}
+.pairQuiz .phOutcome{margin-top:22px}

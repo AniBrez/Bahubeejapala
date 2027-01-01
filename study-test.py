@@ -57,7 +57,7 @@ with ui() as p:
  ev("closeSheet();selectRegion('77');grade(false)")
  assert ev("$('.answer').innerText.includes('Moskva') && $('.answer').innerText.includes('Moscow')")
  ev("advance(2);go('home');D.mode='guided';openRoads('PH')")
- for cc,expected in [('PH',[9,9,7,9]),('ID',[12,12,9,6])]:
+ for cc,expected in [('PH',[14,9,7,9]),('ID',[20,12,9,6])]:
   ev("roadSwitch('"+cc+"')")
   counts=ev("""()=>Object.keys(roadTopics).map(t=>{
    roadChange(t);

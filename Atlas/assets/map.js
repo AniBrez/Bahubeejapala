@@ -3,8 +3,10 @@ let mapObserver, currentMap;
 function mapMarkup(cc){
  return '<section class="map"><canvas aria-label="Interactive region map"></canvas><div class="tools"><button aria-label="Zoom in" data-zoom="1.6">+</button><button aria-label="Zoom out" data-zoom=".625">−</button><button aria-label="Reset view" data-zoom="0">'+icon('focus')+'</button></div><button class="expand" aria-label="Toggle fullscreen map">'+icon('expand')+'</button>'+(cc==='TR'?'<span class="mapnote">© OpenStreetMap</span>':'')+'</section>';
 }
-function openMap(cc,{opts=[],targets=[],pick=null,choose=null,atlas=false}={}){
+function openMap(cc,{opts=[],targets=[],pick=null,choose=null,atlas=false,blind=false}={}){
  const box=document.querySelector('.map'),cv=box.querySelector('canvas'),ctx=cv.getContext('2d'),m=MAPS[cc],rs=m.r;
+ const provinces=cc==='PHP';
+ if(provinces){cv.setAttribute('aria-label','Philippine province map');m.shade??=new Path2D(m.context)}
  const ids=Object.keys(rs).sort((a,b)=>rs[b].a-rs[a].a);
  ids.forEach(k=>rs[k].path??=new Path2D(rs[k].d));
  let w,h,x,y,s,z=1,dx=0,dy=0,labels=[],touches=new Map(),drag=false,down;
@@ -20,14 +22,27 @@ function openMap(cc,{opts=[],targets=[],pick=null,choose=null,atlas=false}={}){
   dy=Math.min(s*m.h*.5+h*.32,Math.max(-s*m.h*.5-h*.32,dy));
   x=w/2-500*s+dx-17;y=h/2-m.h*s/2+dy;
   ctx.save();ctx.translate(x,y);ctx.scale(s,s);ctx.lineJoin='round';ctx.lineWidth=.72/s;
+  if(provinces){ctx.fillStyle='#49545a';ctx.fill(m.shade,'evenodd')}
   for(const k of ids){
    let fill=atlas?regionColor(cc,k):'#385361';
+   if(provinces)fill='#70a8b8';
    if(opts.includes(k)&&!targets.length)fill='#578799';
    if(k===pick)fill=targets.length?'#da765d':'#efac62';
    if(targets.includes(k))fill='#94d765';
-   ctx.fillStyle=fill;ctx.strokeStyle='#13252d';ctx.fill(rs[k].path,'evenodd');ctx.stroke(rs[k].path)
+   ctx.fillStyle=fill;ctx.strokeStyle=provinces?'#10252e':'#13252d';ctx.fill(rs[k].path,'evenodd');ctx.stroke(rs[k].path)
   }ctx.restore();
   labels=[];
+  if(provinces){
+   // Preserve a visible tap target on tiny islands at country scale.
+   for(let id of ids)if(rs[id].a*s*s<40){
+    let [u,v]=xy(id);ctx.beginPath();ctx.arc(u,v,2.35,0,Math.PI*2);
+    ctx.fillStyle=targets.includes(id)?'#b7f775':pick===id?'#ffad65':'#70a8b8';ctx.fill()
+   }
+   if(blind){
+    if(pick){let [u,v]=xy(pick);ctx.beginPath();ctx.arc(u,v,10,0,Math.PI*2);ctx.strokeStyle='#ffbd72';ctx.lineWidth=2;ctx.stroke()}
+    return
+   }
+  }
   let priority=[...new Set([...(targets.length>3?[]:targets),pick,...(targets.length?[]:opts)].filter(k=>rs[k]))];
   const marks=priority.map(k=>xy(k)),reserve=marks.map(([a,b])=>[a-10,b-10,a+10,b+10]);
   reserve.push([w-42,0,w,119],[0,h-42,42,h]);
@@ -35,6 +50,7 @@ function openMap(cc,{opts=[],targets=[],pick=null,choose=null,atlas=false}={}){
     const [a,b]=xy(k);
     if(a<0||b<0||a>w||b>h)return;
     let t=rs[k].n;
+    if(!strong&&provinces&&z<2.1)return;
     if(!strong&&opts.length&&z<1.6)return;
     const size=strong?11:10;
     ctx.font=(strong?'700 ':'')+size+'px DM,sans-serif';ctx.textAlign='center';ctx.textBaseline='middle';
@@ -70,8 +86,8 @@ function openMap(cc,{opts=[],targets=[],pick=null,choose=null,atlas=false}={}){
   if(!choose)return;
   const near=[...new Set([...opts,pick].filter(k=>rs[k]))].map(k=>{const [u,v]=xy(k);return [Math.hypot(a-u,b-v),k]}).sort((p,q)=>p[0]-q[0])[0];
   let label=labels.find(([l,t,r,h])=>a>=l&&a<=r&&b>=t&&b<=h)?.[4];
-  let k=near&&near[0]< (opts.length?15:10)?near[1]:opts.includes(label)?label:null;
-  if(!k&&!opts.length){
+  let k=!provinces&&near&&near[0]< (opts.length?15:10)?near[1]:opts.includes(label)?label:null;
+  if(!provinces&&!k&&!opts.length){
    // A very small region can occupy less than one CSS pixel at the initial scale.
    k=ids.filter(id=>rs[id].a*s*s<42).map(id=>{
      const [cx,cy]=xy(id);return [Math.hypot(cx-a,cy-b),id]
@@ -79,6 +95,13 @@ function openMap(cc,{opts=[],targets=[],pick=null,choose=null,atlas=false}={}){
   }
   if(!k){ctx.save();ctx.resetTransform();k=ids.slice().reverse().find(k=>ctx.isPointInPath(rs[k].path,(a-x)/s,(b-y)/s,'evenodd'));ctx.restore()}
   if(!k)k=label;
+  if(!k&&provinces){
+   ctx.save();ctx.resetTransform();
+   const neutral=ctx.isPointInPath(m.shade,(a-x)/s,(b-y)/s,'evenodd');ctx.restore();
+   if(neutral)return toast('This area is outside the 82 provinces.');
+   k=ids.map(id=>{const [u,v]=xy(id);return [Math.hypot(u-a,v-b),id]}).sort((a,b)=>a[0]-b[0]).find(([d,id])=>rs[id].a*s*s<200&&d<9)?.[1];
+   if(!k)return toast('Tap land or zoom in for smaller islands.')
+  }
   if(k)choose(k);else toast('Tap a region or zoom in for more detail.')
  }
  const local=e=>{let r=cv.getBoundingClientRect();return [e.clientX-r.left,e.clientY-r.top]};
@@ -96,6 +119,6 @@ function openMap(cc,{opts=[],targets=[],pick=null,choose=null,atlas=false}={}){
  cv.onwheel=e=>{if(e.ctrlKey||box.classList.contains('big')){e.preventDefault();zoom(e.deltaY>0?.85:1.18,...local(e))}};
  box.querySelectorAll('[data-zoom]').forEach(btn=>btn.onclick=()=>zoom(+btn.dataset.zoom));
  box.querySelector('.expand').onclick=()=>{box.classList.toggle('big');zoom(0)};
- currentMap={select(k){pick=k;draw()},draw};
+ currentMap={focus(k){zoom(0);let f=4.5;dx=(500-rs[k].x)*s*f+17;dy=(m.h/2-rs[k].y)*s*f;z=f;draw()},select(k){pick=k;draw()},draw};
  mapObserver?.disconnect();mapObserver=new ResizeObserver(draw);mapObserver.observe(cv);draw();
 }

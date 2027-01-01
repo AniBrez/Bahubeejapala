@@ -11,6 +11,32 @@ function infraGraphic(d){
   const post=(x,y,w=14,c=metal)=>rect(x-w/2,y,w,130-y,c)+rect(x-w/2,y,3,130-y,'#ffffff44');
   const pin=(x,y)=>path(`M${x} ${y}v-18`,metal,3)+rect(x-5,y-18,10,10,ink,2)+rect(x-7,y-15,14,2,'#78848a');
   const arm=(y,xs=[51,111,189])=>rect(40,y,160,6,metal)+xs.map(x=>pin(x,y)).join('');
+  if(['rib','neck','cylinder'].includes(k)){
+   const n=k==='rib'?10:k==='neck'?3:4,top=k==='neck'?55:22;
+   p+=post(120,96,18)+rect(35,94,170,10,metal)+rect(116,14,8,80,ink)+rect(105,6,30,12,metal,4)+path('M0 12Q60 17 120 12T240 12',ink,2)
+   +rect(96,top,48,88-top,'#828f94',7)+repeat(n,i=>rect(90,top+i*(88-top)/n,60,k==='rib'?4:8,ink,4)+rect(93,top+i*(88-top)/n,54,2,'#566572',1))
+  }
+  if(['gamu','abra','cabinet','power','paintcode'].includes(k)){
+   p+=post(120,0,49,'#798580')+rect(92,27,56,5,ink)+rect(92,92,56,5,ink);
+   const text=(x,y,s,size,col)=>`<text x="${x}" y="${y}" text-anchor="middle" font-weight="bold" font-family="monospace" font-size="${size}" fill="${col}">${s}</text>`;
+   if(k==='paintcode')p+=rect(96,29,48,67,'#18518a')+text(120,57,'A 12',16,light)+text(120,79,'057',17,light);
+   else if(k==='cabinet')p+=rect(62,12,108,102,blue,6)+rect(71,21,87,85,'#f0f1e6',3)+rect(140,57,6,19,ink)+repeat(4,i=>rect(82,29+i*6,42,3,metal));
+   else if(k==='power')p+=rect(51,19,138,87,'#e3e7e7',6)+rect(63,34,114,36,'#dd6014',5)+text(120,57,'BRIGHT PLN',16,'white')+rect(89,78,62,13,metal,2);
+   else{let bg=k==='gamu'?ink:light,fg=k==='gamu'?light:ink;p+=rect(61,18,118,90,bg,6)+text(120,67,k==='gamu'?'GMI':'BGE',36,fg)+text(120,90,'01  087',14,fg)}
+  }
+  if(k==='offset')p+=post(87,15)+arm(28,[50,130,189])+path('M49 33L87 76L189 33',ink,4);
+  if(k==='centred')p+=post(120,15)+arm(28);
+  if(k==='aframe')p+=path('M75 133L120 22L165 133M99 76H141',metal,9)+arm(24);
+  if(k==='reverse'||k==='flush'){
+   p+=rect(94,0,45,130,'#778385')+rect(97,0,5,130,'#b3bab4');
+   p+=path(k==='reverse'?'M139 32H184V86H139':'M184 32H139V86H184',ink,8)+path('M61 59H194',metal,4)+rect(184,52,7,14,ink);
+   p+=path('M206 35H230M206 35L215 28M206 35L215 42','#a74026',3);
+  }
+  if(k==='greenlamp')p+=post(61,0,17)+path('M61 67L122 29H206M61 85L139 29','#007345',6)+rect(169,24,53,14,'#0a5c43',7)+rect(175,36,40,4,light);
+  if(k==='blue')p+=post(60,0,23,blue)+repeat(7,i=>rect(91+22*i,70,13,60,i%2?blue:light,3))+rect(87,80,151,7,blue)+rect(87,111,151,7,blue);
+  if(k==='shortlinks')p+=post(120,67,21)+rect(98,10,8,67,ink)+rect(137,10,8,67,ink)+path('M102 20H141M102 57H141',ink,2);
+  if(k==='hanging')p+=rect(108,22,24,108,metal)+repeat(5,i=>path(`M109 ${25+21*i}l22 21m0 -21l-22 21`,ink,3))+rect(15,17,210,6,metal)+[28,62,205].map(x=>path(`M${x} 21v58`,ink,3)+repeat(5,i=>rect(x-11,28+i*8,22,5,ink,2))).join('');
+  if(k==='blankmeter')p+=post(120,0,19)+rect(67,20,106,89,metal,5)+dot(120,61,32,light)+rect(97,49,46,16,ink)+dot(120,78,4,red);
   if(k==='mesh')p+=arm(24)+rect(106,24,5,106,metal)+rect(129,24,5,106,metal)+repeat(5,i=>path(`M110 ${30+i*21}l20 21m0 -21l-20 21`,metal,3));
   if(k==='slot')p+=arm(25)+rect(104,20,32,110,'#888f8d')+rect(107,29,16,101,'#586464',3)+rect(127,20,9,110,'#b7bdb5')+rect(108,32,3,97,'#444c50');
   if(k==='ladder')p+=post(120,67,21)+rect(97,11,6,72,ink)+rect(137,11,6,72,ink)+rect(103,11,3,68,metal)+rect(143,11,3,68,metal)+repeat(6,i=>path(`M100 ${17+i*10}h40`,ink,1.6))+rect(97,74,47,6,metal);
@@ -69,6 +95,6 @@ function roads(){
  Terrain:ph?'Check slope, canopy and rock together. A whole stand of trees or shrubs carries more weight than one specimen.':'Compare closed forest, dry grassland and irrigated valleys. Rainy-season growth can disguise a dry climate.'
  }[roadTopic];
  app.innerHTML=headerBar('Roadside guide')+tabs({PH:'Philippines',ID:'Indonesia'},roadCC,'roadSwitch')+tabs(roadTopics,roadTopic,'roadChange')+
- `<div class="focusbox"><span class="eyebrow">${roadTopic==='Guardrails'?'Rails & road edges':roadTopic} · ${a.length} clues</span><p>${tip}</p><small>Common clues come first. Highlighted areas are practice examples. Similar scenes can occur elsewhere.</small></div>${modeTabs()}${btn('Practice this topic '+icon('arrow'),"launch(roadSet(),NAMES[roadCC]+' · '+roadTopic)")}${heading('Compare examples')}
+ `<div class="focusbox"><span class="eyebrow">${roadTopic==='Guardrails'?'Rails & road edges':roadTopic} · ${a.length} clues</span><p>${tip}</p><small>Common clues come first. Highlighted areas are practice examples. Similar scenes can occur elsewhere.</small></div>${roadTopic==='Poles'?poleMenu():''}${modeTabs()}${btn('Practice this topic '+icon('arrow'),"launch(roadSet(),NAMES[roadCC]+' · '+roadTopic)")}${heading('Compare examples')}
  ${a.map(d=>btn(`<span class="tile">${d.pic?img(d.pic,'thumb'):diagram(d)}</span><span class="grow"><b>${esc(d.pattern?d.place:d.q)}</b><small>${d.common?'★  ':''}${esc(place(d))}</small></span>${icon('chev')}`,`openDetail('${d.id}')`,'listbtn signalrow')).join('')}`
 }

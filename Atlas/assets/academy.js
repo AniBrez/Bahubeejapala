@@ -5,7 +5,7 @@ const ruTracked=D.reading??={};
 let ruQuery='',lesson='abc',level='big',academyFrom='country',lastRound;
 function lessonEntry(cc){
  if(cc==='RU')return bar('book','Read Cyrillic','33 letters · 21 republics · 100 cities','startAcademy()');
- if(['PH','ID'].includes(cc))return bar('layers','Roadside guide','Poles, guardrails and crops','openRoads(country)');
+ if(['PH','ID'].includes(cc))return (cc==='PH'?phEntry():'')+bar('layers','Roadside guide','Poles, guardrails and crops','openRoads(country)');
  return ''
 }
 function startAcademy(){

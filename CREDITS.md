@@ -4,8 +4,10 @@ Photographs are offline WebP copies resized for study. Some covers are cropped i
 
 ## Maps, fonts and study material
 
+Additional pole references include [MetaGuessr Philippines](https://metaguessr.io/en/country/PH) and [MetaGuessr Indonesia](https://metaguessr.io/en/country/ID). Pole drawings are schematic. Regional tendencies can overlap.
+
 - [Turkey](https://github.com/theaiagent/turkiye_iller_geojson) uses data © OpenStreetMap contributors under the [ODbL](https://opendatacommons.org/licenses/odbl/1-0/).
-- [Philippines](https://github.com/faeldon/philippines-json-maps) by James Faeldon. See Atlas/assets/PH-license.txt.
+- [Philippines](https://github.com/faeldon/philippines-json-maps) by James Faeldon. The province quiz uses simplified PSGC 2026 Q3 province outlines. See Atlas/assets/PH-license.txt.
 - [France](https://github.com/gregoiredavid/france-geojson) from IGN and INSEE via Grégoire David.
 - [US states](https://github.com/PublicaMundi/MappingAPI) via PublicaMundi.
 - [Russian regions](https://github.com/imsha/russia_geojson_regions_2021) via imsha, 2021.

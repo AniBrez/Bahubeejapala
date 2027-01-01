@@ -43,21 +43,24 @@ function heading(t,more=''){return `<div class="section"><h2>${t}</h2>${more}</d
 function bar(ic,t,sub,action,disabled=false){return btn(`<span class="sym">${icon(ic)}</span><span class="grow">${t}<small>${sub}</small></span>${icon('chev')}`,action,'barrow',disabled)}
 function tabs(labels,active,func){return `<div class="tabs">${Object.entries(labels).map(([k,t])=>btn(t,func+"('"+k+"')",active==k?'active':'')).join('')}</div>`}
 function drawNav(){
- nav.hidden=['quiz','finish','detail','reading','readDone'].includes(view);
+ nav.hidden=['quiz','finish','detail','reading','readDone','locate','phDone'].includes(view);
  nav.innerHTML=[['home','Today','home'],['decks','Decks','layers'],['atlas','Map','map'],['stats','Progress','stats']].map(([k,t,ic])=>btn(icon(ic)+t,"go('"+k+"')",view===k||k==='decks'&&view==='country'?'on':'')).join('')
 }
 function go(k,keep=false){
  closeSheet();mapObserver?.disconnect();view=k;app.className=k==='country'?'deckPage':k==='stats'?'statsPage':k==='guide'?'guidePage':k;drawNav();
  if(!keep)window.scrollTo(0,0);
- ({home,decks,country:countryPage,quiz,finish,stats,atlas,detail:cardDetail,library,guide,common,roads,academy,reading,readDone})[k]();
+ ({home,decks,country:countryPage,quiz,finish,stats,atlas,detail:cardDetail,library,guide,common,roads,academy,reading,readDone,provinces,phAtlas,locate,phDone,pairQuiz})[k]();
 }
 function goBack(){
  if(!overlay.hidden){closeSheet();return}
  if($('.map.big')){$('.expand').click();return}
+ if(view==='provinces'){go(phFrom);return}
+ if(['phAtlas','locate','phDone'].includes(view)){go('provinces');return}
  if(view==='quiz'){pause();return}
  if(view==='detail'){go(prior);if(prior==='academy'&&$('.academy input')){$('.academy input').value=ruQuery;ruFind(ruQuery)}window.scrollTo(0,lastScroll);return}
  if(view==='academy'){go(academyFrom);return}
  if(view==='reading'||view==='readDone'){go('academy');return}
+ if(view==='pairQuiz'){go('roads');return}
  if(view==='roads'){go(roadFrom);return}
  if(view==='common'){go(focusFrom);return}
  if(view==='guide'){go('country');return}
@@ -79,13 +82,13 @@ function home(){
  <div class="goal"><div class="between"><b>Daily goal</b><small>${n} / ${D.goal} guesses</small></div>${meter(n,D.goal)}</div>
  ${bar('focus','Common clues','What to look for first in each country',"showCommon('US')")}
  ${bar('redo',dueN?'Review '+dueN+' due':'Quick practice',dueN?'Refresh clues before they fade':'Visual practice across all six decks',dueN?'startDue()':'startMix()')}
- ${lessonEntry('RU')}${bar('layers','Roadside guide','Philippines & Indonesia · Poles, rails and crops',"openRoads('PH')")}
+ ${phEntry()}${lessonEntry('RU')}${bar('layers','Roadside guide','Philippines & Indonesia · Poles, rails and crops',"openRoads('PH')")}
  ${heading('Country decks',btn('View all '+icon('chev'),"go('decks')",'link'))}
  <div class="grid">${codes.map(countryCard).join('')}</div>
  ${heading('Your collection')}${collections()}${!persist?'<p>Storage unavailable. Progress is temporary.</p>':''}`
 }
 function collections(){return bar('save','Saved clues',D.saved.length+' bookmarked',"openLibrary('Saved')")+bar('redo','Mistakes',CARDS.filter(miss).length+' to revisit',"openLibrary('Mistakes')")}
-function decks(){app.innerHTML=`<div class="top"><h1>Decks</h1>${round('gear','Settings','settings()')}</div><div class="muted">${CARDS.length} clues · 6 countries · Offline</div><div class="space"></div><div class="grid">${codes.map(countryCard).join('')}</div>${heading('Practice by topic')}${lessonEntry('RU')}${bar('layers','Roadside guide','Philippines & Indonesia',"openRoads('PH')")}${bar('shuffle','Mixed practice','All six countries','startMix()')}${bar('pin','Photo clues','Landscapes, streets and more',"startTopic('Photos')")}${bar('focus','Local codes','Optional area and postal codes',"startTopic('Codes')")}${bar('layers','Regional clues','Signs, road markings and local names',"startTopic('Diagrams')")}${collections()}${bar('book','All clues','Browse and search your collection',"openLibrary('All')")}`}
+function decks(){app.innerHTML=`<div class="top"><h1>Decks</h1>${round('gear','Settings','settings()')}</div><div class="muted">${CARDS.length} clues · 6 countries · Offline</div><div class="space"></div><div class="grid">${codes.map(countryCard).join('')}</div>${heading('Practice by topic')}${phEntry()}${lessonEntry('RU')}${bar('layers','Roadside guide','Philippines & Indonesia',"openRoads('PH')")}${bar('shuffle','Mixed practice','All six countries','startMix()')}${bar('pin','Photo clues','Landscapes, streets and more',"startTopic('Photos')")}${bar('focus','Local codes','Optional area and postal codes',"startTopic('Codes')")}${bar('layers','Regional clues','Signs, road markings and local names',"startTopic('Diagrams')")}${collections()}${bar('book','All clues','Browse and search your collection',"openLibrary('All')")}`}
 function topic(a,f){return a.filter(d=>f==='All'||(f==='Visual'?!d.extra:f==='Common'?d.common:f==='Photos'?d.pic:f==='Codes'?d.sign:f==='Diagrams'?d.art:f==='Saved'?bm(d):f==='Mistakes'?miss(d):f==='Due'?due(d):f===d.cat))}
 function cardRows(list){return list.map(c=>btn(`${c.pic?img(c.pic,'thumb'):'<span class="sym">'+icon('focus')+'</span>'}<span class="grow"><b>${esc(c.q)}</b><small>${c.sign?c.sign+' · ':c.reading||c.cat==='Province names'?c.art+' · ':''}${esc(c.place)} · ${esc(place(c))}</small></span>${icon(bm(c)?'save':'chev',bm(c))}`,`openDetail('${c.id}')`,'listbtn')).join('')||'<div class="blank">'+icon('book')+'No matching clues yet.</div>'}
 function chooseFilter(f){filter=f;go(view,true);const el=$('.pills .active');if(el)el.parentElement.scrollLeft=Math.max(0,el.offsetLeft-70)}
@@ -120,7 +123,7 @@ function atlasChange(k){atlasCountry=k;atlasPick='';go('atlas')}
 function atlas(){
  let cc=atlasCountry;app.innerHTML=`<div class="top"><h1>Study map</h1>${round('info','Map help','mapHelp()')}</div><div class="pills">${codes.map(k=>btn(flags[k]+' '+k,`atlasChange('${k}')`,'pill '+(k===cc?'active':''))).join('')}</div><div class="space"></div>${mapMarkup(cc)}
  <div class="between mini muted" style="margin:11px 0"><span>● Unseen</span><span style="color:#5bc3a7">● Studied</span><span class="orange">● Due</span><span class="green">● Mastered</span></div>
- ${btn(icon('pin')+' Find a place','placeList()','secondary')}<div id="local"></div>`;
+ ${btn(icon('pin')+' Find a place','placeList()','secondary')}${cc==='PH'?phEntry():''}<div id="local"></div>`;
  openMap(cc,{atlas:true,pick:atlasPick,choose:atlasSelect});atlasSelect(atlasPick)
 }
 function atlasSelect(k){atlasPick=k;currentMap.select(k);const cc=atlasCountry,a=deck(cc).filter(d=>!k||d.r.includes(k));$('#local').innerHTML=heading(k?regionName(cc,k):NAMES[cc],k?btn('Show all',"atlasSelect('')",'link'):'')+(k&&MAPS[cc].r[k].ru?'<p class="muted">'+MAPS[cc].r[k].ru+'</p>':'')+(a.length?cardRows(a):'<p class="muted">No clues in this area yet.</p>')}

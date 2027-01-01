@@ -1,7 +1,7 @@
 'use strict';
 const REPO='https://github.com/AniBrez/Bahubeejapala';
 const FILES='https://raw.githubusercontent.com/AniBrez/Bahubeejapala/main/';
-const VERSION='1.3.0', BUILD=4;
+const VERSION='1.4.0', BUILD=5;
 let checkSerial=0;
 function updates(){
  const link=`<a class="barrow" href="${REPO}">${icon('book')}<span>GitHub repository<small>AniBrez/Bahubeejapala ↗</small></span></a>`;
