@@ -1,1 +1,1 @@
-Find all 82 Philippine provinces by name on an unlabelled map. Resume rounds, review misses and practise by island group. Compare 34 pole clues in the Philippines and Indonesia with 20 new visual questions.
+Bahubeejapala Maps now checks for updates on the maps branch. This release keeps your Maps 1.4.0 progress, including the Philippine province quiz and pole comparisons.

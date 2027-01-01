@@ -16,9 +16,9 @@ check:'M4 13L9 18L20 6',pin:'M12 22Q4 14 4 9A8 8 0 0120 9Q20 14 12 22M15 9A3 3 0
 book:'M3 4Q8 3 12 6Q16 3 21 4V20Q16 19 12 22Q8 19 3 20ZM12 6V22',
 info:'M22 12A10 10 0 112 12A10 10 0 1122 12M12 11V17M12 7V7.4'};
 function icon(k,fill=false){return `<svg class="icon" viewBox="0 0 24 24" fill="${fill?'currentColor':'none'}" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${icons[k]}"/></svg>`}
-const logo='<div class="brand"><svg viewBox="25 25 58 63"><path fill="#b7f775" d="M26 68L47 29H59L39 68ZM45 68L65 29L82 68H69L64 55L57 68Z"/><path fill="#ffad65" d="M46 75H58L52 85Z"/></svg>Bahubeejapala</div>';
+const logo='<div class="brand"><svg viewBox="25 25 58 63"><path fill="#72deed" d="M26 68L47 29H59L39 68ZM45 68L65 29L82 68H69L64 55L57 68Z"/><path fill="#ffad65" d="M46 75H58L52 85Z"/></svg>Bahubeejapala Maps</div>';
 const codes=['US','ID','TR','PH','RU','FR'],covers={TR:'TR-016',PH:'p0',RU:'p14',FR:'p25',US:'p43',ID:'ID-R13'},flags={TR:'🇹🇷',PH:'🇵🇭',FR:'🇫🇷',RU:'🇷🇺',US:'🇺🇸',ID:'🇮🇩'},unit={TR:'province',PH:'region',FR:'region',RU:'federal subject',US:'state',ID:'province'};
-const key='waymark1',byID=Object.fromEntries(CARDS.map(c=>[c.id,c]));
+const key='bahubeejapala-maps1',byID=Object.fromEntries(CARDS.map(c=>[c.id,c]));
 let D={progress:{},days:{},saved:[],goal:10,mode:'guided',caption:'show',count:10,daily:{}},persist=true;
 try{Object.assign(D,JSON.parse(localStorage.getItem(key))||{})}catch(e){persist=false}
 function save(){try{localStorage.setItem(key,JSON.stringify(D))}catch(e){persist=false;toast('Progress could not be saved on this device.')}}
@@ -111,7 +111,7 @@ function markButton(id){return round('save','Bookmark',`bookmark('${id}')`,D.sav
 function modeTabs(){return tabs({guided:'Four choices',open:'Open map'},D.mode,'modeChange')}
 function modeChange(k){D.mode=k;save();if(!overlay.hidden)settings();else go(view,true)}
 function option(k,v){D[k]=+v;save();settings()}
-function settings(){modal('Practice settings',`${bar('redo','App updates','Bahubeejapala '+VERSION+' · GitHub','updates()')}<h3>Map mode</h3>${modeTabs()}<p class="txt">${D.mode==='guided'?'Tap a marked area or choose one of four place names.':'Choose any area on the country map. Search by name for small regions.'} Changes apply to the next session.</p><div class="line"></div><h3>Photo captions</h3>${tabs({show:'Show caption',hide:'Photo first'},D.caption,'setCaption')}<h3>Session size</h3>${tabs({5:'5',10:'10',20:'20',999:'All'},D.count,'setCount')}<h3>Daily goal</h3>${tabs({5:'5',10:'10',15:'15',25:'25'},D.goal,'setGoal')}<p class="txt">This device keeps your progress offline. Removing the app clears your data.</p>${bar('info','About & credits','Sources and review schedule','about()')}${btn('Done','closeSheet();go(view,true)')}`)}
+function settings(){modal('Practice settings',`${bar('redo','App updates','Bahubeejapala Maps '+VERSION+' · GitHub','updates()')}<h3>Map mode</h3>${modeTabs()}<p class="txt">${D.mode==='guided'?'Tap a marked area or choose one of four place names.':'Choose any area on the country map. Search by name for small regions.'} Changes apply to the next session.</p><div class="line"></div><h3>Photo captions</h3>${tabs({show:'Show caption',hide:'Photo first'},D.caption,'setCaption')}<h3>Session size</h3>${tabs({5:'5',10:'10',20:'20',999:'All'},D.count,'setCount')}<h3>Daily goal</h3>${tabs({5:'5',10:'10',15:'15',25:'25'},D.goal,'setGoal')}<p class="txt">This device keeps your progress offline. Removing the app clears your data.</p>${bar('info','About & credits','Sources and review schedule','about()')}${btn('Done','closeSheet();go(view,true)')}`)}
 function setCaption(v){D.caption=v;save();settings()}
 function setCount(v){option('count',v)}function setGoal(v){option('goal',v)}
 function regionColor(cc,k){

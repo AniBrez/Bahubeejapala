@@ -1,8 +1,8 @@
 {
-  "package": "app.atlas.field",
-  "versionCode": 4,
-  "versionName": "1.3.0",
-  "sha256": "21430bbc05b7caba199a0db54957b493bcd067c7279ceb1b11f25507f6c4d11b",
-  "sizeBytes": 12337178,
-  "notes": "Learn 33 Russian letters, match 21 republics to their capitals and locate 100 cities. Explore 73 Philippine and Indonesian roadside examples with pole diagrams, bridge markings and plant photos."
+  "package": "app.atlas.provinces",
+  "versionCode": 6,
+  "versionName": "1.4.1",
+  "sha256": "7749566275528f0736ed3fd813a3e14e10205fc4d1dd749a109e9745fda8176c",
+  "sizeBytes": 12480723,
+  "notes": "Bahubeejapala Maps now checks for updates on the maps branch. This release keeps your Maps 1.4.0 progress, including the Philippine province quiz and pole comparisons."
 }

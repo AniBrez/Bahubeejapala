@@ -1,22 +1,20 @@
-# Bahubeejapala
+# Bahubeejapala Maps
 
-An Android geography trainer with six offline decks, 507 map-based flashcards and 138 photographs. Previously called Waymark.
+An Android geography trainer with six offline decks, 507 map-based flashcards and 138 photographs. The maps branch carries Android package app.atlas.provinces.
 
-[Download the signed APK](https://github.com/AniBrez/Bahubeejapala/raw/refs/heads/main/Bahubeejapala.apk) · [Version and checksum](version.json) · [Source credits](CREDITS.md)
+[Download the signed APK](https://github.com/AniBrez/Bahubeejapala/raw/refs/heads/maps/Bahubeejapala.apk) · [Version and checksum](version.json) · [Source credits](CREDITS.md)
 
 ## Install and update
 
-Open the APK on Android with a current System WebView. If Waymark is installed, choose **Update**. The Android application ID, signer and on-device progress key remain unchanged. Avoid uninstalling because that deletes the locally saved history. The original Waymark version requires a manual download for this first update.
+Open the APK on Android. If you have **Bahubeejapala Maps 1.4.0**, choose **Update** to retain your Maps progress. Install 1.4.1 manually once. From 1.4.1 onward use **Settings → App updates → Check for updates**. The updater reads version.json from this branch and links to the signed APK here.
 
-From version 1.1.0 onward, open **Settings → App updates → Check for updates**. The app retrieves version.json over HTTPS from this repository only when requested. If the version code is higher, it offers a download from the fixed GitHub repository. Android checks the signing identity at installation. The app does not silently install packages. The checksum is displayed for manual comparison. Study history stays in WebView local storage. There is no account, analytics service or background polling.
+If you have **Bahubeejapala 1.3.0** or **Waymark**, Maps installs alongside it. The legacy app uses a different signing key and package. Leave it installed to keep its local history. Maps cannot import that private data. The original download and update feed remain on main.
 
-## 1.4.0 source update
+## Province and pole practice
 
 Open **Philippine provinces** on Today or in the Philippine deck. A name appears above a blank map. Tap a province, adjust the orange selection and confirm. Review the correct outline and its location tip. Choose all 82 provinces, a short round or one island group. Saved rounds and misses are independent of existing regional and reading sessions.
 
 Under **Roadside guide → Poles**, choose **Spot the difference** for ten comparisons per country. The answer explains how to distinguish similar hardware.
-
-The existing APK and version.json stay at the last signed version until a matching signer completes the release.
 
 ## New in 1.3.0
 
@@ -88,6 +86,6 @@ These are browser tests. Also test real APK installation, resuming a previous se
 
 ### Sign a build
 
-Use Java, Python 3, Apktool 2.9.3 and Android SDK build tools. Supply apktool.jar, aapt2 and apksigner.jar in the root or adjust build.sh for local tool locations. Use the original Waymark signing key for in-place updates. The build checks the signing certificate before replacing the release APK. Set KEYSTORE and PASSWORD_FILE to external paths and KEY_ALIAS to the signing alias. Run sh build.sh and python3 verify.py. Never commit the signing key, passwords or SDK tools. An independently signed fork should use its own package ID, update URLs and storage key. It cannot update a differently signed installation in place.
+Use Java, Python 3, Apktool 2.9.3 and Android SDK build tools. Supply apktool.jar, aapt2 and apksigner.jar in the root or adjust build.sh for local tool locations. Use the private Maps release keystore (alias maps) for in-place updates. The build checks the signing certificate before replacing the release APK. Set KEYSTORE and PASSWORD_FILE to external paths and KEY_ALIAS to the signing alias. Run sh build.sh and python3 verify.py. Never commit the signing key, passwords or SDK tools. An independently signed fork should use its own package ID, update URLs and storage key. It cannot update a differently signed installation in place.
 
-For a maintainer release, increase the version code, set the numeric x.y.z version in AndroidManifest.xml, apktool.yml and field.js, update whats-new.txt and rebuild. Run python3 release.py to generate version.json. Verify the APK with apksigner and check that its signing certificate matches the previous build. Commit the signed APK and version.json together with the source. Keep the names and main branch URLs stable.
+For a maintainer release, increase the version code, set the numeric x.y.z version in AndroidManifest.xml, apktool.yml and field.js, update whats-new.txt and rebuild. Run python3 release.py to generate version.json. Verify the APK with apksigner and check that its signing certificate matches the previous build. Commit the signed APK and version.json together with the source. Keep the names and maps branch URLs stable.

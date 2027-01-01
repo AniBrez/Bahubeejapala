@@ -1,4 +1,4 @@
-.class public final Lapp/atlas/field/MainActivity;
+.class public final Lapp/atlas/provinces/MainActivity;
 .super Landroid/app/Activity;
 
 .field private browser:Landroid/webkit/WebView;
@@ -14,7 +14,7 @@
     invoke-super {p0,p1}, Landroid/app/Activity;->onCreate(Landroid/os/Bundle;)V
     new-instance v0, Landroid/webkit/WebView;
     invoke-direct {v0,p0}, Landroid/webkit/WebView;-><init>(Landroid/content/Context;)V
-    iput-object v0,p0,Lapp/atlas/field/MainActivity;->browser:Landroid/webkit/WebView;
+    iput-object v0,p0,Lapp/atlas/provinces/MainActivity;->browser:Landroid/webkit/WebView;
     const v1, 0xff10171b
     invoke-virtual {v0,v1}, Landroid/webkit/WebView;->setBackgroundColor(I)V
     invoke-virtual {v0}, Landroid/webkit/WebView;->getSettings()Landroid/webkit/WebSettings;
@@ -34,10 +34,10 @@
 
 .method public onBackPressed()V
     .locals 3
-    iget-object v0,p0,Lapp/atlas/field/MainActivity;->browser:Landroid/webkit/WebView;
+    iget-object v0,p0,Lapp/atlas/provinces/MainActivity;->browser:Landroid/webkit/WebView;
     const-string v1, "window.goBack && window.goBack()"
-    new-instance v2, Lapp/atlas/field/BackResult;
-    invoke-direct {v2,p0}, Lapp/atlas/field/BackResult;-><init>(Landroid/app/Activity;)V
+    new-instance v2, Lapp/atlas/provinces/BackResult;
+    invoke-direct {v2,p0}, Lapp/atlas/provinces/BackResult;-><init>(Landroid/app/Activity;)V
     invoke-virtual {v0,v1,v2}, Landroid/webkit/WebView;->evaluateJavascript(Ljava/lang/String;Landroid/webkit/ValueCallback;)V
     return-void
 .end method

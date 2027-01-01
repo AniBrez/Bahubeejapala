@@ -4,14 +4,14 @@ with ui() as p:
  errors=[]
  p.on('pageerror',lambda e:errors.append(str(e)))
  ev=p.evaluate
- ev("""localStorage.setItem('waymark1',JSON.stringify({
+ ev("""localStorage.setItem('bahubeejapala-maps1',JSON.stringify({
    release:3,progress:{'PH-road-mesh':{n:5,run:2,correct:4}},saved:['PH-road-mesh'],
    mode:'open',count:10,goal:15,days:{'2026-12-31':{n:5,correct:4}},
    session:{ids:['PH-road-mesh'],options:['PH-road-mesh','PH-road-meter','PH-road-double','PH-road-sleeve'],
    i:0,title:'Previous session',mode:'open',results:[],graded:false,pick:'09'}
  }))""")
  p.reload()
- assert ev("""key==='waymark1' && D.goal===15 && D.mode==='open' && D.saved[0]==='PH-road-mesh' &&
+ assert ev("""key==='bahubeejapala-maps1' && D.goal===15 && D.mode==='open' && D.saved[0]==='PH-road-mesh' &&
    D.progress['PH-road-mesh'].n===5 && D.days['2026-12-31'].correct===4 && D.session.pick==='09'""")
  ev("phOpen();phStart('full')")
  assert ev("""phIds.length===82 && new Set(D.phRound.keys).size===82 &&

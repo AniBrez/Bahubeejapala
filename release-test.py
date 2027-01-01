@@ -25,13 +25,13 @@ with ui() as p:
   ev("go('home')")
  p.locator('[aria-label=Settings]').tap()
  p.get_by_text('App updates').first.tap()
- for code,desc in [(5,'up to date'),(6,'Download 1.5.0'),(0,'verify')]:
-  p.route('https://raw.githubusercontent.com/**',lambda r:r.fulfill(status=200,json={'package':'app.atlas.field','versionCode':code,'versionName':'1.5.0' if code==6 else '1.4.0','sha256':'a'*64},headers={'Access-Control-Allow-Origin':'*'}))
+ for code,desc in [(6,'up to date'),(7,'Download 1.5.0'),(0,'verify')]:
+  p.route('https://raw.githubusercontent.com/**',lambda r:r.fulfill(status=200,json={'package':'app.atlas.provinces','versionCode':code,'versionName':'1.5.0' if code==7 else '1.4.1','sha256':'a'*64},headers={'Access-Control-Allow-Origin':'*'}))
   p.locator('.checkVersion').tap()
   p.locator(".checkVersion:enabled").wait_for()
   print(p.locator('#updateStatus').inner_text())
   assert desc in p.locator('#overlay').inner_text()
-  if code==6:p.screenshot(path='update.png')
+  if code==7:p.screenshot(path='update.png')
   p.unroute('https://raw.githubusercontent.com/**')
  ev("closeSheet();go('home')")
  for i,id in enumerate(['US-cue-pole','ID-cue-trident','ID-cue-palm','US-R02','ID-R73']):
