@@ -71,6 +71,12 @@ for(const [cc,areas,t,where,area,lat,lng,yaw,note] of regionalRows.split('\n').m
  const id=cc+'-'+area.toLowerCase().normalize('NFD').replace(/[^a-z0-9]+/g,'-');
  streetScenes[id]={id,cc,areas:areas.split(','),topic:svTopics[+t],location:lat+','+lng,h:+yaw,p:2,f:45,where,name:area,note};
 }
+// The Vietnamese pole sources identify broad zones. Grade any constituent area.
+const vietnamZones={
+ 'Northern Vietnam':'01 04 08 11 12 14 15 19 20 22 24 25 31 33 37',
+ 'Central Vietnam':'38 40 42 44 46 48 51 52 56 66 68',
+ 'Southern Vietnam':'75 79 80 82 86 91 92 96'
+};
 const poleAreas={
  ID:{'Central Java':'33','North Sumatra':'12','Bali':'51','Central Sulawesi':'72','Banten':'36','East Nusa Tenggara':'53','West Kalimantan':'61','Riau':'14'},
  PH:{'Zamboanga Peninsula':'09','SOCCSKSARGEN':'12','Cagayan Valley':'02','CALABARZON':'04','Cordillera':'14','MIMAROPA':'17'}
@@ -78,5 +84,7 @@ const poleAreas={
 for(const s of Object.values(streetScenes)){
  if(!s.location&&poleAreas[s.cc]?.[s.where])s.areas=[poleAreas[s.cc][s.where]];
  s.topic??='Poles';
- if(!s.others)s.others=[...new Set(Object.values(streetScenes).filter(d=>d.cc===s.cc&&d.location&&s.where!==d.where).map(d=>d.where))]
+ if(!s.location&&s.cc==='VN'){
+  s.zone=true;s.areas=vietnamZones[s.where].split(' ')
+ }
 }

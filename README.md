@@ -1,4 +1,4 @@
-# Bahubeejapala Maps 2.0.0
+# Bahubeejapala Maps 2.1.0
 
 Seven country guides for Indonesia, the Philippines, Vietnam, Turkey, France, Russia and the United States.
 
@@ -15,16 +15,18 @@ Open **Settings → Street View**. Save a personal Google Maps Platform key for 
 ## Study
 
 - **Guides** opens quick identification tips, local practice sets and searchable references. Expand Climate, Land use, Built environment or Poles for individual scenes. Each guide has eight regional viewpoints. Google searches for nearby outdoor coverage within 3 km. The notes describe the surrounding area. Weather, vegetation, visibility and coverage vary. Turn the camera or use Explore if a feature is out of view.
-- **Practice** includes 28 additional Google panorama examples across Indonesia, the Philippines and Vietnam, with 12 two-photo comparisons. Compare the wide view and close-up. Check **Show on map** after answering where an administrative area is known. The Vietnamese pole examples teach broad zones.
+- **Practice** includes 28 additional Google panorama examples across Indonesia, the Philippines and Vietnam, with 12 two-photo comparisons. Compare the wide view and close-up. Tap the unlabelled map and confirm. The green area shows accepted answers. For pole comparisons, choose a photo first and then place the matching pole. The ten Vietnamese pole examples accept any area in the indicated broad zone. These zones group whole modern provinces for scoring.
 - **Map** lets you explore outlines or match names to unlabelled regions. Open **Philippines → Practice → Philippine provinces** for all 82 provinces. Vietnam has 34 current areas and 30 older labels. Use **Vietnam → Reference → Lookup** to match local names, telephone prefixes and registration numbers.
 - **Scripts** compares nine Cyrillic alphabets and offers language recognition. Russian reading covers 33 letters, 21 republics and 100 cities.
 - **Progress** collects saved clues, mistakes and spaced reviews. Quizzes and maps work locally on Android. Street View uses the network. No photographs ship with the app.
 
-The in-app limit is 250 image attempts per device per local day, including tests and retries. The count can reset if app data is cleared. Cloud quotas are separate. No Street View images ship in the APK. The browser preview supports links and offline content. The native Android bridge is required for key storage and in-app photographs.
+The in-app limit is 250 image attempts per device per local day, including tests and retries. The count can reset if app data is cleared. Cloud quotas are separate. No Street View images ship in the APK. Both clients request photos directly from Google.
 
 ## Share with an iPhone
 
-Run `python3 web-build.py` and serve the contents of the resulting ZIP at an HTTPS address. The archive contains the portable web client with an index page at its root. Alternatively, GitHub Pages can serve the maps branch from its root. Its index opens Atlas/assets/. Share the hosted URL. In Safari choose **Share → Add to Home Screen → Open as Web App → Add**. Each installation keeps separate local progress. Explore opens Google Maps externally. No API key is required on the web.
+Run `python3 web-build.py` and serve the contents of the resulting ZIP at an HTTPS address. The archive contains the portable web client with an index page at its root. Alternatively, GitHub Pages can serve the maps branch from its root. Its index opens Atlas/assets/. Share the hosted URL. In Safari choose **Share → Add to Home Screen → Open as Web App → Add**. Each installation keeps separate local progress. For inline photos, use **Settings → Street View** with a dedicated browser key restricted to **Street View Static API** and the exact HTTPS website shown in the settings. Test one image. Without a key, Explore still opens Google Maps.
+
+For a preconfigured version to host for friends, run `python3 web-build.py --browser-key`. Enter only a dedicated website-restricted browser key when prompted. Deploy the contents of the resulting configured ZIP to that host. Visitors can inspect the browser key and their usage counts against its project. Limit requests in Google Cloud before sharing. Keep the configured archive out of Git. No key is supplied with the standard ZIP or the APK. Never put an Android key or a signing secret in a browser build. See [Google Maps API security guidance](https://developers.google.com/maps/api-security-best-practices).
 
 ## Development
 
@@ -46,6 +48,7 @@ python3 study-test.py
 python3 province-test.py
 python3 vietnam-test.py
 python3 street-test.py
+python3 web-test.py
 ```
 
 These are browser tests. Also test real APK installation, resuming a previous session, internet access and Android back navigation on a device before distribution.

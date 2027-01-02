@@ -23,7 +23,7 @@ with ui() as p:
   ev("launch(vnPool('"+kind+"'),'Test',false,true)")
   assert ev('new Set(session.ids).size')==n
   for i in range(n):
-   assert ev('active().blind && options().length===0 && !session.pick')
+   assert ev('active().blind && !!$("canvas") && !session.pick')
    k,x,y=ev("""()=>{let {width:w,height:h,left:x,top:y}=$('canvas').getBoundingClientRect(),
     k=active().r[0],r=MAPS.VN.r[k],s=Math.min((w-58)/1000,(h-30)/MAPS.VN.h);
     return [k,x+w/2-17+(r.x-500)*s,y+h/2+(r.y-MAPS.VN.h/2)*s]}""")

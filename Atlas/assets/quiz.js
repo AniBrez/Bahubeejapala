@@ -16,26 +16,11 @@ function prepare(){
  buildOptions();D.session=session;save();go('quiz')
 }
 function buildOptions(){
- if(active().blind){session.shown=active().r[0];session.options=[];return}
- const c=active();
- let candidates=shuffle(drillDeck(c.c).filter(d=>d.r.length===1&&!c.r.includes(d.r[0])));
- candidates.sort((a,b)=>Number(b.cat===c.cat)-Number(a.cat===c.cat));
- let used=new Set(c.r),choices=[c.id];
- // Keep guided markers apart on the initial phone-sized map.
- const regions=MAPS[c.c].r;
- for(const gap of [115,65,0]){
-  for(let d of candidates){
-   const k=d.r[0],r=regions[k];
-   if(choices.length>=4)break;
-   if(used.has(k)||Array.from(used).some(t=>Math.hypot(regions[t].x-r.x,regions[t].y-r.y)<gap))continue;
-   used.add(k);choices.push(d.id)
-  }
- }
- session.shown=shuffle(c.r)[0];session.options=shuffle(choices)
+ // Retain the session fields used by earlier versions without displaying choices.
+ session.shown=active().r[0];session.options=[]
 }
 function pause(){modal('Pause practice?',`<p>Your place and answers are saved on this device.</p>${btn('Keep going','closeSheet()')}<div class="space"></div>${btn('Save and exit',"go('home')",'secondary')}`)}
 function resume(){session=D.session;if(!session.options){buildOptions();save()}go('quiz')}
-function options(){if(active().blind)return [];return session.mode==='guided'||session.hinted?session.options.map(id=>{let d=byID[id];return d===active()&&session.shown?{...d,r:[session.shown]}:d}):[]}
 function cardDetail(){
  app.classList.toggle('vnQuiz',detail.c==='VN');
  let c=detail;app.innerHTML=`<div class="top">${round('back','Back','goBack()')}<h3>${NAMES[c.c]}</h3><span class="bookmark">${markButton(c.id)}</span></div>${clueMedia(c)}<h3 class="clue">${esc(c.q)}</h3>${feedback(c)}${svRelated(c)}${mapMarkup(c.c)}${attribution(c)}${btn('Back to list','goBack()','secondary')}`;
@@ -45,34 +30,29 @@ function feedback(c){
  if(c.reading)return `<div class="answer"><h2>${esc(c.place)}</h2><p class="txt">${esc(c.why)}</p></div>`;
  let extra=MAPS[c.c].r[c.r[0]].ru;return `<div class="answer">${c.r.length>1?'<div class="eyebrow">Accepted areas</div><p class="areas">'+esc(place(c))+'</p>':'<h2>'+esc(place(c))+'</h2>'}<div class="muted">${[extra,c.place].filter(Boolean).join(' · ')}</div><p class="txt">${esc(c.why)}</p></div>`}
 function quiz(){
- const c=active(),a=options(),done=session.graded,last=session.results.at(-1);
- app.classList.toggle('vnQuiz',c.c==='VN');app.classList.toggle('vnBlind',!!c.blind&&!done);
+ const c=active(),done=session.graded,last=session.results.at(-1);
+ app.classList.toggle('vnQuiz',c.c==='VN');app.classList.toggle('vnBlind',!done);
  app.innerHTML=`<div class="top">${round('close','Pause','pause()')}<div class="row"><span class="flag">${flags[c.c]}</span><b>${NAMES[c.c]}</b></div><small>${session.i+1} / ${session.ids.length}</small><span class="bookmark">${markButton(c.id)}</span></div>
  ${meter(session.i+Number(done),session.ids.length)}${clueMedia(c)}<div class="clue strong">${esc(c.q)}</div>
- ${done?`<div class="between ${last.ok?'good':'bad'}"><b>${last.ok?'Correct':session.pick?'You chose '+regionName(c.c,session.pick):'Skipped'}</b><small>${last.ok?'+10 XP':'Review again'}</small></div>`:`<div class="between rubric"><b class="mini">${c.r.length>1?(a.length?'Choose a marked area':targetLabel(c)):"Choose a "+unit[c.c]}</b>${c.blind?'<small>Pinch to zoom</small>':btn(a.length?'Map help':'Show four choices',a.length?'guessHelp()':'hint()','link')}</div>`}
+ ${done?`<div class="between ${last.ok?'good':'bad'}"><b>${last.ok?'Correct':session.pick?'You chose '+regionName(c.c,session.pick):'Skipped'}</b><small>${last.ok?'+10 XP':'Review again'}</small></div>`:''}
  ${mapMarkup(c.c)}
  <section id="response"></section>`;
- openMap(c.c,{blind:!!c.blind&&!done,opts:a.map(d=>d.r[0]),pick:session.pick,targets:done?c.r:[],choose:done?null:selectRegion});
+ openMap(c.c,{blind:!done,pick:session.pick,targets:done?c.r:[],choose:done?null:selectRegion});
  if(done){
   $('#response').innerHTML=feedback(c)+(last.ok?`<b class="mini">How well did you know it?</b><div class="ratings">${['Guessed','Hard','Good','Easy'].map((t,i)=>btn(t+'<small>'+period(interval(i))+'</small>',`advance(${i})`,'',session.hinted&&i>1)).join('')}</div>`+(session.hinted?'<small>Hint used · review sooner</small>':''):btn((session.i+1===session.ids.length?'See results':'Next clue')+icon('arrow'),'advance(0)'))+attribution(c)+svRelated(c)
  }else paintOptions();
 }
-function guessHelp(){modal('Choose a place','<p>Tap the map or a named choice, then confirm. Pinch or use + and − to zoom. The arrows expand the map.</p><p>Markers label areas. You score for the correct area, regardless of how close you are to the photo. A clue on a shared lake can accept either shore.</p>')}
-function hint(){session.hinted=true;session.pick=null;save();go('quiz',true)}
 function selectRegion(k){
  if(session.graded)return;
- if(options().length&&!options().some(x=>x.r[0]===k)){
-  toast(regionName(active().c,k)+' · Select a marked area');return
- }
  session.pick=k;save();currentMap.select(k);paintOptions();
  if($('.map.big'))$('.expand').click();
 }
+function mapActions(selected,action,prompt='Tap an outline'){
+ return `<div class="pinHint" role="status">${selected?'Selected · Tap again to move':prompt+' · Pinch to zoom'}</div>
+ <div class="foot">${btn('Show answer',action+'(true)','secondary')}${btn('Confirm',action+'(false)','primary',!selected)}</div>`
+}
 function paintOptions(){
- let c=active(),k=session.pick,a=options();
- if(c.blind){
-  $('#response').innerHTML=`<p class="phHint">${k?'Orange marks your pick. Tap to change it.':'Tap an outline to select it.'}</p><div class="foot">${btn('Show answer','grade(true)','secondary')}${btn('Confirm '+icon('arrow'),'grade(false)','primary',!k)}</div>`;return
- }
- $('#response').innerHTML=(a.length?`<div class="choices">${a.map((d,i)=>btn(`<span class="letter">${'ABCD'[i]}</span><span>${esc(regionName(c.c,d.r[0]))}<small>${''}</small></span>`,`selectRegion('${d.r[0]}')`,'choice '+((k===d.r[0]||d.id===c.id&&c.r.includes(k))?'selected':''))).join('')}</div>`:`<div class="space"></div>${btn(icon('pin')+(k?regionName(c.c,k):'Select on map or search by name'),'placeList()','secondary')}<div class="space"></div>`)+`<div class="foot">${btn('Not sure','grade(true)','secondary')}${btn('Confirm guess '+icon('arrow'),'grade(false)','primary',!k)}</div>`
+ $('#response').innerHTML=mapActions(session.pick,'grade',active().r.length>1?'Tap any matching area':'Tap an outline')
 }
 function grade(skip){
  if(session.graded||!session.pick&&!skip)return;

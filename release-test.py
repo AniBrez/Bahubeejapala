@@ -8,8 +8,8 @@ with ui() as p:
  p.reload()
  p.locator('[aria-label=Settings]').tap()
  p.get_by_text('App updates').first.tap()
- for code,desc in [(9,'up to date'),(10,'Download 2.0.1'),(0,'verify')]:
-  p.route('https://raw.githubusercontent.com/**',lambda r:r.fulfill(status=200,json={'package':'app.atlas.provinces','versionCode':code,'versionName':'2.0.1' if code==10 else '2.0.0','sha256':'a'*64},headers={'Access-Control-Allow-Origin':'*'}))
+ for code,desc in [(10,'up to date'),(11,'Download 2.1.1'),(0,'verify')]:
+  p.route('https://raw.githubusercontent.com/**',lambda r:r.fulfill(status=200,json={'package':'app.atlas.provinces','versionCode':code,'versionName':'2.1.1' if code==11 else '2.1.0','sha256':'a'*64},headers={'Access-Control-Allow-Origin':'*'}))
   p.locator('.checkVersion').tap()
   p.locator(".checkVersion:enabled").wait_for()
   print(p.locator('#updateStatus').inner_text())

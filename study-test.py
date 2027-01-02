@@ -15,9 +15,9 @@ with ui() as p:
  p.locator('.letters button').nth(6).tap()
  assert 'Yo' in p.locator('.sheet').inner_text()
  ev("closeSheet();setLesson('rep')")
- p.get_by_text('Find the capital',exact=True).tap()
+ p.get_by_text('Locate the capital',exact=True).tap()
  start=ev("D.drill.ids[0]")
- p.get_by_text('Not sure',exact=True).tap()
+ p.get_by_text('Show answer',exact=True).tap()
  p.reload()
  ev("startAcademy();setLesson('city')")
  p.locator("button[onclick*=reading]").first.tap()
@@ -35,9 +35,11 @@ with ui() as p:
     beginDrill(kind);let n=0;
     while(D.drill){
      let s=D.drill,id=s.ids[s.i],d=lookupRu[id],b=[...document.querySelectorAll('.readchoices button')];
-     if(new Set(b.map(x=>x.lastChild.textContent)).size!==4||b.length!==4)throw Error('options '+id);
+     if(s.lesson==="abc"){if(new Set(b.map(x=>x.lastChild.textContent)).size!==4||b.length!==4)throw Error('options '+id);
      if(document.documentElement.scrollWidth>innerWidth)throw Error('overflow '+id);
      b[s.options.indexOf(id)].click();
+     }else{if(!$('canvas')||b.length)throw Error(id);s.mapPick=d.k;markPlace(false)}
+
      if(!s.results.at(-1).ok||!$('.answer').innerText.includes(d.latin))throw Error('solution '+id);
      nextReading();n++
     }

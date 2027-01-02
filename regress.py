@@ -28,7 +28,7 @@ with ui() as p:
  assert '18 / 18' in p.locator('body').inner_text()
  ev("go('home');practiceScenes('All')")
  assert ev("$('.svExternal').target==='_blank'&&$('.svExternal').href.startsWith('https://www.google.com/maps/')&&!$('.svFrame')")
- ev("svPick(1);goBack();settings()")
+ ev("svCheck(true);goBack();settings()")
  assert not p.locator('#svKey').count()
  assert not errors,errors
  print('Responsive guides, scripts, 18 examples and external Google Maps passed')

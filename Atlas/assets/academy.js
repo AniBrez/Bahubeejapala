@@ -12,7 +12,7 @@ function studySet(){
  return lessonData[lesson].filter(d=>lesson!=='city'||level==='all'||(level==='big'?d.major:d.capital))
 }
 function drillLabel(kind,l=lesson){
- return kind==='pair'?'Find the capital':kind==='back'?'Latin → Cyrillic':l==='abc'?'Cyrillic → Latin':'Read the name'
+ return l==='abc'?(kind==='back'?'Latin → Cyrillic':'Cyrillic → Latin'):kind==='pair'?'Locate the capital':kind==='back'?'Locate Latin names':'Locate Cyrillic names'
 }
 function academy(){
  const a=studySet(),s=D.drill,letters=lesson==='abc',n=a.filter(d=>ruTracked[d.id]?.correct).length;
@@ -20,12 +20,11 @@ function academy(){
  (s?bar('redo','Resume '+lessons[s.lesson].toLowerCase(),drillLabel(s.kind,s.lesson)+' · '+(s.i+1)+' / '+s.ids.length,"go('reading')"):'')+
  `<section class="panel"><div class="between"><b>${letters?'Russian alphabet':lesson==='rep'?'Republics of Russia':levels[level]}</b><small>${n} / ${a.length} correct</small></div>
  <div class="space"></div>${meter(n,a.length)}
- <p class="txt">${letters?'Approximate Latin readings for signs.':''+(lesson==='rep'?'Try matching each republic to its capital in Cyrillic.':'City map questions score the surrounding federal subject.')}</p>
+ <p class="txt">${letters?'Approximate Latin readings for signs.':''+(lesson==='rep'?'Find each republic from its name or capital.':'City map questions score the surrounding federal subject.')}</p>
  ${btn(drillLabel('read')+icon('arrow'),"beginDrill('read')")}
  <div class="space"></div>${btn(drillLabel('back'),"beginDrill('back')",'secondary')}
- ${lesson==='rep'?'<div class="space"></div>'+btn('Find the capital',"beginDrill('pair')",'secondary'):''}
+ ${lesson==='rep'?'<div class="space"></div>'+btn('Locate the capital',"beginDrill('pair')",'secondary'):''}
  <p class="muted mini">${Math.min(D.count,a.length)} per round</p></section>`+
- (letters?'':bar('map','Locate on the map',D.mode==='guided'?'Four regions · Cyrillic signs':'Open map · Cyrillic signs',"launch(studySet().map(d=>byID[d.id]),'Russia · '+lessons[lesson])"))+
  heading('Reference','<small>'+a.length+' entries</small>')+
  (letters?'<p class="txt">Tap a letter for a memory tip. Look closely at В, Н, Р, С, У and Х. Their Latin lookalikes can be misleading.</p><div class="letters">'+a.map(d=>btn('<strong>'+bothCases(d)+'</strong><small>'+d.latin+'</small>',"letterTip('"+d.id+"')",ruTracked[d.id]?.correct?'learned':'')).join('')+'</div>':
  '<input class="search" placeholder="Search Russian or Latin" oninput="ruFind(this.value)"><div id="ruList"></div>');
@@ -54,18 +53,40 @@ function newQuestion(){
   const near=x=>s.lesson==='abc'?groups.some(g=>g.includes(d.ru)&&g.includes(x.ru)):x.ru.split(' ').filter(w=>w!=='Республика').some(w=>d.ru.split(' ').some(z=>w[0]===z[0]&&z!=='Республика'));
   others.sort((a,b)=>Number(near(lookupRu[b]))-Number(near(lookupRu[a])))
  }
- s.options=shuffle([id,...others.slice(0,3)]);s.picked=null;save();go('reading')
+ s.options=shuffle([id,...others.slice(0,3)]);s.picked=null;s.mapPick=null;save();go('reading')
 }
 function reading(){
  lesson=D.drill.lesson;level=D.drill.level;
  const s=D.drill,d=lookupRu[s.ids[s.i]],done=s.picked!==null,letters=s.lesson==='abc',back=s.kind==='back',pair=s.kind==='pair';
  const show=x=>letters?bothCases(x):x.ru,answer=x=>pair?x.cap.ru:back?show(x):x.latin;
+ if(!letters)return readPlace(s,d,done);
  const ok=s.picked===d.id;
  app.innerHTML=`<div class="top">${round('back','Save and return',"go('academy')")}<b>${lessons[s.lesson]}</b><small>${s.i+1} / ${s.ids.length}</small></div>
  ${meter(s.i+Number(done),s.ids.length)}
  <div class="readsign ${letters?'bigtype':''}"><small>${drillLabel(s.kind,s.lesson)}</small><strong lang="${back?'en':'ru'}">${back?d.latin:show(d)}</strong></div>
  <div class="readchoices ${letters?'compact':''}">${s.options.map((k,i)=>btn('<span class="letter">'+('ABCD'[i])+'</span><span>'+answer(lookupRu[k])+'</span>',"markReading('"+k+"')",'choice '+(done?(k===d.id?'selected':k===s.picked?'fail':''):' '),done)).join('')}</div>
  ${done?`<div class="answer"><b class="${ok?'good':'bad'}">${ok?'Correct · +10 XP':s.picked==='skip'?'Skipped':'Review this one'}</b><h3>${show(d)} → ${d.latin}</h3><p class="txt">${ruSolution(d)}</p></div>${btn((s.i+1===s.ids.length?'See results':'Next')+icon('arrow'),'nextReading()')}`:btn('Not sure',"markReading('skip')",'secondary')}`
+}
+function readPlace(s,d,done){
+ const prompt=s.kind==='pair'?d.cap.ru:s.kind==='back'?d.latin:d.ru;
+ const task=s.kind==='pair'?'Locate the republic of this capital':s.lesson==='city'?'Locate the city’s region':'Locate the republic';
+ app.innerHTML=`<div class="top">${round('back','Save and return',"go('academy')")}<b>Russia</b><small>${s.i+1} / ${s.ids.length}</small></div>
+ ${meter(s.i+Number(done),s.ids.length)}
+ <div class="readsign"><small>${task}</small><strong>${prompt}</strong></div>
+ ${mapMarkup('RU')}<section id="readAnswer"></section>`;
+ const out=$('#readAnswer');
+ if(!done)out.innerHTML=mapActions(s.mapPick,'markPlace');
+ else out.innerHTML=`<div class="answer"><b class="${s.picked===d.id?'good':'bad'}">${s.picked===d.id?'Correct':s.picked==='skip'?'Skipped':'Look again'} · ${regionName('RU',d.k)}</b><h3>${d.ru} · ${d.latin}</h3><p class="txt">${ruSolution(d)}</p></div>${btn(s.i+1===s.ids.length?'See results':'Next','nextReading()')}`;
+ openMap('RU',{blind:!done,targets:done?[d.k]:[],pick:s.mapPick,choose:done?null:k=>{
+  s.mapPick=k;save();currentMap.select(k);out.innerHTML=mapActions(k,'markPlace');
+  if($('.map.big'))$('.expand').click()
+ }})
+}
+function markPlace(skip){
+ const s=D.drill,d=lookupRu[s.ids[s.i]];
+ if(!skip&&!s.mapPick)return;
+ if(skip)s.mapPick=null;
+ markReading(skip?'skip':s.mapPick===d.k?d.id:'miss')
 }
 function markReading(k){
  const s=D.drill;if(!s||s.picked!==null)return;

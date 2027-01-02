@@ -18,7 +18,6 @@ function restoreGroups(groups,y){
 }
 let detailGroups=[],studyGroups=[];
 const allClues=()=>Object.values(byID);
-const drillDeck=cc=>deck(cc);
 const sortedCountries=['ID','PH','VN','TR','FR','RU','US'];
 let subpage='Guide',referenceQuery='',libraryFrom='stats',atlasFrom='home';
 function drawNav(){
@@ -106,7 +105,7 @@ function countryPractice(){
  (cc==='VN'?['town','phone','plate'].map(t=>actionRow(vnLabels[t],vnPool(t).length,"mapCards('"+t+"')")).join(''):
  (nums.length?actionRow('Local codes',nums.length,"mapCards('codes')"):'')+
  (words.length?actionRow('Local names',words.length,"mapCards('words')"):''))+
- actionRow('Regional clues','Text quiz',"mapCards('notes')")+'</section>')
+ actionRow('Regional clues','Map quiz',"mapCards('notes')")+'</section>')
 }
 function mapRound(cc,full){
  const a=regionSets[cc];launch(full?shuffle(a):a,NAMES[cc]+' · '+namesOf[cc],false,full)
@@ -154,12 +153,10 @@ function atlasSelect(k){
  (MAPS[cc].r[k].ru?'<p>'+MAPS[cc].r[k].ru+'</p>':'')+cardRows(a):'<p class="muted">Tap a region to see its clues.</p>'
 }
 function settings(){
- modal('Settings',`${android?bar('focus','Street View',streetReady()?'Manage key':'Connect your key','svSettings()')+bar('redo','App updates','Version '+VERSION,'updates()'):'<p>Use Explore to open Street View in Google Maps.</p>'}
+ modal('Settings',`${bar('focus','Street View',streetReady()?'Manage key':'Connect your key','svSettings()')}${android?bar('redo','App updates','Version '+VERSION,'updates()'):''}
  <h3>Round length</h3>${tabs({5:'5',10:'10',20:'20',999:'All'},D.count,'setCount')}
- <h3>Map clues</h3>${tabs({guided:'Four choices',open:'Open map'},D.mode,'modeChange')}
  ${actionRow('About & sources',VERSION,'about()')}${streetLinks}`)
 }
-function modeChange(k){D.mode=k;save();settings()}
 function option(k,v){D[k]=+v;save();settings()}
 function about(){
  modal('About',`<p>Bahubeejapala Maps ${VERSION}</p><p>Street View uses live imagery. Conditions vary with season and capture date. Regional clues can overlap.</p>

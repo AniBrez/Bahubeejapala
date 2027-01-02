@@ -1,8 +1,8 @@
 {
   "package": "app.atlas.provinces",
-  "versionCode": 9,
-  "versionName": "2.0.0",
-  "sha256": "774fe86fdfdf887c2f682b1b6408ee4bd97c4310f2ec81cc8e905f77c78d7919",
-  "sizeBytes": 813317,
-  "notes": "Seven streamlined guides, 56 regional Street View locations, 28 pole examples and name-to-map quizzes. Compare nine Cyrillic alphabets in Scripts. Your Android key stays on this device."
+  "versionCode": 10,
+  "versionName": "2.1.0",
+  "sha256": "39e7eeec8ced65b4d2f8e1d559bbbe8d421f37a89a5e1a6af949dcdae9522d73",
+  "sizeBytes": 813383,
+  "notes": "Tap an unlabelled map to answer every location question. Street View, pole comparisons and Russian place names now show your pick and the correct area. The web edition supports inline Google Street View."
 }
