@@ -200,7 +200,7 @@
     :start
     invoke-virtual {v0}, Landroid/net/Uri;->getEncodedQuery()Ljava/lang/String;
     move-result-object v0
-    const-string v1, "pano=[A-Za-z0-9_-]{20,120}&heading=[0-9.]{1,7}&pitch=-?[0-9.]{1,6}&fov=[0-9]{1,3}"
+    const-string v1, "(?:pano=[A-Za-z0-9_-]{20,120}|location=-?[0-9.]{1,10},-?[0-9.]{1,10}&radius=3000&source=outdoor)&heading=[0-9.]{1,7}&pitch=-?[0-9.]{1,6}&fov=[0-9]{1,3}"
     invoke-virtual {v0,v1}, Ljava/lang/String;->matches(Ljava/lang/String;)Z
     move-result v1
     if-eqz v1, :failure

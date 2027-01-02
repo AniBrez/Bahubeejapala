@@ -87,11 +87,11 @@ function openMap(cc,{opts=[],targets=[],pick=null,choose=null,atlas=false,blind=
   const near=[...new Set([...opts,pick].filter(k=>rs[k]))].map(k=>{const [u,v]=xy(k);return [Math.hypot(a-u,b-v),k]}).sort((p,q)=>p[0]-q[0])[0];
   let label=labels.find(([l,t,r,h])=>a>=l&&a<=r&&b>=t&&b<=h)?.[4];
   let k=!blind&&!provinces&&near&&near[0]< (opts.length?15:10)?near[1]:opts.includes(label)?label:null;
-  if(!blind&&!provinces&&!k&&!opts.length){
-   // A very small region can occupy less than one CSS pixel at the initial scale.
-   k=ids.filter(id=>rs[id].a*s*s<42).map(id=>{
+  if(!provinces&&!k&&!opts.length){
+   // Account for rounding to CSS pixels near narrow regions and tiny island markers.
+   k=ids.map(id=>{
      const [cx,cy]=xy(id);return [Math.hypot(cx-a,cy-b),id]
-   }).sort((p,q)=>p[0]-q[0]).find(e=>e[0]<(rs[e[1]].a*s*s<20?1.2:.8))?.[1]
+   }).sort((p,q)=>p[0]-q[0]).find(([d,id])=>d<(blind&&rs[id].a*s*s<40?2.35:1.25))?.[1]
   }
   if(!k){ctx.save();ctx.resetTransform();k=ids.slice().reverse().find(k=>ctx.isPointInPath(rs[k].path,(a-x)/s,(b-y)/s,'evenodd'));ctx.restore()}
   if(!k)k=label;

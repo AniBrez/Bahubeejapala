@@ -3,11 +3,6 @@ const lessons={abc:'Alphabet',rep:'Republics',city:'Cities'},levels={big:'16 lar
 const lessonData={abc:alphabet,rep:republics,city:cities},lookupRu=Object.fromEntries(Object.values(lessonData).flat().map(x=>[x.id,x]));
 const ruTracked=D.reading??={};
 let ruQuery='',lesson='abc',level='big',academyFrom='country',lastRound;
-function lessonEntry(cc){
- if(cc==='RU')return bar('book','Read Cyrillic','33 letters · 21 republics · 100 cities','startAcademy()');
- if(['PH','ID'].includes(cc))return (cc==='PH'?phEntry():'')+bar('layers','Roadside guide','Poles, guardrails and crops','openRoads(country)');
- return ''
-}
 function startAcademy(){
  ruQuery='';academyFrom=view==='finish'?'home':view;lesson=D.drill?.lesson||'abc';level=D.drill?.level||'big';go('academy')
 }
@@ -21,15 +16,15 @@ function drillLabel(kind,l=lesson){
 }
 function academy(){
  const a=studySet(),s=D.drill,letters=lesson==='abc',n=a.filter(d=>ruTracked[d.id]?.correct).length;
- app.innerHTML=headerBar('Read Cyrillic')+tabs(lessons,lesson,'setLesson')+(lesson==='city'?tabs(levels,level,'setLevel'):'')+
+ app.innerHTML=headerBar('Russian')+tabs(lessons,lesson,'setLesson')+(lesson==='city'?tabs(levels,level,'setLevel'):'')+
  (s?bar('redo','Resume '+lessons[s.lesson].toLowerCase(),drillLabel(s.kind,s.lesson)+' · '+(s.i+1)+' / '+s.ids.length,"go('reading')"):'')+
  `<section class="panel"><div class="between"><b>${letters?'Russian alphabet':lesson==='rep'?'Republics of Russia':levels[level]}</b><small>${n} / ${a.length} correct</small></div>
  <div class="space"></div>${meter(n,a.length)}
- <p class="txt">${letters?'Learn both cases. The Latin key approximates sign spelling. The two signs have no sound of their own.':'Read the Russian spelling, then check the Latin reading and map name. '+(lesson==='rep'?'Try matching each republic to its capital in Cyrillic.':'City map questions score the surrounding federal subject.')}</p>
+ <p class="txt">${letters?'Approximate Latin readings for signs.':''+(lesson==='rep'?'Try matching each republic to its capital in Cyrillic.':'City map questions score the surrounding federal subject.')}</p>
  ${btn(drillLabel('read')+icon('arrow'),"beginDrill('read')")}
  <div class="space"></div>${btn(drillLabel('back'),"beginDrill('back')",'secondary')}
  ${lesson==='rep'?'<div class="space"></div>'+btn('Find the capital',"beginDrill('pair')",'secondary'):''}
- <p class="muted mini">Up to ${Math.min(D.count,a.length)} questions per round · Change session size in Settings. A correct reading counts once per entry.</p></section>`+
+ <p class="muted mini">${Math.min(D.count,a.length)} per round</p></section>`+
  (letters?'':bar('map','Locate on the map',D.mode==='guided'?'Four regions · Cyrillic signs':'Open map · Cyrillic signs',"launch(studySet().map(d=>byID[d.id]),'Russia · '+lessons[lesson])"))+
  heading('Reference','<small>'+a.length+' entries</small>')+
  (letters?'<p class="txt">Tap a letter for a memory tip. Look closely at В, Н, Р, С, У and Х. Their Latin lookalikes can be misleading.</p><div class="letters">'+a.map(d=>btn('<strong>'+bothCases(d)+'</strong><small>'+d.latin+'</small>',"letterTip('"+d.id+"')",ruTracked[d.id]?.correct?'learned':'')).join('')+'</div>':

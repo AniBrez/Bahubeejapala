@@ -1,8 +1,8 @@
 {
   "package": "app.atlas.provinces",
-  "versionCode": 8,
-  "versionName": "1.6.0",
-  "sha256": "65e873ba3e397ad75321319cc2b141b780ab16d555de969a6c0f062d4593e1bf",
-  "sizeBytes": 12546771,
-  "notes": "Street View pole practice for Indonesia, the Philippines and Vietnam. Add your own Street View Static API key in Settings to try 28 real viewpoints, road and close-up angles, and 12 comparisons. Offline quizzes remain available."
+  "versionCode": 9,
+  "versionName": "2.0.0",
+  "sha256": "774fe86fdfdf887c2f682b1b6408ee4bd97c4310f2ec81cc8e905f77c78d7919",
+  "sizeBytes": 813317,
+  "notes": "Seven streamlined guides, 56 regional Street View locations, 28 pole examples and name-to-map quizzes. Compare nine Cyrillic alphabets in Scripts. Your Android key stays on this device."
 }

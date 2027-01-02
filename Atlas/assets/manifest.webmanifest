@@ -1,0 +1,10 @@
+{
+ "name":"Bahubeejapala Maps",
+ "short_name":"Maps",
+ "display":"standalone",
+ "start_url":"./",
+ "scope":"./",
+ "background_color":"#10171b",
+ "theme_color":"#10171b",
+ "icons":[{"src":"icon.png","sizes":"512x512","type":"image/png"}]
+}

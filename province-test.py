@@ -32,11 +32,5 @@ with ui() as p:
  assert ev("D.phRound.keys.length===1 && D.session.pick==='09'")
  ev('resume()')
  assert ev("view==='quiz' && active().id==='PH-road-mesh' && session.pick==='09'")
- for cc in ['PH','ID']:
-  ev("go('home');openRoads('"+cc+"');startPairs()")
-  for i in range(10):
-   ev("pickPair(poleRun.items[poleRun.i].side)")
-   p.locator('button.primary').first.click()
-  assert ev("document.body.innerText.includes('10 / 10')")
  assert not errors,errors
- print('Old data, 82 province taps, pause and retry, both pole sets passed.')
+ print('Old data, 82 province taps, pause and retry passed.')

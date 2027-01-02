@@ -1,1644 +1,535 @@
-const NAMES={
- "TR": "Turkey",
- "PH": "Philippines",
- "RU": "Russia",
- "FR": "France",
- "US": "United States",
- "ID": "Indonesia"
-}, CARDS=[
- {
-  "id": "TR-001",
-  "c": "TR",
-  "r": [
-   "53"
-  ],
-  "place": "Rize hills",
-  "cat": "Crops",
-  "q": "Clipped rows of tea on a wet Black Sea hillside",
-  "why": "The bushes form low, continuous bands that follow the slope. This is tea country on the eastern Black Sea coast. Compare the separated crowns of the hazelnut orchard.",
-  "pic": "TR-001",
-  "common": true
- },
- {
-  "id": "TR-002",
-  "c": "TR",
-  "r": [
-   "34"
-  ],
-  "place": "Kadıköy",
-  "cat": "Street signs",
-  "q": "A two-way arrow, a turquoise strip and the word Kadıköy",
-  "why": "Read KADIKÖY in the turquoise strip. That puts you on the Asian side of İstanbul. The small two-way arrow between the house numbers is useful when the district name is blurry.",
-  "pic": "TR-002"
- },
- {
-  "id": "TR-003",
-  "c": "TR",
-  "r": [
-   "06",
-   "42",
-   "68"
-  ],
-  "place": "Tuz Gölü basin",
-  "cat": "Lakes",
-  "q": "A pale, almost level salt pan on the central plateau",
-  "why": "The pale surface stretches almost to the horizon, with only a low ridge beyond it. At Tuz Gölü, shallow water recedes to expose salt. Look for relief around the shore before guessing Lake Van.",
-  "pic": "TR-003"
- },
- {
-  "id": "TR-004",
-  "c": "TR",
-  "r": [
-   "05"
-  ],
-  "place": "Amasya",
-  "cat": "Architecture",
-  "q": "Riverside houses directly below tombs cut into the rock",
-  "why": "Trace the riverbank up past the wooden balconies. The dark rectangular openings high in the rock are royal tombs. That vertical sequence is more useful than the style of the houses alone.",
-  "pic": "TR-004",
-  "common": true
- },
- {
-  "id": "TR-005",
-  "c": "TR",
-  "r": [
-   "07"
-  ],
-  "place": "Demre plain",
-  "cat": "Crops",
-  "q": "A coastal plain of greenhouses around Demre",
-  "why": "These pale rectangles are greenhouses. The rectangles occupy individual farm plots, with trees and access roads between them. Plastic and glass roofs cover much of this strip of the Mediterranean coast west of Antalya.",
-  "pic": "TR-005",
-  "common": true
- },
- {
-  "id": "TR-006",
-  "c": "TR",
-  "r": [
-   "76"
-  ],
-  "place": "Iğdır plain",
-  "cat": "Mountains",
-  "q": "Looking south to Mount Ararat from the low Aras plain",
-  "why": "The huge snow dome rises above the low Aras valley. Ağrı Dağı is Mount Ararat. From this side the summit lies south of the viewer, so place your guess on the plain, away from the peak.",
-  "pic": "TR-006"
- },
- {
-  "id": "TR-007",
-  "c": "TR",
-  "r": [
-   "42"
-  ],
-  "place": "Konya",
-  "cat": "Road signs",
-  "q": "Meram is minutes away. Karaman and Adana are signposted ahead.",
-  "why": "Use the local destinations first. Meram is a district of Konya. The hospitals and travel times on the left locate you more precisely than the distant cities on the right.",
-  "pic": "TR-007"
- },
- {
-  "id": "TR-008",
-  "c": "TR",
-  "r": [
-   "78"
-  ],
-  "place": "Safranbolu",
-  "cat": "Architecture",
-  "q": "Ottoman homes clustered on the hills of Safranbolu",
-  "why": "White upper floors project over dark timber bases, and red roofs overlap down the hillside. The province settles it. Similar Ottoman houses survive elsewhere, including along the river in Amasya.",
-  "pic": "TR-008"
- },
- {
-  "id": "TR-009",
-  "c": "TR",
-  "r": [
-   "07"
-  ],
-  "place": "Antalya",
-  "cat": "Coasts",
-  "q": "A city on low sea cliffs facing the Taurus Mountains across a gulf",
-  "why": "Follow the straight lip of the cliff under the buildings on the right. Across the gulf, a rugged mountain wall comes down to the Mediterranean. The pairing is typical of central Antalya.",
-  "pic": "TR-009"
- },
- {
-  "id": "TR-010",
-  "c": "TR",
-  "r": [
-   "36"
-  ],
-  "place": "Ani",
-  "cat": "History",
-  "q": "Outer walls of Ani on a grassy plateau near the Armenian border",
-  "why": "The ruined outer walls run over an open plateau near the Armenian border. At Ani, the grassland continues around the walls. Compare the urban setting of the walls.",
-  "pic": "TR-010"
- },
- {
-  "id": "TR-011",
-  "c": "TR",
-  "r": [
-   "28"
-  ],
-  "place": "Espiye",
-  "cat": "Crops",
-  "q": "A young hazelnut orchard near Espiye on the Black Sea",
-  "why": "These separate shrubs are hazelnuts. Look for individual rounded clumps separated by patches of bare earth. This is a young hazelnut orchard in Espiye. Tea tends to form much denser, clipped bands when mature.",
-  "pic": "TR-011",
-  "common": true
- },
- {
-  "id": "TR-012",
-  "c": "TR",
-  "r": [
-   "34"
-  ],
-  "place": "Bosphorus Bridge",
-  "cat": "Crossings",
-  "q": "A suspension bridge linking Europe and Asia",
-  "why": "The suspension bridge spans the strait between the two sides of İstanbul. The Golden Horn is also in the city, but both banks of that inlet lie on the European side.",
-  "pic": "TR-012"
- },
- {
-  "id": "TR-013",
-  "c": "TR",
-  "r": [
-   "50"
-  ],
-  "place": "Göreme",
-  "cat": "Terrain",
-  "q": "Rock-cut dwellings and eroded spires around Göreme",
-  "why": "Look for openings cut into pale, tapering rock towers. The broader Cappadocia landscape crosses provincial borders. Göreme itself puts the marker in Nevşehir.",
-  "pic": "TR-013"
- },
- {
-  "id": "TR-014",
-  "c": "TR",
-  "r": [
-   "26"
-  ],
-  "place": "Eskişehir",
-  "cat": "Transit",
-  "q": "An orange-banded tram on the ESTRAM network",
-  "why": "The name ESTRAM ties this vehicle to Eskişehir. Remember the orange band wrapping around the nose and the dark window strip as supporting clues. Other fleets can also use orange.",
-  "pic": "TR-014"
- },
- {
-  "id": "TR-015",
-  "c": "TR",
-  "r": [
-   "21"
-  ],
-  "place": "Diyarbakır",
-  "cat": "Architecture",
-  "q": "Dark basalt fortifications beside the Tigris",
-  "why": "Notice the near-black masonry between the projecting towers. Local volcanic stone gives the walls their dark tone. The pale stone of old Mardin makes a useful contrast.",
-  "pic": "TR-015"
- },
- {
-  "id": "TR-016",
-  "c": "TR",
-  "r": [
-   "61"
-  ],
-  "place": "Uzungöl",
-  "cat": "Lakes",
-  "q": "A wooded valley closing around Uzungöl",
-  "why": "The valley barely leaves space for a village between the water and the forest. This is Uzungöl in the mountains inland from the eastern Black Sea coast. The green slopes are a stronger regional clue than the roofs.",
-  "pic": "TR-016"
- },
- {
-  "id": "TR-017",
-  "c": "TR",
-  "r": [
-   "06"
-  ],
-  "place": "Çankaya",
-  "cat": "City form",
-  "q": "A layered skyline seen from Çankaya",
-  "why": "The towers rise behind a broad belt of apartment buildings in Ankara. The skyline helps with recognition, but the district name Çankaya is the decisive clue.",
-  "pic": "TR-017"
- },
- {
-  "id": "TR-018",
-  "c": "TR",
-  "r": [
-   "65",
-   "13"
-  ],
-  "place": "Lake Van",
-  "cat": "Mountains",
-  "q": "Lake Van with Süphan beyond the water",
-  "why": "Süphan rises on the northern side of Lake Van in Bitlis province. The map pairs the observer’s side with the far shore. Keep the water in your mental picture when distinguishing this peak from Ararat.",
-  "pic": "TR-018"
- },
- {
-  "id": "TR-019",
-  "c": "TR",
-  "r": [
-   "35"
-  ],
-  "place": "Konak Square",
-  "cat": "Landmarks",
-  "q": "A slender clock tower in Konak Square",
-  "why": "The narrow clock tower has an open, many-arched base and a small pointed cap. Tie that silhouette to Konak Square near the İzmir waterfront. Palms alone would leave several coastal cities in play.",
-  "pic": "TR-019"
- },
- {
-  "id": "TR-020",
-  "c": "TR",
-  "r": [
-   "63"
-  ],
-  "place": "Harran plain",
-  "cat": "Crops",
-  "q": "Harvest stacks on the Harran plain before irrigation in 1989",
-  "why": "Those cones are stacks in a harvested field. The Harran plain lies south of Şanlıurfa city. Irrigation has since changed the crops and colours, so use this as a historical comparison.",
-  "pic": "TR-020"
- },
- {
-  "id": "TR-021",
-  "c": "TR",
-  "r": [
-   "38"
-  ],
-  "place": "Kayseri",
-  "cat": "Mountains",
-  "q": "Looking south at Mount Erciyes from a city park",
-  "why": "Look between the trees for the ridges around the summit. Erciyes is the landmark south of Kayseri. Near Aksaray, the comparable volcanic landmark is Hasan Dağı.",
-  "pic": "TR-021"
- },
- {
-  "id": "TR-022",
-  "c": "TR",
-  "r": [
-   "47"
-  ],
-  "place": "Mardin",
-  "cat": "City form",
-  "q": "Flat roofs above the wide Mesopotamian plain",
-  "why": "The roofs step down sharply toward a broad, dry horizon. Old Mardin looks out over the plain to the south. Amasya also has steep relief, but the opposite wall of its narrow valley fills the view.",
-  "pic": "TR-022",
-  "common": true
- },
- {
-  "id": "TR-023",
-  "c": "TR",
-  "r": [
-   "65"
-  ],
-  "place": "Akdamar Island",
-  "cat": "Lakes",
-  "q": "Akdamar Island on the southern side of Lake Van",
-  "why": "The rocky island rises out of deep blue water off the southern shore of Lake Van. Akdamar is near Gevaş in Van province. The lake also borders Bitlis to the west.",
-  "pic": "TR-023"
- },
- {
-  "id": "TR-024",
-  "c": "TR",
-  "r": [
-   "06"
-  ],
-  "place": "Çankaya",
-  "cat": "Street signs",
-  "q": "Red street signs with Çankaya in the small print",
-  "why": "Read the bottom edge of the sign. Esatoğlu Mahallesi is the neighbourhood and Çankaya the district. Ankara uses red signs as well as the familiar blue ones. Compare the Kadıköy sign.",
-  "pic": "TR-024",
-  "common": true
- },
- {
-  "id": "TR-025",
-  "c": "TR",
-  "r": [
-   "20"
-  ],
-  "place": "Pamukkale",
-  "cat": "Terrain",
-  "q": "White travertine pools at Pamukkale",
-  "why": "Water pools behind curved mineral rims at several heights. Travertine builds up in steps here. A dry salt lake such as Tuz Gölü gives a much flatter white surface.",
-  "pic": "TR-025"
- },
- {
-  "id": "PH-001",
-  "c": "PH",
-  "r": [
-   "05"
-  ],
-  "place": "Legazpi · Albay",
-  "cat": "Terrain",
-  "q": "A near-perfect volcanic cone beside the gulf",
-  "why": "Mayon’s long, almost symmetric slopes dominate the Legazpi skyline. Place Albay on the Bicol peninsula in southeast Luzon.",
-  "pic": "p0"
- },
- {
-  "id": "PH-002",
-  "c": "PH",
-  "r": [
-   "14"
-  ],
-  "place": "Banaue · Ifugao",
-  "cat": "Farming",
-  "q": "Rice terraces carved into steep mountain slopes",
-  "why": "These paddies follow the contours around Banaue in Ifugao. Rice grows across the country, but the height and narrow ledges point to the Cordillera.",
-  "pic": "p1",
-  "common": true
- },
- {
-  "id": "PH-003",
-  "c": "PH",
-  "r": [
-   "07"
-  ],
-  "place": "Carmen · Bohol",
-  "cat": "Terrain",
-  "q": "A field of rounded hills of similar height",
-  "why": "These are Bohol’s Chocolate Hills. Grass gives them a brown tint in the dry season. Look for dozens of similar cones rather than one large volcano.",
-  "pic": "p2"
- },
- {
-  "id": "PH-004",
-  "c": "PH",
-  "r": [
-   "01"
-  ],
-  "place": "Vigan · Ilocos Sur",
-  "cat": "Streets",
-  "q": "A cobbled street lined with old trading houses",
-  "why": "This is Calle Crisologo in Vigan on the west coast of northern Luzon. Look for projecting upper floors and closely spaced old houses.",
-  "pic": "p3"
- },
- {
-  "id": "PH-005",
-  "c": "PH",
-  "r": [
-   "11"
-  ],
-  "place": "Davao City",
-  "cat": "Cities",
-  "q": "A port city below Mount Apo, on a southern gulf",
-  "why": "Davao City faces the Davao Gulf in southeastern Mindanao. The broad urban plain is useful context, but the name of the mountain is the strongest clue.",
-  "pic": "p4"
- },
- {
-  "id": "PH-006",
-  "c": "PH",
-  "r": [
-   "07"
-  ],
-  "place": "Cebu City",
-  "cat": "Transport",
-  "q": "A jeepney marked 04L on the Lahug route",
-  "why": "Cebu uses short number and letter route codes. Lahug is in Cebu City. Use both clues together because a jeepney alone only narrows the country.",
-  "pic": "p5",
-  "common": true
- },
- {
-  "id": "PH-007",
-  "c": "PH",
-  "r": [
-   "13"
-  ],
-  "place": "Pasay",
-  "cat": "Transport",
-  "q": "An elevated train at the end of the MRT-3 line",
-  "why": "Taft Avenue station in Pasay is the southern end of Metro Manila’s MRT-3. Use rail line names to separate the capital from other large cities.",
-  "pic": "p6"
- },
- {
-  "id": "PH-008",
-  "c": "PH",
-  "r": [
-   "09"
-  ],
-  "place": "Zamboanga City",
-  "cat": "Coasts",
-  "q": "A small outrigger carrying a striped vinta sail",
-  "why": "The multicolour sail is particularly associated with Zamboanga and the Sulu archipelago. This example is off the tip of Mindanao’s western peninsula.",
-  "pic": "p7"
- },
- {
-  "id": "PH-009",
-  "c": "PH",
-  "r": [
-   "17"
-  ],
-  "place": "El Nido · Palawan",
-  "cat": "Coasts",
-  "q": "Vertical limestone walls rise from Bacuit Bay",
-  "why": "El Nido is near the northern tip of Palawan. Compare the sheer rock faces here with the smooth, grassy mounds on Bohol.",
-  "pic": "p8"
- },
- {
-  "id": "PH-010",
-  "c": "PH",
-  "r": [
-   "14"
-  ],
-  "place": "Baguio",
-  "cat": "Cities",
-  "q": "A dense hillside city in the cool Luzon highlands",
-  "why": "Baguio spreads over steep ridges in the Cordillera. Buildings climb the slopes instead of stopping at the edge of a flat urban plain.",
-  "pic": "p9",
-  "common": true
- },
- {
-  "id": "PH-011",
-  "c": "PH",
-  "r": [
-   "02"
-  ],
-  "place": "Sabtang · Batanes",
-  "cat": "Architecture",
-  "q": "Low Ivatan houses with heavy stone walls",
-  "why": "The wind-exposed Batanes islands lie north of mainland Luzon. Batanes belongs to Cagayan Valley, even though it is separated from the mainland by sea.",
-  "pic": "p10"
- },
- {
-  "id": "PH-012",
-  "c": "PH",
-  "r": [
-   "01"
-  ],
-  "place": "Bangui · Ilocos Norte",
-  "cat": "Coasts",
-  "q": "A long line of turbines directly along a north-facing beach",
-  "why": "This is Bangui Bay, near the northwestern tip of Luzon. The placement right on the beach distinguishes it from nearby wind farms on higher ground.",
-  "pic": "p11"
- },
- {
-  "id": "RU-001",
-  "c": "RU",
-  "r": [
-   "25"
-  ],
-  "place": "Vladivostok",
-  "cat": "Coasts",
-  "q": "A hilly Pacific port split by Golden Horn Bay",
-  "why": "Vladivostok wraps around a long harbour on the Sea of Japan. The built-up hills and bridge help distinguish this view from the volcanic setting of Kamchatka.",
-  "pic": "p12"
- },
- {
-  "id": "RU-002",
-  "c": "RU",
-  "r": [
-   "38"
-  ],
-  "place": "Irkutsk",
-  "cat": "Architecture",
-  "q": "Carved wooden window frames west of Lake Baikal",
-  "why": "Traditional Siberian timber houses often have decorative shutters. The location west of Baikal points to Irkutsk. Similar houses are found across Siberia.",
-  "pic": "p13",
-  "common": true
- },
- {
-  "id": "RU-003",
-  "c": "RU",
-  "r": [
-   "41"
-  ],
-  "place": "Petropavlovsk-Kamchatsky",
-  "cat": "Terrain",
-  "q": "A snow-covered cone across a Pacific bay",
-  "why": "The volcano beyond the water is Vilyuchinsky. Petropavlovsk sits beside Avacha Bay on the southern half of the Kamchatka peninsula.",
-  "pic": "p14"
- },
- {
-  "id": "RU-004",
-  "c": "RU",
-  "r": [
-   "16"
-  ],
-  "place": "Kazan",
-  "cat": "Architecture",
-  "q": "Blue-tipped minarets inside a Volga kremlin",
-  "why": "The Qol Şärif mosque stands inside Kazan’s kremlin. Tatar and Russian place names together are another useful regional clue.",
-  "pic": "p15"
- },
- {
-  "id": "RU-005",
-  "c": "RU",
-  "r": [
-   "78"
-  ],
-  "place": "St Petersburg",
-  "cat": "Streets",
-  "q": "A low bridge and a granite-lined canal in the Neva delta",
-  "why": "This is the Griboyedov Canal. Look for long, level rows of pastel buildings and tightly spaced waterways in the Baltic city.",
-  "pic": "p16"
- },
- {
-  "id": "RU-006",
-  "c": "RU",
-  "r": [
-   "23"
-  ],
-  "place": "Sochi",
-  "cat": "Coasts",
-  "q": "A Black Sea marina with a tall spired passenger terminal",
-  "why": "Sochi lies on the narrow Black Sea strip south of the main Krasnodar plain. The marina and mountain coast are useful together.",
-  "pic": "p17"
- },
- {
-  "id": "RU-007",
-  "c": "RU",
-  "r": [
-   "51"
-  ],
-  "place": "Murmansk",
-  "cat": "Terrain",
-  "q": "A city in low, rocky hills along Kola Bay",
-  "why": "Murmansk lies north of the Arctic Circle. The scattered low vegetation and long inlet distinguish it from the flat Gulf of Finland shoreline.",
-  "pic": "p18",
-  "common": true
- },
- {
-  "id": "RU-008",
-  "c": "RU",
-  "r": [
-   "77"
-  ],
-  "place": "Moscow",
-  "cat": "Architecture",
-  "q": "A stepped tower with a central spire at a river confluence",
-  "why": "The Kotelnicheskaya building is one of Moscow’s Seven Sisters. This one looks out over the meeting of the Yauza and Moskva rivers.",
-  "pic": "p19"
- },
- {
-  "id": "RU-009",
-  "c": "RU",
-  "r": [
-   "05"
-  ],
-  "place": "Chokh",
-  "cat": "Terrain",
-  "q": "Layered dry mountains above an old Caucasus village near Gunib",
-  "why": "The bare folds and terraces are characteristic of this part of highland Dagestan. Gunib is inland from the Caspian Sea.",
-  "pic": "p20",
-  "common": true
- },
- {
-  "id": "RU-010",
-  "c": "RU",
-  "r": [
-   "14"
-  ],
-  "place": "Yakutsk",
-  "cat": "Architecture",
-  "q": "A gap under an apartment block in the Lena basin",
-  "why": "Piles allow cold air beneath the building to help keep permafrost frozen. Many northern cities use them. The Lena River clue points to Yakutsk.",
-  "pic": "p21",
-  "common": true
- },
- {
-  "id": "RU-011",
-  "c": "RU",
-  "r": [
-   "54"
-  ],
-  "place": "Novosibirsk",
-  "cat": "Transport",
-  "q": "A steel railway bridge across the Ob on the Trans-Siberian route",
-  "why": "Novosibirsk grew around this crossing in western Siberia. The Ob separates it from the Yenisei crossing farther east at Krasnoyarsk.",
-  "pic": "p22"
- },
- {
-  "id": "RU-012",
-  "c": "RU",
-  "r": [
-   "39"
-  ],
-  "place": "Kaliningrad",
-  "cat": "Architecture",
-  "q": "Gabled façades along the Pregolya near the Baltic",
-  "why": "This is the modern Fishing Village quarter. The Baltic enclave lies between Poland and Lithuania, separate from the main body of Russia.",
-  "pic": "p23"
- },
- {
-  "id": "FR-001",
-  "c": "FR",
-  "r": [
-   "53"
-  ],
-  "place": "Mellionnec",
-  "cat": "Signs",
-  "q": "A town name in French and Breton",
-  "why": "Mellionnec and Melioneg are paired on the entrance sign. Breton is a Celtic language. Look for other place names beginning with Plou- or Ker- in the same area.",
-  "pic": "p24",
-  "common": true
- },
- {
-  "id": "FR-002",
-  "c": "FR",
-  "r": [
-   "44"
-  ],
-  "place": "Colmar",
-  "cat": "Architecture",
-  "q": "Painted timber frames in an old Rhine valley town",
-  "why": "Colmar is in Alsace. The visible dark framing and colourful plaster echo nearby Germany. A second clue such as an Alsatian place name helps separate this from Normandy.",
-  "pic": "p25",
-  "common": true
- },
- {
-  "id": "FR-003",
-  "c": "FR",
-  "r": [
-   "93"
-  ],
-  "place": "Provençal plateau",
-  "cat": "Farming",
-  "q": "Lavender rows on a dry plateau near the Verdon",
-  "why": "The Valensole area is a useful reference for Provençal lavender. It also grows farther north, so use the Verdon clue to narrow the choice.",
-  "pic": "p26"
- },
- {
-  "id": "FR-004",
-  "c": "FR",
-  "r": [
-   "75"
-  ],
-  "place": "Saint-Émilion",
-  "cat": "Farming",
-  "q": "Vine rows on the right bank of the Bordeaux wine area",
-  "why": "Saint-Émilion is east of Bordeaux in Gironde. Vineyard rows alone could also fit Burgundy or the Loire, so look for the regional place names.",
-  "pic": "p27"
- },
- {
-  "id": "FR-005",
-  "c": "FR",
-  "r": [
-   "32"
-  ],
-  "place": "Lille",
-  "cat": "Streets",
-  "q": "Narrow attached façades near the Belgian border",
-  "why": "This street is in Lille. Repeated tall windows and brick party walls fit the north. The border clue separates this from southwestern brick towns.",
-  "pic": "p28",
-  "common": true
- },
- {
-  "id": "FR-006",
-  "c": "FR",
-  "r": [
-   "11"
-  ],
-  "place": "Paris",
-  "cat": "Signs",
-  "q": "A dark blue street plaque with a green rim and arrondissement",
-  "why": "The small plaque above the street name identifies the 7th arrondissement. Combine the border and district number to recognise Paris.",
-  "pic": "p29",
-  "common": true
- },
- {
-  "id": "FR-007",
-  "c": "FR",
-  "r": [
-   "28"
-  ],
-  "place": "Étretat",
-  "cat": "Coasts",
-  "q": "White chalk cliffs and a natural arch on the Channel",
-  "why": "Étretat is on the Alabaster Coast in Seine-Maritime. Its pale vertical cliffs look very different from most rocky pink granite headlands farther west.",
-  "pic": "p30"
- },
- {
-  "id": "FR-008",
-  "c": "FR",
-  "r": [
-   "75"
-  ],
-  "place": "Agen",
-  "cat": "Architecture",
-  "q": "Flat red bricks in a Garonne town between Toulouse and Bordeaux",
-  "why": "Brickwork crosses the modern regional border. This is Agen in Lot-et-Garonne, west of Occitanie. The style alone could easily suggest Toulouse.",
-  "pic": "p31",
-  "common": true
- },
- {
-  "id": "FR-009",
-  "c": "FR",
-  "r": [
-   "44"
-  ],
-  "place": "Strasbourg",
-  "cat": "Transport",
-  "q": "A rounded Eurotram near the German border",
-  "why": "Strasbourg’s long, low trams have a distinctive curved glass nose. The network also crosses the Rhine to Kehl in Germany.",
-  "pic": "p32"
- },
- {
-  "id": "FR-010",
-  "c": "FR",
-  "r": [
-   "84"
-  ],
-  "place": "Clermont-Ferrand",
-  "cat": "Architecture",
-  "q": "A dark twin-spired cathedral below a chain of volcanoes",
-  "why": "Clermont-Ferrand is in the Massif Central. Dark volcanic stone makes the cathedral stand out against the lighter buildings nearby.",
-  "pic": "p33"
- },
- {
-  "id": "FR-011",
-  "c": "FR",
-  "r": [
-   "94"
-  ],
-  "place": "Bonifacio",
-  "cat": "Coasts",
-  "q": "A citadel directly above the sea facing Sardinia",
-  "why": "Bonifacio sits on white cliffs at the southern tip of Corsica. The narrow strait to Sardinia rules out the mainland chalk coast.",
-  "pic": "p34"
- },
- {
-  "id": "FR-012",
-  "c": "FR",
-  "r": [
-   "24"
-  ],
-  "place": "Chambord",
-  "cat": "Architecture",
-  "q": "A château with a dense skyline of chimneys east of Blois",
-  "why": "Chambord lies in Loir-et-Cher. The Loire crosses more than one region, so use Blois to place this part of the river.",
-  "pic": "p35"
- },
- {
-  "id": "FR-C1",
-  "c": "FR",
-  "r": [
-   "52"
-  ],
-  "place": "Nantes",
-  "cat": "Postal codes",
-  "q": "Which region contains this postal district?",
-  "sign": "44000",
-  "why": "44000 → Nantes · Pays de la Loire. Read the first two digits as a department clue for this address. Locate the department within its wider region.",
-  "extra": true
- },
- {
-  "id": "FR-C2",
-  "c": "FR",
-  "r": [
-   "93"
-  ],
-  "place": "Marseille",
-  "cat": "Postal codes",
-  "q": "Which region contains this postal district?",
-  "sign": "13008",
-  "why": "13008 → Marseille · Provence-Alpes-Côte d'Azur. Read the first two digits as a department clue for this address. Locate the department within its wider region.",
-  "extra": true
- },
- {
-  "id": "FR-C3",
-  "c": "FR",
-  "r": [
-   "84"
-  ],
-  "place": "Lyon",
-  "cat": "Postal codes",
-  "q": "Which region contains this postal district?",
-  "sign": "69003",
-  "why": "69003 → Lyon · Auvergne-Rhône-Alpes. Read the first two digits as a department clue for this address. Locate the department within its wider region.",
-  "extra": true
- },
- {
-  "id": "FR-C4",
-  "c": "FR",
-  "r": [
-   "76"
-  ],
-  "place": "Toulouse",
-  "cat": "Postal codes",
-  "q": "Which region contains this postal district?",
-  "sign": "31000",
-  "why": "31000 → Toulouse · Occitanie. Read the first two digits as a department clue for this address. Locate the department within its wider region.",
-  "extra": true
- },
- {
-  "id": "FR-C5",
-  "c": "FR",
-  "r": [
-   "28"
-  ],
-  "place": "Rouen",
-  "cat": "Postal codes",
-  "q": "Which region contains this postal district?",
-  "sign": "76000",
-  "why": "76000 → Rouen · Normandie. Read the first two digits as a department clue for this address. Locate the department within its wider region.",
-  "extra": true
- },
- {
-  "id": "FR-C6",
-  "c": "FR",
-  "r": [
-   "75"
-  ],
-  "place": "Bordeaux",
-  "cat": "Postal codes",
-  "q": "Which region contains this postal district?",
-  "sign": "33000",
-  "why": "33000 → Bordeaux · Nouvelle-Aquitaine. Read the first two digits as a department clue for this address. Locate the department within its wider region.",
-  "extra": true
- },
- {
-  "id": "FR-C7",
-  "c": "FR",
-  "r": [
-   "44"
-  ],
-  "place": "Strasbourg",
-  "cat": "Postal codes",
-  "q": "Which region contains this postal district?",
-  "sign": "67000",
-  "why": "67000 → Strasbourg · Grand Est. Read the first two digits as a department clue for this address. Locate the department within its wider region.",
-  "extra": true
- },
- {
-  "id": "FR-C8",
-  "c": "FR",
-  "r": [
-   "53"
-  ],
-  "place": "Rennes",
-  "cat": "Postal codes",
-  "q": "Which region contains this postal district?",
-  "sign": "35000",
-  "why": "35000 → Rennes · Bretagne. Read the first two digits as a department clue for this address. Locate the department within its wider region.",
-  "extra": true
- },
- {
-  "id": "PH-C1",
-  "c": "PH",
-  "r": [
-   "07"
-  ],
-  "place": "Cebu City",
-  "cat": "Area codes",
-  "q": "Where would this local landline fit?",
-  "sign": "(032)  •••  ••••",
-  "why": "32 → Cebu City · Central Visayas. Ignore the domestic trunk prefix 0. A local landline can narrow the region. Mobile prefixes do not work this way.",
-  "extra": true
- },
- {
-  "id": "PH-C2",
-  "c": "PH",
-  "r": [
-   "17"
-  ],
-  "place": "Puerto Princesa",
-  "cat": "Area codes",
-  "q": "Where would this local landline fit?",
-  "sign": "(048)  •••  ••••",
-  "why": "48 → Puerto Princesa · Mimaropa. Ignore the domestic trunk prefix 0. A local landline can narrow the region. Mobile prefixes do not work this way.",
-  "extra": true
- },
- {
-  "id": "PH-C3",
-  "c": "PH",
-  "r": [
-   "14"
-  ],
-  "place": "Baguio",
-  "cat": "Area codes",
-  "q": "Where would this local landline fit?",
-  "sign": "(074)  •••  ••••",
-  "why": "74 → Baguio · Cordillera. Ignore the domestic trunk prefix 0. A local landline can narrow the region. Mobile prefixes do not work this way.",
-  "extra": true
- },
- {
-  "id": "PH-C4",
-  "c": "PH",
-  "r": [
-   "11"
-  ],
-  "place": "Davao City",
-  "cat": "Area codes",
-  "q": "Where would this local landline fit?",
-  "sign": "(082)  •••  ••••",
-  "why": "82 → Davao City · Davao Region. Ignore the domestic trunk prefix 0. A local landline can narrow the region. Mobile prefixes do not work this way.",
-  "extra": true
- },
- {
-  "id": "PH-C5",
-  "c": "PH",
-  "r": [
-   "03"
-  ],
-  "place": "Angeles",
-  "cat": "Area codes",
-  "q": "Where would this local landline fit?",
-  "sign": "(045)  •••  ••••",
-  "why": "45 → Angeles · Central Luzon. Ignore the domestic trunk prefix 0. A local landline can narrow the region. Mobile prefixes do not work this way.",
-  "extra": true
- },
- {
-  "id": "PH-C6",
-  "c": "PH",
-  "r": [
-   "18"
-  ],
-  "place": "Bacolod",
-  "cat": "Area codes",
-  "q": "Where would this local landline fit?",
-  "sign": "(034)  •••  ••••",
-  "why": "34 → Bacolod · Negros Island. Ignore the domestic trunk prefix 0. A local landline can narrow the region. Mobile prefixes do not work this way.",
-  "extra": true
- },
- {
-  "id": "PH-C7",
-  "c": "PH",
-  "r": [
-   "08"
-  ],
-  "place": "Tacloban",
-  "cat": "Area codes",
-  "q": "Where would this local landline fit?",
-  "sign": "(053)  •••  ••••",
-  "why": "53 → Tacloban · Eastern Visayas. Ignore the domestic trunk prefix 0. A local landline can narrow the region. Mobile prefixes do not work this way.",
-  "extra": true
- },
- {
-  "id": "PH-C8",
-  "c": "PH",
-  "r": [
-   "05"
-  ],
-  "place": "Legazpi",
-  "cat": "Area codes",
-  "q": "Where would this local landline fit?",
-  "sign": "(052)  •••  ••••",
-  "why": "52 → Legazpi · Bicol. Ignore the domestic trunk prefix 0. A local landline can narrow the region. Mobile prefixes do not work this way.",
-  "extra": true
- },
- {
-  "id": "TR-V1",
-  "c": "TR",
-  "r": [
-   "34"
-  ],
-  "place": "İstanbul",
-  "cat": "Utilities",
-  "art": "İSKİ",
-  "q": "Which province runs this water service?",
-  "why": "The İ stands for İstanbul. Look for the abbreviation on water works and access covers around the Bosphorus."
- },
- {
-  "id": "TR-V2",
-  "c": "TR",
-  "r": [
-   "35"
-  ],
-  "place": "İzmir",
-  "cat": "Utilities",
-  "art": "İZSU",
-  "q": "Where would you find this water authority?",
-  "why": "İZ points to İzmir and su means water. Put it on the Aegean coast, south of the Gulf of Edremit."
- },
- {
-  "id": "TR-V3",
-  "c": "TR",
-  "r": [
-   "16"
-  ],
-  "place": "Bursa",
-  "cat": "Utilities",
-  "art": "BUSKİ",
-  "q": "Which province is responsible for these water works?",
-  "why": "BU is short for Bursa. Look south of the Sea of Marmara, just west of the province of Bilecik."
- },
- {
-  "id": "TR-V4",
-  "c": "TR",
-  "r": [
-   "07"
-  ],
-  "place": "Antalya",
-  "cat": "Utilities",
-  "art": "ASAT",
-  "q": "Locate the province served by this water agency.",
-  "why": "The initials are those of Antalya’s water and wastewater administration. The province follows a broad curve of the Mediterranean coast."
- },
- {
-  "id": "TR-V5",
-  "c": "TR",
-  "r": [
-   "06"
-  ],
-  "place": "Ankara",
-  "cat": "Transport",
-  "art": "EGO",
-  "q": "Where does this municipal bus operator run?",
-  "why": "EGO operates public transport in Ankara. Look for it on buses and stops in the capital, in the northern part of central Anatolia."
- },
- {
-  "id": "RU-V1",
-  "c": "RU",
-  "r": [
-   "03"
-  ],
-  "place": "Ulan-Ude",
-  "cat": "Local names",
-  "art": "Буряад Улас",
-  "q": "Locate the republic named in Buryat.",
-  "why": "Буряад is the Buryat form. Follow Lake Baikal to its eastern shore. Ulan-Ude lies southeast of the lake.",
-  "common": true
- },
- {
-  "id": "RU-V2",
-  "c": "RU",
-  "r": [
-   "14"
-  ],
-  "place": "Yakutsk",
-  "cat": "Local names",
-  "art": "Саха Өрөспүүбүлүкэтэ",
-  "q": "Which republic uses this local name?",
-  "why": "Саха reads Sakha. It is the enormous republic crossed by the Lena in northeastern Siberia. Yakutia is its other familiar name."
- },
- {
-  "id": "RU-V3",
-  "c": "RU",
-  "r": [
-   "16"
-  ],
-  "place": "Kazan",
-  "cat": "Local names",
-  "art": "Татарстан Республикасы",
-  "q": "Locate this republic on the Volga.",
-  "why": "Татарстан reads Tatarstan. Its capital Kazan sits east of the Volga, close to where the Kama joins it.",
-  "common": true
- },
- {
-  "id": "RU-V4",
-  "c": "RU",
-  "r": [
-   "21"
-  ],
-  "place": "Cheboksary",
-  "cat": "Local names",
-  "art": "Чӑваш Республики",
-  "q": "Which Volga republic is named here?",
-  "why": "The short mark over ӑ is a useful clue to Chuvash. Look immediately west of Tatarstan, on the south side of the Volga near Cheboksary."
- },
- {
-  "id": "RU-V5",
-  "c": "RU",
-  "r": [
-   "02"
-  ],
-  "place": "Ufa",
-  "cat": "Local names",
-  "art": "Башҡортостан Республикаһы",
-  "q": "Locate the republic named in Bashkir.",
-  "why": "The forms ҡ and һ help distinguish the local spelling. Bashkortostan sits against the southern Urals, east of Tatarstan."
- },
- {
-  "id": "FR-V1",
-  "c": "FR",
-  "r": [
-   "53"
-  ],
-  "place": "Quimper",
-  "cat": "Local names",
-  "art": "QUIMPER / KEMPER",
-  "q": "Which region has this pair of town names?",
-  "why": "Kemper is Breton. Quimper sits in Finistère at the western tip of the Breton peninsula.",
-  "common": true
- },
- {
-  "id": "FR-V2",
-  "c": "FR",
-  "r": [
-   "75"
-  ],
-  "place": "Bayonne",
-  "cat": "Local names",
-  "art": "BAYONNE / BAIONA",
-  "q": "Place this French and Basque town name.",
-  "why": "Baiona is Basque. Follow the Atlantic coast all the way south toward Spain, to the mouth of the Adour."
- },
- {
-  "id": "FR-V3",
-  "c": "FR",
-  "r": [
-   "76"
-  ],
-  "place": "Perpignan",
-  "cat": "Local names",
-  "art": "PERPIGNAN / PERPINYÀ",
-  "q": "Locate this Catalan-speaking area in France.",
-  "why": "The final à is part of the Catalan spelling. Perpignan is near the Mediterranean end of the Pyrenees, north of the Spanish border."
- },
- {
-  "id": "FR-V4",
-  "c": "FR",
-  "r": [
-   "94"
-  ],
-  "place": "Ajaccio",
-  "cat": "Local names",
-  "art": "AJACCIO / AIACCIU",
-  "q": "Where would you see this local spelling?",
-  "why": "Aiacciu is Corsican. The city sits on the west coast of Corsica, the French island north of Sardinia."
- },
- {
-  "id": "FR-V5",
-  "c": "FR",
-  "r": [
-   "44"
-  ],
-  "place": "Alsace",
-  "cat": "Local names",
-  "art": "MOLSHEIM / ROSHEIM",
-  "q": "Which region contains these two towns?",
-  "why": "The Germanic ending -heim is common in Alsace. These two towns lie west of Strasbourg on the French side of the Rhine."
- },
- {
-  "id": "PH-V1",
-  "c": "PH",
-  "r": [
-   "04"
-  ],
-  "place": "Quezon Province",
-  "cat": "Roadside",
-  "art": "redblue",
-  "q": "Which region fits these painted concrete blocks?",
-  "why": "Red and blue together on roadside blocks suggest Quezon in eastern Calabarzon. Follow southern Luzon toward the narrow approach to Bicol.",
-  "common": true
- },
- {
-  "id": "PH-V2",
-  "c": "PH",
-  "r": [
-   "07"
-  ],
-  "place": "Northern Cebu",
-  "cat": "Roadside",
-  "art": "edges",
-  "q": "Where are these yellow-edged blocks characteristic?",
-  "why": "White roadside blocks with yellow sides are a strong pointer toward the north of Cebu island. Compare the edges with fully painted yellow posts.",
-  "common": true
- },
- {
-  "id": "PH-V3",
-  "c": "PH",
-  "r": [
-   "14"
-  ],
-  "place": "Benguet",
-  "cat": "Roadside",
-  "art": "stripe",
-  "q": "Striped barriers on a winding road through highland pines",
-  "why": "Yellow and black also occur on Cebu. Here the cool, pine-covered mountain setting points to the Cordillera of northern Luzon.",
-  "common": true
- },
- {
-  "id": "PH-V4",
-  "c": "PH",
-  "r": [
-   "17"
-  ],
-  "place": "Mindoro",
-  "cat": "Roadside",
-  "art": "short",
-  "q": "Unusually low, narrow blocks on a road off the south coast of Luzon",
-  "why": "Small concrete blocks are a useful tendency on Mindoro. Look southwest of Batangas. Size alone is a weak clue, so check the coastal setting too."
- },
- {
-  "id": "PH-V5",
-  "c": "PH",
-  "r": [
-   "08"
-  ],
-  "place": "Northeastern Leyte",
-  "cat": "Roadside",
-  "art": "DPWH",
-  "q": "Distinctive yellow works boards on a main road facing the San Juanico Strait",
-  "why": "The public works agency is national. The combination of yellow boards and the strait points to northeastern Leyte, opposite Samar in the Eastern Visayas."
+'use strict';
+const NAMES={US:'United States',ID:'Indonesia',PH:'Philippines',VN:'Vietnam',FR:'France',RU:'Russia',TR:'Turkey'};
+const CARDS=[
+{"id":"TR-001","c":"TR","r":["53"],"place":"Rize hills","cat":"Crops","q":"Clipped rows of tea on a wet Black Sea hillside","why":"The bushes form low, continuous bands that follow the slope. This is tea country on the eastern Black Sea coast. Compare the separated crowns of the hazelnut orchard.","common":true},
+{"id":"TR-002","c":"TR","r":["34"],"place":"Kadıköy","cat":"Street signs","q":"A two-way arrow, a turquoise strip and the word Kadıköy","why":"Read KADIKÖY in the turquoise strip. That puts you on the Asian side of İstanbul. The small two-way arrow between the house numbers is useful when the district name is blurry."},
+{"id":"TR-003","c":"TR","r":["06","42","68"],"place":"Tuz Gölü basin","cat":"Lakes","q":"A pale, almost level salt pan on the central plateau","why":"The pale surface stretches almost to the horizon, with only a low ridge beyond it. At Tuz Gölü, shallow water recedes to expose salt. Look for relief around the shore before guessing Lake Van."},
+{"id":"TR-004","c":"TR","r":["05"],"place":"Amasya","cat":"Architecture","q":"Riverside houses directly below tombs cut into the rock","why":"Trace the riverbank up past the wooden balconies. The dark rectangular openings high in the rock are royal tombs. That vertical sequence is more useful than the style of the houses alone.","common":true},
+{"id":"TR-005","c":"TR","r":["07"],"place":"Demre plain","cat":"Crops","q":"A coastal plain of greenhouses around Demre","why":"These pale rectangles are greenhouses. The rectangles occupy individual farm plots, with trees and access roads between them. Plastic and glass roofs cover much of this strip of the Mediterranean coast west of Antalya.","common":true},
+{"id":"TR-006","c":"TR","r":["76"],"place":"Iğdır plain","cat":"Mountains","q":"Looking south to Mount Ararat from the low Aras plain","why":"The huge snow dome rises above the low Aras valley. Ağrı Dağı is Mount Ararat. From this side the summit lies south of the viewer, so place your guess on the plain, away from the peak."},
+{"id":"TR-007","c":"TR","r":["42"],"place":"Konya","cat":"Road signs","q":"Meram is minutes away. Karaman and Adana are signposted ahead.","why":"Use the local destinations first. Meram is a district of Konya. The hospitals and travel times on the left locate you more precisely than the distant cities on the right."},
+{"id":"TR-008","c":"TR","r":["78"],"place":"Safranbolu","cat":"Architecture","q":"Ottoman homes clustered on the hills of Safranbolu","why":"White upper floors project over dark timber bases, and red roofs overlap down the hillside. The province settles it. Similar Ottoman houses survive elsewhere, including along the river in Amasya."},
+{"id":"TR-009","c":"TR","r":["07"],"place":"Antalya","cat":"Coasts","q":"A city on low sea cliffs facing the Taurus Mountains across a gulf","why":"Follow the straight lip of the cliff under the buildings on the right. Across the gulf, a rugged mountain wall comes down to the Mediterranean. The pairing is typical of central Antalya."},
+{"id":"TR-010","c":"TR","r":["36"],"place":"Ani","cat":"History","q":"Outer walls of Ani on a grassy plateau near the Armenian border","why":"The ruined outer walls run over an open plateau near the Armenian border. At Ani, the grassland continues around the walls. Compare the urban setting of the walls."},
+{"id":"TR-011","c":"TR","r":["28"],"place":"Espiye","cat":"Crops","q":"A young hazelnut orchard near Espiye on the Black Sea","why":"These separate shrubs are hazelnuts. Look for individual rounded clumps separated by patches of bare earth. This is a young hazelnut orchard in Espiye. Tea tends to form much denser, clipped bands when mature.","common":true},
+{"id":"TR-012","c":"TR","r":["34"],"place":"Bosphorus Bridge","cat":"Crossings","q":"A suspension bridge linking Europe and Asia","why":"The suspension bridge spans the strait between the two sides of İstanbul. The Golden Horn is also in the city, but both banks of that inlet lie on the European side."},
+{"id":"TR-013","c":"TR","r":["50"],"place":"Göreme","cat":"Terrain","q":"Rock-cut dwellings and eroded spires around Göreme","why":"Look for openings cut into pale, tapering rock towers. The broader Cappadocia landscape crosses provincial borders. Göreme itself puts the marker in Nevşehir."},
+{"id":"TR-014","c":"TR","r":["26"],"place":"Eskişehir","cat":"Transit","q":"An orange-banded tram on the ESTRAM network","why":"The name ESTRAM ties this vehicle to Eskişehir. Remember the orange band wrapping around the nose and the dark window strip as supporting clues. Other fleets can also use orange."},
+{"id":"TR-015","c":"TR","r":["21"],"place":"Diyarbakır","cat":"Architecture","q":"Dark basalt fortifications beside the Tigris","why":"Notice the near-black masonry between the projecting towers. Local volcanic stone gives the walls their dark tone. The pale stone of old Mardin makes a useful contrast."},
+{"id":"TR-016","c":"TR","r":["61"],"place":"Uzungöl","cat":"Lakes","q":"A wooded valley closing around Uzungöl","why":"The valley barely leaves space for a village between the water and the forest. This is Uzungöl in the mountains inland from the eastern Black Sea coast. The green slopes are a stronger regional clue than the roofs."},
+{"id":"TR-017","c":"TR","r":["06"],"place":"Çankaya","cat":"City form","q":"A layered skyline seen from Çankaya","why":"The towers rise behind a broad belt of apartment buildings in Ankara. The skyline helps with recognition, but the district name Çankaya is the decisive clue."},
+{"id":"TR-018","c":"TR","r":["65","13"],"place":"Lake Van","cat":"Mountains","q":"Lake Van with Süphan beyond the water","why":"Süphan rises on the northern side of Lake Van in Bitlis province. The map pairs the observer’s side with the far shore. Keep the water in your mental picture when distinguishing this peak from Ararat."},
+{"id":"TR-019","c":"TR","r":["35"],"place":"Konak Square","cat":"Landmarks","q":"A slender clock tower in Konak Square","why":"The narrow clock tower has an open, many-arched base and a small pointed cap. Tie that silhouette to Konak Square near the İzmir waterfront. Palms alone would leave several coastal cities in play."},
+{"id":"TR-020","c":"TR","r":["63"],"place":"Harran plain","cat":"Crops","q":"Harvest stacks on the Harran plain before irrigation in 1989","why":"Those cones are stacks in a harvested field. The Harran plain lies south of Şanlıurfa city. Irrigation has since changed the crops and colours, so use this as a historical comparison."},
+{"id":"TR-021","c":"TR","r":["38"],"place":"Kayseri","cat":"Mountains","q":"Looking south at Mount Erciyes from a city park","why":"Look between the trees for the ridges around the summit. Erciyes is the landmark south of Kayseri. Near Aksaray, the comparable volcanic landmark is Hasan Dağı."},
+{"id":"TR-022","c":"TR","r":["47"],"place":"Mardin","cat":"City form","q":"Flat roofs above the wide Mesopotamian plain","why":"The roofs step down sharply toward a broad, dry horizon. Old Mardin looks out over the plain to the south. Amasya also has steep relief, but the opposite wall of its narrow valley fills the view.","common":true},
+{"id":"TR-023","c":"TR","r":["65"],"place":"Akdamar Island","cat":"Lakes","q":"Akdamar Island on the southern side of Lake Van","why":"The rocky island rises out of deep blue water off the southern shore of Lake Van. Akdamar is near Gevaş in Van province. The lake also borders Bitlis to the west."},
+{"id":"TR-024","c":"TR","r":["06"],"place":"Çankaya","cat":"Street signs","q":"Red street signs with Çankaya in the small print","why":"Read the bottom edge of the sign. Esatoğlu Mahallesi is the neighbourhood and Çankaya the district. Ankara uses red signs as well as the familiar blue ones. Compare the Kadıköy sign.","common":true},
+{"id":"TR-025","c":"TR","r":["20"],"place":"Pamukkale","cat":"Terrain","q":"White travertine pools at Pamukkale","why":"Water pools behind curved mineral rims at several heights. Travertine builds up in steps here. A dry salt lake such as Tuz Gölü gives a much flatter white surface."},
+{"id":"PH-001","c":"PH","r":["05"],"place":"Legazpi · Albay","cat":"Terrain","q":"A near-perfect volcanic cone beside the gulf","why":"Mayon’s long, almost symmetric slopes dominate the Legazpi skyline. Place Albay on the Bicol peninsula in southeast Luzon."},
+{"id":"PH-002","c":"PH","r":["14"],"place":"Banaue · Ifugao","cat":"Farming","q":"Rice terraces carved into steep mountain slopes","why":"These paddies follow the contours around Banaue in Ifugao. Rice grows across the country, but the height and narrow ledges point to the Cordillera.","common":true},
+{"id":"PH-003","c":"PH","r":["07"],"place":"Carmen · Bohol","cat":"Terrain","q":"A field of rounded hills of similar height","why":"These are Bohol’s Chocolate Hills. Grass gives them a brown tint in the dry season. Look for dozens of similar cones rather than one large volcano."},
+{"id":"PH-004","c":"PH","r":["01"],"place":"Vigan · Ilocos Sur","cat":"Streets","q":"A cobbled street lined with old trading houses","why":"This is Calle Crisologo in Vigan on the west coast of northern Luzon. Look for projecting upper floors and closely spaced old houses."},
+{"id":"PH-005","c":"PH","r":["11"],"place":"Davao City","cat":"Cities","q":"A port city below Mount Apo, on a southern gulf","why":"Davao City faces the Davao Gulf in southeastern Mindanao. The broad urban plain is useful context, but the name of the mountain is the strongest clue."},
+{"id":"PH-006","c":"PH","r":["07"],"place":"Cebu City","cat":"Transport","q":"A jeepney marked 04L on the Lahug route","why":"Cebu uses short number and letter route codes. Lahug is in Cebu City. Use both clues together because a jeepney alone only narrows the country.","common":true},
+{"id":"PH-007","c":"PH","r":["13"],"place":"Pasay","cat":"Transport","q":"An elevated train at the end of the MRT-3 line","why":"Taft Avenue station in Pasay is the southern end of Metro Manila’s MRT-3. Use rail line names to separate the capital from other large cities."},
+{"id":"PH-008","c":"PH","r":["09"],"place":"Zamboanga City","cat":"Coasts","q":"A small outrigger carrying a striped vinta sail","why":"The multicolour sail is particularly associated with Zamboanga and the Sulu archipelago. This example is off the tip of Mindanao’s western peninsula."},
+{"id":"PH-009","c":"PH","r":["17"],"place":"El Nido · Palawan","cat":"Coasts","q":"Vertical limestone walls rise from Bacuit Bay","why":"El Nido is near the northern tip of Palawan. Compare the sheer rock faces here with the smooth, grassy mounds on Bohol."},
+{"id":"PH-010","c":"PH","r":["14"],"place":"Baguio","cat":"Cities","q":"A dense hillside city in the cool Luzon highlands","why":"Baguio spreads over steep ridges in the Cordillera. Buildings climb the slopes instead of stopping at the edge of a flat urban plain.","common":true},
+{"id":"PH-011","c":"PH","r":["02"],"place":"Sabtang · Batanes","cat":"Architecture","q":"Low Ivatan houses with heavy stone walls","why":"The wind-exposed Batanes islands lie north of mainland Luzon. Batanes belongs to Cagayan Valley, even though it is separated from the mainland by sea."},
+{"id":"PH-012","c":"PH","r":["01"],"place":"Bangui · Ilocos Norte","cat":"Coasts","q":"A long line of turbines directly along a north-facing beach","why":"This is Bangui Bay, near the northwestern tip of Luzon. The placement right on the beach distinguishes it from nearby wind farms on higher ground."},
+{"id":"RU-001","c":"RU","r":["25"],"place":"Vladivostok","cat":"Coasts","q":"A hilly Pacific port split by Golden Horn Bay","why":"Vladivostok wraps around a long harbour on the Sea of Japan. The built-up hills and bridge help distinguish this view from the volcanic setting of Kamchatka."},
+{"id":"RU-002","c":"RU","r":["38"],"place":"Irkutsk","cat":"Architecture","q":"Carved wooden window frames west of Lake Baikal","why":"Traditional Siberian timber houses often have decorative shutters. The location west of Baikal points to Irkutsk. Similar houses are found across Siberia.","common":true},
+{"id":"RU-003","c":"RU","r":["41"],"place":"Petropavlovsk-Kamchatsky","cat":"Terrain","q":"A snow-covered cone across a Pacific bay","why":"The volcano beyond the water is Vilyuchinsky. Petropavlovsk sits beside Avacha Bay on the southern half of the Kamchatka peninsula."},
+{"id":"RU-004","c":"RU","r":["16"],"place":"Kazan","cat":"Architecture","q":"Blue-tipped minarets inside a Volga kremlin","why":"The Qol Şärif mosque stands inside Kazan’s kremlin. Tatar and Russian place names together are another useful regional clue."},
+{"id":"RU-005","c":"RU","r":["78"],"place":"St Petersburg","cat":"Streets","q":"A low bridge and a granite-lined canal in the Neva delta","why":"This is the Griboyedov Canal. Look for long, level rows of pastel buildings and tightly spaced waterways in the Baltic city."},
+{"id":"RU-006","c":"RU","r":["23"],"place":"Sochi","cat":"Coasts","q":"A Black Sea marina with a tall spired passenger terminal","why":"Sochi lies on the narrow Black Sea strip south of the main Krasnodar plain. The marina and mountain coast are useful together."},
+{"id":"RU-007","c":"RU","r":["51"],"place":"Murmansk","cat":"Terrain","q":"A city in low, rocky hills along Kola Bay","why":"Murmansk lies north of the Arctic Circle. The scattered low vegetation and long inlet distinguish it from the flat Gulf of Finland shoreline.","common":true},
+{"id":"RU-008","c":"RU","r":["77"],"place":"Moscow","cat":"Architecture","q":"A stepped tower with a central spire at a river confluence","why":"The Kotelnicheskaya building is one of Moscow’s Seven Sisters. This one looks out over the meeting of the Yauza and Moskva rivers."},
+{"id":"RU-009","c":"RU","r":["05"],"place":"Chokh","cat":"Terrain","q":"Layered dry mountains above an old Caucasus village near Gunib","why":"The bare folds and terraces are characteristic of this part of highland Dagestan. Gunib is inland from the Caspian Sea.","common":true},
+{"id":"RU-010","c":"RU","r":["14"],"place":"Yakutsk","cat":"Architecture","q":"A gap under an apartment block in the Lena basin","why":"Piles allow cold air beneath the building to help keep permafrost frozen. Many northern cities use them. The Lena River clue points to Yakutsk.","common":true},
+{"id":"RU-011","c":"RU","r":["54"],"place":"Novosibirsk","cat":"Transport","q":"A steel railway bridge across the Ob on the Trans-Siberian route","why":"Novosibirsk grew around this crossing in western Siberia. The Ob separates it from the Yenisei crossing farther east at Krasnoyarsk."},
+{"id":"RU-012","c":"RU","r":["39"],"place":"Kaliningrad","cat":"Architecture","q":"Gabled façades along the Pregolya near the Baltic","why":"This is the modern Fishing Village quarter. The Baltic enclave lies between Poland and Lithuania, separate from the main body of Russia."},
+{"id":"FR-001","c":"FR","r":["53"],"place":"Mellionnec","cat":"Signs","q":"A town name in French and Breton","why":"Mellionnec and Melioneg are paired on the entrance sign. Breton is a Celtic language. Look for other place names beginning with Plou- or Ker- in the same area.","common":true},
+{"id":"FR-002","c":"FR","r":["44"],"place":"Colmar","cat":"Architecture","q":"Painted timber frames in an old Rhine valley town","why":"Colmar is in Alsace. The visible dark framing and colourful plaster echo nearby Germany. A second clue such as an Alsatian place name helps separate this from Normandy.","common":true},
+{"id":"FR-003","c":"FR","r":["93"],"place":"Provençal plateau","cat":"Farming","q":"Lavender rows on a dry plateau near the Verdon","why":"The Valensole area is a useful reference for Provençal lavender. It also grows farther north, so use the Verdon clue to narrow the choice."},
+{"id":"FR-004","c":"FR","r":["75"],"place":"Saint-Émilion","cat":"Farming","q":"Vine rows on the right bank of the Bordeaux wine area","why":"Saint-Émilion is east of Bordeaux in Gironde. Vineyard rows alone could also fit Burgundy or the Loire, so look for the regional place names."},
+{"id":"FR-005","c":"FR","r":["32"],"place":"Lille","cat":"Streets","q":"Narrow attached façades near the Belgian border","why":"This street is in Lille. Repeated tall windows and brick party walls fit the north. The border clue separates this from southwestern brick towns.","common":true},
+{"id":"FR-006","c":"FR","r":["11"],"place":"Paris","cat":"Signs","q":"A dark blue street plaque with a green rim and arrondissement","why":"The small plaque above the street name identifies the 7th arrondissement. Combine the border and district number to recognise Paris.","common":true},
+{"id":"FR-007","c":"FR","r":["28"],"place":"Étretat","cat":"Coasts","q":"White chalk cliffs and a natural arch on the Channel","why":"Étretat is on the Alabaster Coast in Seine-Maritime. Its pale vertical cliffs look very different from most rocky pink granite headlands farther west."},
+{"id":"FR-008","c":"FR","r":["75"],"place":"Agen","cat":"Architecture","q":"Flat red bricks in a Garonne town between Toulouse and Bordeaux","why":"Brickwork crosses the modern regional border. This is Agen in Lot-et-Garonne, west of Occitanie. The style alone could easily suggest Toulouse.","common":true},
+{"id":"FR-009","c":"FR","r":["44"],"place":"Strasbourg","cat":"Transport","q":"A rounded Eurotram near the German border","why":"Strasbourg’s long, low trams have a distinctive curved glass nose. The network also crosses the Rhine to Kehl in Germany."},
+{"id":"FR-010","c":"FR","r":["84"],"place":"Clermont-Ferrand","cat":"Architecture","q":"A dark twin-spired cathedral below a chain of volcanoes","why":"Clermont-Ferrand is in the Massif Central. Dark volcanic stone makes the cathedral stand out against the lighter buildings nearby."},
+{"id":"FR-011","c":"FR","r":["94"],"place":"Bonifacio","cat":"Coasts","q":"A citadel directly above the sea facing Sardinia","why":"Bonifacio sits on white cliffs at the southern tip of Corsica. The narrow strait to Sardinia rules out the mainland chalk coast."},
+{"id":"FR-012","c":"FR","r":["24"],"place":"Chambord","cat":"Architecture","q":"A château with a dense skyline of chimneys east of Blois","why":"Chambord lies in Loir-et-Cher. The Loire crosses more than one region, so use Blois to place this part of the river."},
+{"id":"FR-C1","c":"FR","r":["52"],"place":"Nantes","cat":"Postal codes","q":"Which region contains this postal district?","sign":"44000","why":"44000 → Nantes · Pays de la Loire. Read the first two digits as a department clue for this address. Locate the department within its wider region.","extra":true},
+{"id":"FR-C2","c":"FR","r":["93"],"place":"Marseille","cat":"Postal codes","q":"Which region contains this postal district?","sign":"13008","why":"13008 → Marseille · Provence-Alpes-Côte d'Azur. Read the first two digits as a department clue for this address. Locate the department within its wider region.","extra":true},
+{"id":"FR-C3","c":"FR","r":["84"],"place":"Lyon","cat":"Postal codes","q":"Which region contains this postal district?","sign":"69003","why":"69003 → Lyon · Auvergne-Rhône-Alpes. Read the first two digits as a department clue for this address. Locate the department within its wider region.","extra":true},
+{"id":"FR-C4","c":"FR","r":["76"],"place":"Toulouse","cat":"Postal codes","q":"Which region contains this postal district?","sign":"31000","why":"31000 → Toulouse · Occitanie. Read the first two digits as a department clue for this address. Locate the department within its wider region.","extra":true},
+{"id":"FR-C5","c":"FR","r":["28"],"place":"Rouen","cat":"Postal codes","q":"Which region contains this postal district?","sign":"76000","why":"76000 → Rouen · Normandie. Read the first two digits as a department clue for this address. Locate the department within its wider region.","extra":true},
+{"id":"FR-C6","c":"FR","r":["75"],"place":"Bordeaux","cat":"Postal codes","q":"Which region contains this postal district?","sign":"33000","why":"33000 → Bordeaux · Nouvelle-Aquitaine. Read the first two digits as a department clue for this address. Locate the department within its wider region.","extra":true},
+{"id":"FR-C7","c":"FR","r":["44"],"place":"Strasbourg","cat":"Postal codes","q":"Which region contains this postal district?","sign":"67000","why":"67000 → Strasbourg · Grand Est. Read the first two digits as a department clue for this address. Locate the department within its wider region.","extra":true},
+{"id":"FR-C8","c":"FR","r":["53"],"place":"Rennes","cat":"Postal codes","q":"Which region contains this postal district?","sign":"35000","why":"35000 → Rennes · Bretagne. Read the first two digits as a department clue for this address. Locate the department within its wider region.","extra":true},
+{"id":"PH-C1","c":"PH","r":["07"],"place":"Cebu City","cat":"Area codes","q":"Where would this local landline fit?","sign":"(032)  •••  ••••","why":"32 → Cebu City · Central Visayas. Ignore the domestic trunk prefix 0. A local landline can narrow the region. Mobile prefixes do not work this way.","extra":true},
+{"id":"PH-C2","c":"PH","r":["17"],"place":"Puerto Princesa","cat":"Area codes","q":"Where would this local landline fit?","sign":"(048)  •••  ••••","why":"48 → Puerto Princesa · Mimaropa. Ignore the domestic trunk prefix 0. A local landline can narrow the region. Mobile prefixes do not work this way.","extra":true},
+{"id":"PH-C3","c":"PH","r":["14"],"place":"Baguio","cat":"Area codes","q":"Where would this local landline fit?","sign":"(074)  •••  ••••","why":"74 → Baguio · Cordillera. Ignore the domestic trunk prefix 0. A local landline can narrow the region. Mobile prefixes do not work this way.","extra":true},
+{"id":"PH-C4","c":"PH","r":["11"],"place":"Davao City","cat":"Area codes","q":"Where would this local landline fit?","sign":"(082)  •••  ••••","why":"82 → Davao City · Davao Region. Ignore the domestic trunk prefix 0. A local landline can narrow the region. Mobile prefixes do not work this way.","extra":true},
+{"id":"PH-C5","c":"PH","r":["03"],"place":"Angeles","cat":"Area codes","q":"Where would this local landline fit?","sign":"(045)  •••  ••••","why":"45 → Angeles · Central Luzon. Ignore the domestic trunk prefix 0. A local landline can narrow the region. Mobile prefixes do not work this way.","extra":true},
+{"id":"PH-C6","c":"PH","r":["18"],"place":"Bacolod","cat":"Area codes","q":"Where would this local landline fit?","sign":"(034)  •••  ••••","why":"34 → Bacolod · Negros Island. Ignore the domestic trunk prefix 0. A local landline can narrow the region. Mobile prefixes do not work this way.","extra":true},
+{"id":"PH-C7","c":"PH","r":["08"],"place":"Tacloban","cat":"Area codes","q":"Where would this local landline fit?","sign":"(053)  •••  ••••","why":"53 → Tacloban · Eastern Visayas. Ignore the domestic trunk prefix 0. A local landline can narrow the region. Mobile prefixes do not work this way.","extra":true},
+{"id":"PH-C8","c":"PH","r":["05"],"place":"Legazpi","cat":"Area codes","q":"Where would this local landline fit?","sign":"(052)  •••  ••••","why":"52 → Legazpi · Bicol. Ignore the domestic trunk prefix 0. A local landline can narrow the region. Mobile prefixes do not work this way.","extra":true},
+{"id":"TR-V1","c":"TR","r":["34"],"place":"İstanbul","cat":"Utilities","q":"Which province runs this water service?","why":"The İ stands for İstanbul. Look for the abbreviation on water works and access covers around the Bosphorus.","sign":"İSKİ"},
+{"id":"TR-V2","c":"TR","r":["35"],"place":"İzmir","cat":"Utilities","q":"Where would you find this water authority?","why":"İZ points to İzmir and su means water. Put it on the Aegean coast, south of the Gulf of Edremit.","sign":"İZSU"},
+{"id":"TR-V3","c":"TR","r":["16"],"place":"Bursa","cat":"Utilities","q":"Which province is responsible for these water works?","why":"BU is short for Bursa. Look south of the Sea of Marmara, just west of the province of Bilecik.","sign":"BUSKİ"},
+{"id":"TR-V4","c":"TR","r":["07"],"place":"Antalya","cat":"Utilities","q":"Locate the province served by this water agency.","why":"The initials are those of Antalya’s water and wastewater administration. The province follows a broad curve of the Mediterranean coast.","sign":"ASAT"},
+{"id":"TR-V5","c":"TR","r":["06"],"place":"Ankara","cat":"Transport","q":"Where does this municipal bus operator run?","why":"EGO operates public transport in Ankara. Look for it on buses and stops in the capital, in the northern part of central Anatolia.","sign":"EGO"},
+{"id":"RU-V1","c":"RU","r":["03"],"place":"Ulan-Ude","cat":"Local names","q":"Locate the republic named in Buryat.","why":"Буряад is the Buryat form. Follow Lake Baikal to its eastern shore. Ulan-Ude lies southeast of the lake.","common":true,"sign":"Буряад Улас"},
+{"id":"RU-V2","c":"RU","r":["14"],"place":"Yakutsk","cat":"Local names","q":"Which republic uses this local name?","why":"Саха reads Sakha. It is the enormous republic crossed by the Lena in northeastern Siberia. Yakutia is its other familiar name.","sign":"Саха Өрөспүүбүлүкэтэ"},
+{"id":"RU-V3","c":"RU","r":["16"],"place":"Kazan","cat":"Local names","q":"Locate this republic on the Volga.","why":"Татарстан reads Tatarstan. Its capital Kazan sits east of the Volga, close to where the Kama joins it.","common":true,"sign":"Татарстан Республикасы"},
+{"id":"RU-V4","c":"RU","r":["21"],"place":"Cheboksary","cat":"Local names","q":"Which Volga republic is named here?","why":"The short mark over ӑ is a useful clue to Chuvash. Look immediately west of Tatarstan, on the south side of the Volga near Cheboksary.","sign":"Чӑваш Республики"},
+{"id":"RU-V5","c":"RU","r":["02"],"place":"Ufa","cat":"Local names","q":"Locate the republic named in Bashkir.","why":"The forms ҡ and һ help distinguish the local spelling. Bashkortostan sits against the southern Urals, east of Tatarstan.","sign":"Башҡортостан Республикаһы"},
+{"id":"FR-V1","c":"FR","r":["53"],"place":"Quimper","cat":"Local names","q":"Which region has this pair of town names?","why":"Kemper is Breton. Quimper sits in Finistère at the western tip of the Breton peninsula.","common":true,"sign":"QUIMPER / KEMPER"},
+{"id":"FR-V2","c":"FR","r":["75"],"place":"Bayonne","cat":"Local names","q":"Place this French and Basque town name.","why":"Baiona is Basque. Follow the Atlantic coast all the way south toward Spain, to the mouth of the Adour.","sign":"BAYONNE / BAIONA"},
+{"id":"FR-V3","c":"FR","r":["76"],"place":"Perpignan","cat":"Local names","q":"Locate this Catalan-speaking area in France.","why":"The final à is part of the Catalan spelling. Perpignan is near the Mediterranean end of the Pyrenees, north of the Spanish border.","sign":"PERPIGNAN / PERPINYÀ"},
+{"id":"FR-V4","c":"FR","r":["94"],"place":"Ajaccio","cat":"Local names","q":"Where would you see this local spelling?","why":"Aiacciu is Corsican. The city sits on the west coast of Corsica, the French island north of Sardinia.","sign":"AJACCIO / AIACCIU"},
+{"id":"FR-V5","c":"FR","r":["44"],"place":"Alsace","cat":"Local names","q":"Which region contains these two towns?","why":"The Germanic ending -heim is common in Alsace. These two towns lie west of Strasbourg on the French side of the Rhine.","sign":"MOLSHEIM / ROSHEIM"},
+{"id":"PH-V1","c":"PH","r":["04"],"place":"Quezon Province","cat":"Roadside","q":"Red and blue roadside blocks repeat on the approach to a coastal town.","why":"Red and blue together on roadside blocks suggest Quezon in eastern Calabarzon. Follow southern Luzon toward the narrow approach to Bicol.","common":true},
+{"id":"PH-V2","c":"PH","r":["07"],"place":"Northern Cebu","cat":"Roadside","q":"White roadside blocks have yellow ends along the north of an island.","why":"White roadside blocks with yellow sides are a strong pointer toward the north of Cebu island. Compare the edges with fully painted yellow posts.","common":true},
+{"id":"PH-V3","c":"PH","r":["14"],"place":"Benguet","cat":"Roadside","q":"Striped barriers on a winding road through highland pines","why":"Yellow and black also occur on Cebu. Here the cool, pine-covered mountain setting points to the Cordillera of northern Luzon.","common":true},
+{"id":"PH-V4","c":"PH","r":["17"],"place":"Mindoro","cat":"Roadside","q":"Unusually low, narrow blocks on a road off the south coast of Luzon","why":"Small concrete blocks are a useful tendency on Mindoro. Look southwest of Batangas. Size alone is a weak clue, so check the coastal setting too."},
+{"id":"PH-V5","c":"PH","r":["08"],"place":"Northeastern Leyte","cat":"Roadside","q":"Distinctive yellow works boards on a main road facing the San Juanico Strait","why":"The public works agency is national. The combination of yellow boards and the strait points to northeastern Leyte, opposite Samar in the Eastern Visayas."},
+{"id":"US-001","c":"US","r":["04"],"place":"Tucson","cat":"Vegetation","q":"Tall ribbed cacti with upturned arms in a dry valley.","why":"Branching saguaros and gravel yards are strong in the south. In the high country around Flagstaff the same state has pine forest and snow.","common":true},
+{"id":"US-002","c":"US","r":["12"],"place":"Florida Keys","cat":"Roads","q":"Low causeway over very shallow turquoise sea, with flat islands.","why":"Very flat roads, palms, drainage canals and frequent screened lanais fit peninsular Florida. Look for the panhandle and long peninsula on state route signs."},
+{"id":"US-003","c":"US","r":["42"],"place":"Media","cat":"Signs","q":"A black town marker with a distinctive wide-topped stone shape.","why":"Look for keystone shapes on route signs and town markers. Long wooded ridges, farms in valleys and older brick towns often occur together.","common":true},
+{"id":"US-005","c":"US","r":["35"],"place":"Santa Fe","cat":"Architecture","q":"Rounded earth-colored walls with timber beams sticking out.","why":"Adobe walls, flat roofs with protruding beams and dry high country suggest New Mexico. A red Zia sun around a route number is an excellent check.","common":true},
+{"id":"US-006","c":"US","r":["41"],"place":"Columbia Gorge","cat":"Terrain","q":"Wet evergreens overlooking a deep river gorge on its south bank.","why":"An older sign reading only SPEED above a number is useful. Wet evergreens fit the west, but dry sage is normal east of the Cascades."},
+{"id":"US-008","c":"US","r":["49"],"place":"Moab","cat":"Roads","q":"A road running between layered red sandstone walls.","why":"Watch for street names built from numbers and compass directions and a beehive route shield. Red sandstone canyon country is concentrated in the south."},
+{"id":"US-009","c":"US","r":["22"],"place":"New Orleans","cat":"Architecture","q":"A long, narrow single-story house with a front porch in a humid delta.","why":"Look for canals, cypress swamps, elevated homes and live oaks with moss. Parish on a local government sign is an especially useful separator.","common":true},
+{"id":"US-010","c":"US","r":["23"],"place":"Cape Elizabeth","cat":"Coasts","q":"A white lighthouse and jagged rocky Atlantic shore.","why":"Dark evergreens, rocky shore, older wood-sided houses and lobster businesses fit coastal Maine. Inland roads have much denser forest."},
+{"id":"US-011","c":"US","r":["50"],"place":"Taftsville","cat":"Roads","q":"A covered wooden bridge in a narrow green valley.","why":"Farm meadows enclosed by forested hills, dairy barns, white villages and occasional covered bridges fit Vermont. Look for green state route signs."},
+{"id":"US-012","c":"US","r":["08"],"place":"Trail Ridge Road","cat":"Terrain","q":"A highway above the tree line among high Rocky Mountain peaks.","why":"Dry prairie meeting a high mountain wall is typical of the Front Range. In mountain towns look for high conifers, aspen and big changes in elevation."},
+{"id":"US-C1","c":"US","r":["47"],"place":"Memphis","cat":"Area codes","q":"Which state does this area code serve?","sign":"(901)  555-01••","why":"901 → Memphis · Tennessee. Think of the original service area. Mobile numbers can move, so prefer local shop signs or several numbers.","extra":true},
+{"id":"US-C2","c":"US","r":["08"],"place":"Denver","cat":"Area codes","q":"Which state does this area code serve?","sign":"(303)  555-01••","why":"303 → Denver · Colorado. Think of the original service area. Mobile numbers can move, so prefer local shop signs or several numbers.","extra":true},
+{"id":"US-C3","c":"US","r":["35"],"place":"Albuquerque","cat":"Area codes","q":"Which state does this area code serve?","sign":"(505)  555-01••","why":"505 → Albuquerque · New Mexico. Think of the original service area. Mobile numbers can move, so prefer local shop signs or several numbers.","extra":true},
+{"id":"US-C4","c":"US","r":["02"],"place":"Anchorage","cat":"Area codes","q":"Which state does this area code serve?","sign":"(907)  555-01••","why":"907 → Anchorage · Alaska. Think of the original service area. Mobile numbers can move, so prefer local shop signs or several numbers.","extra":true},
+{"id":"US-C5","c":"US","r":["22"],"place":"New Orleans","cat":"Area codes","q":"Which state does this area code serve?","sign":"(504)  555-01••","why":"504 → New Orleans · Louisiana. Think of the original service area. Mobile numbers can move, so prefer local shop signs or several numbers.","extra":true},
+{"id":"US-C6","c":"US","r":["23"],"place":"Portland","cat":"Area codes","q":"Which state does this area code serve?","sign":"(207)  555-01••","why":"207 → Portland · Maine. Think of the original service area. Mobile numbers can move, so prefer local shop signs or several numbers.","extra":true},
+{"id":"US-C7","c":"US","r":["50"],"place":"Burlington","cat":"Area codes","q":"Which state does this area code serve?","sign":"(802)  555-01••","why":"802 → Burlington · Vermont. Think of the original service area. Mobile numbers can move, so prefer local shop signs or several numbers.","extra":true},
+{"id":"US-C8","c":"US","r":["15"],"place":"Honolulu","cat":"Area codes","q":"Which state does this area code serve?","sign":"(808)  555-01••","why":"808 → Honolulu · Hawaii. Think of the original service area. Mobile numbers can move, so prefer local shop signs or several numbers.","extra":true},
+{"id":"US-V1","c":"US","r":["20"],"place":"Central Kansas","cat":"Route markers","q":"A sunflower rings the number on a state highway sign.","why":"Kansas uses a sunflower on state highways. Identify the ring of petals around the number, then locate Kansas directly north of Oklahoma."},
+{"id":"US-V2","c":"US","r":["49"],"place":"Southern Utah","cat":"Route markers","q":"Which state uses this beehive design?","why":"Utah is the Beehive State. Look for the rounded top, horizontal ridges and flat base. Find Utah immediately west of Colorado."},
+{"id":"US-V3","c":"US","r":["42"],"place":"Eastern Pennsylvania","cat":"Route markers","q":"A white keystone widens near the top of a route sign.","why":"The keystone widens toward the top. Pennsylvania uses it on state routes and on many town markers. Place it south of New York."},
+{"id":"US-V4","c":"US","r":["06"],"place":"Pacific coast","cat":"Route markers","q":"A green state highway shield has the shape of a miner’s spade.","why":"California uses a green miner’s spade shape with white text."},
+{"id":"US-V5","c":"US","r":["48"],"place":"Hill Country","cat":"Route markers","q":"Where is this farm road designation used?","why":"FM is Farm to Market. Look for FM or RM on road signs across Texas. The letters matter more than the number.","sign":"FM  214"},
+{"id":"US-N01","c":"US","r":["01"],"place":"Birmingham","cat":"Area codes","q":"Which state does this phone code suggest?","why":"205 serves Birmingham and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(205) 555-01••","extra":true},
+{"id":"US-N04","c":"US","r":["04"],"place":"Tucson","cat":"Area codes","q":"Which state does this phone code suggest?","why":"520 serves Tucson and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(520) 555-01••","extra":true},
+{"id":"US-N05","c":"US","r":["05"],"place":"Little Rock","cat":"Area codes","q":"Which state does this phone code suggest?","why":"501 serves Little Rock and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(501) 555-01••","extra":true},
+{"id":"US-N06","c":"US","r":["06"],"place":"San Diego","cat":"Area codes","q":"Which state does this phone code suggest?","why":"619 serves San Diego and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(619) 555-01••","extra":true},
+{"id":"US-N08","c":"US","r":["08"],"place":"Colorado Springs","cat":"Area codes","q":"Which state does this phone code suggest?","why":"719 serves Colorado Springs and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(719) 555-01••","extra":true},
+{"id":"US-N09","c":"US","r":["09"],"place":"Hartford","cat":"Area codes","q":"Which state does this phone code suggest?","why":"860 serves Hartford and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(860) 555-01••","extra":true},
+{"id":"US-N10","c":"US","r":["10"],"place":"Wilmington","cat":"Area codes","q":"Which state does this phone code suggest?","why":"302 serves Wilmington and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(302) 555-01••","extra":true},
+{"id":"US-N12","c":"US","r":["12"],"place":"Miami","cat":"Area codes","q":"Which state does this phone code suggest?","why":"305 serves Miami and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(305) 555-01••","extra":true},
+{"id":"US-N13","c":"US","r":["13"],"place":"Atlanta","cat":"Area codes","q":"Which state does this phone code suggest?","why":"404 serves Atlanta and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(404) 555-01••","extra":true},
+{"id":"US-N16","c":"US","r":["16"],"place":"Boise","cat":"Area codes","q":"Which state does this phone code suggest?","why":"208 serves Boise and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(208) 555-01••","extra":true},
+{"id":"US-N17","c":"US","r":["17"],"place":"Chicago","cat":"Area codes","q":"Which state does this phone code suggest?","why":"312 serves Chicago and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(312) 555-01••","extra":true},
+{"id":"US-N18","c":"US","r":["18"],"place":"Indianapolis","cat":"Area codes","q":"Which state does this phone code suggest?","why":"317 serves Indianapolis and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(317) 555-01••","extra":true},
+{"id":"US-N19","c":"US","r":["19"],"place":"Des Moines","cat":"Area codes","q":"Which state does this phone code suggest?","why":"515 serves Des Moines and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(515) 555-01••","extra":true},
+{"id":"US-N20","c":"US","r":["20"],"place":"Wichita","cat":"Area codes","q":"Which state does this phone code suggest?","why":"316 serves Wichita and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(316) 555-01••","extra":true},
+{"id":"US-N21","c":"US","r":["21"],"place":"Lexington","cat":"Area codes","q":"Which state does this phone code suggest?","why":"859 serves Lexington and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(859) 555-01••","extra":true},
+{"id":"US-N24","c":"US","r":["24"],"place":"Baltimore","cat":"Area codes","q":"Which state does this phone code suggest?","why":"410 serves Baltimore and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(410) 555-01••","extra":true},
+{"id":"US-N25","c":"US","r":["25"],"place":"Boston","cat":"Area codes","q":"Which state does this phone code suggest?","why":"617 serves Boston and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(617) 555-01••","extra":true},
+{"id":"US-N26","c":"US","r":["26"],"place":"Detroit","cat":"Area codes","q":"Which state does this phone code suggest?","why":"313 serves Detroit and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(313) 555-01••","extra":true},
+{"id":"US-N27","c":"US","r":["27"],"place":"Minneapolis","cat":"Area codes","q":"Which state does this phone code suggest?","why":"612 serves Minneapolis and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(612) 555-01••","extra":true},
+{"id":"US-N28","c":"US","r":["28"],"place":"Jackson","cat":"Area codes","q":"Which state does this phone code suggest?","why":"601 serves Jackson and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(601) 555-01••","extra":true},
+{"id":"US-N29","c":"US","r":["29"],"place":"St. Louis","cat":"Area codes","q":"Which state does this phone code suggest?","why":"314 serves St. Louis and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(314) 555-01••","extra":true},
+{"id":"US-N30","c":"US","r":["30"],"place":"Billings","cat":"Area codes","q":"Which state does this phone code suggest?","why":"406 serves Billings and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(406) 555-01••","extra":true},
+{"id":"US-N31","c":"US","r":["31"],"place":"Omaha","cat":"Area codes","q":"Which state does this phone code suggest?","why":"402 serves Omaha and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(402) 555-01••","extra":true},
+{"id":"US-N32","c":"US","r":["32"],"place":"Las Vegas","cat":"Area codes","q":"Which state does this phone code suggest?","why":"702 serves Las Vegas and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(702) 555-01••","extra":true},
+{"id":"US-N33","c":"US","r":["33"],"place":"Manchester","cat":"Area codes","q":"Which state does this phone code suggest?","why":"603 serves Manchester and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(603) 555-01••","extra":true},
+{"id":"US-N34","c":"US","r":["34"],"place":"Trenton","cat":"Area codes","q":"Which state does this phone code suggest?","why":"609 serves Trenton and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(609) 555-01••","extra":true},
+{"id":"US-N36","c":"US","r":["36"],"place":"Albany","cat":"Area codes","q":"Which state does this phone code suggest?","why":"518 serves Albany and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(518) 555-01••","extra":true},
+{"id":"US-N37","c":"US","r":["37"],"place":"Charlotte","cat":"Area codes","q":"Which state does this phone code suggest?","why":"704 serves Charlotte and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(704) 555-01••","extra":true},
+{"id":"US-N38","c":"US","r":["38"],"place":"Fargo","cat":"Area codes","q":"Which state does this phone code suggest?","why":"701 serves Fargo and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(701) 555-01••","extra":true},
+{"id":"US-N39","c":"US","r":["39"],"place":"Columbus","cat":"Area codes","q":"Which state does this phone code suggest?","why":"614 serves Columbus and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(614) 555-01••","extra":true},
+{"id":"US-N40","c":"US","r":["40"],"place":"Oklahoma City","cat":"Area codes","q":"Which state does this phone code suggest?","why":"405 serves Oklahoma City and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(405) 555-01••","extra":true},
+{"id":"US-N41","c":"US","r":["41"],"place":"Portland","cat":"Area codes","q":"Which state does this phone code suggest?","why":"503 serves Portland and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(503) 555-01••","extra":true},
+{"id":"US-N42","c":"US","r":["42"],"place":"Pittsburgh","cat":"Area codes","q":"Which state does this phone code suggest?","why":"412 serves Pittsburgh and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(412) 555-01••","extra":true},
+{"id":"US-N44","c":"US","r":["44"],"place":"Providence","cat":"Area codes","q":"Which state does this phone code suggest?","why":"401 serves Providence and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(401) 555-01••","extra":true},
+{"id":"US-N45","c":"US","r":["45"],"place":"Columbia","cat":"Area codes","q":"Which state does this phone code suggest?","why":"803 serves Columbia and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(803) 555-01••","extra":true},
+{"id":"US-N46","c":"US","r":["46"],"place":"Sioux Falls","cat":"Area codes","q":"Which state does this phone code suggest?","why":"605 serves Sioux Falls and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(605) 555-01••","extra":true},
+{"id":"US-N47","c":"US","r":["47"],"place":"Nashville","cat":"Area codes","q":"Which state does this phone code suggest?","why":"615 serves Nashville and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(615) 555-01••","extra":true},
+{"id":"US-N48","c":"US","r":["48"],"place":"Austin","cat":"Area codes","q":"Which state does this phone code suggest?","why":"512 serves Austin and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(512) 555-01••","extra":true},
+{"id":"US-N49","c":"US","r":["49"],"place":"Salt Lake City","cat":"Area codes","q":"Which state does this phone code suggest?","why":"801 serves Salt Lake City and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(801) 555-01••","extra":true},
+{"id":"US-N51","c":"US","r":["51"],"place":"Richmond","cat":"Area codes","q":"Which state does this phone code suggest?","why":"804 serves Richmond and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(804) 555-01••","extra":true},
+{"id":"US-N53","c":"US","r":["53"],"place":"Seattle","cat":"Area codes","q":"Which state does this phone code suggest?","why":"206 serves Seattle and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(206) 555-01••","extra":true},
+{"id":"US-N54","c":"US","r":["54"],"place":"Charleston","cat":"Area codes","q":"Which state does this phone code suggest?","why":"304 serves Charleston and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(304) 555-01••","extra":true},
+{"id":"US-N55","c":"US","r":["55"],"place":"Milwaukee","cat":"Area codes","q":"Which state does this phone code suggest?","why":"414 serves Milwaukee and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(414) 555-01••","extra":true},
+{"id":"US-N56","c":"US","r":["56"],"place":"Cheyenne","cat":"Area codes","q":"Which state does this phone code suggest?","why":"307 serves Cheyenne and the surrounding service area. A local business sign is more useful than a single mobile number.","sign":"(307) 555-01••","extra":true},
+{"id":"ID-D11","c":"ID","r":["11"],"place":"Aceh Besar","cat":"District signs","q":"Which province contains this local authority?","why":"Kabupaten Aceh Besar is in this province. Gampong is the local village term. Look at the northwest tip of Sumatra.","extra":true,"sign":"KABUPATEN ACEH BESAR"},
+{"id":"ID-D12","c":"ID","r":["12"],"place":"Deli Serdang","cat":"District signs","q":"Which province contains this local authority?","why":"Kabupaten Deli Serdang is in this province. Medan sits on the eastern lowlands.","extra":true,"sign":"KABUPATEN DELI SERDANG"},
+{"id":"ID-D13","c":"ID","r":["13"],"place":"Agam","cat":"District signs","q":"Which province contains this local authority?","why":"Kabupaten Agam is in this province. Nagari on a village sign and sharply upswept Minangkabau roofs point to the west coast of Sumatra.","extra":true,"sign":"KABUPATEN AGAM"},
+{"id":"ID-D14","c":"ID","r":["14"],"place":"Kampar","cat":"District signs","q":"Which province contains this local authority?","why":"Kabupaten Kampar is in this province. Pekanbaru and inland oil palm country belong to mainland Riau.","extra":true,"sign":"KABUPATEN KAMPAR"},
+{"id":"ID-D15","c":"ID","r":["15"],"place":"Muaro Jambi","cat":"District signs","q":"Which province contains this local authority?","why":"Kabupaten Muaro Jambi is in this province. Look along the Batang Hari river in east-central Sumatra, between Riau and South Sumatra.","extra":true,"sign":"KABUPATEN MUARO JAMBI"},
+{"id":"ID-D16","c":"ID","r":["16"],"place":"Banyuasin","cat":"District signs","q":"Which province contains this local authority?","why":"Kabupaten Banyuasin is in this province. The Musi River and Palembang anchor the southeast Sumatran lowlands.","extra":true,"sign":"KABUPATEN BANYUASIN"},
+{"id":"ID-D17","c":"ID","r":["17"],"place":"Rejang Lebong","cat":"District signs","q":"Which province contains this local authority?","why":"Kabupaten Rejang Lebong is in this province. This narrow Indian Ocean province sits along the west side of the Barisan range.","extra":true,"sign":"KABUPATEN REJANG LEBONG"},
+{"id":"ID-D18","c":"ID","r":["18"],"place":"Pesawaran","cat":"District signs","q":"Which province contains this local authority?","why":"Kabupaten Pesawaran is in this province. Way occurs frequently at the start of local names. Find the southern tip of Sumatra opposite Java.","extra":true,"sign":"KABUPATEN PESAWARAN"},
+{"id":"ID-D19","c":"ID","r":["19"],"place":"Belitung Timur","cat":"District signs","q":"Which province contains this local authority?","why":"Kabupaten Belitung Timur is in this province. The tin islands of Bangka and Belitung sit east of southern Sumatra.","extra":true,"sign":"KABUPATEN BELITUNG TIMUR"},
+{"id":"ID-D21","c":"ID","r":["21"],"place":"Bintan","cat":"District signs","q":"Which province contains this local authority?","why":"Kabupaten Bintan is in this province. Batam and Bintan are islands near Singapore.","extra":true,"sign":"KABUPATEN BINTAN"},
+{"id":"ID-D31","c":"ID","r":["31"],"place":"Kota Administrasi Jakarta Pusat","cat":"District signs","q":"Which province contains this local authority?","why":"Kota Administrasi Jakarta Pusat is in this province. This administrative city lies inside the capital.","extra":true,"sign":"KOTA ADMINISTRASI JAKARTA PUSAT"},
+{"id":"ID-D32","c":"ID","r":["32"],"place":"Garut","cat":"District signs","q":"Which province contains this local authority?","why":"Kabupaten Garut is in this province. Bandung lies in a high basin southeast of Jakarta.","extra":true,"sign":"KABUPATEN GARUT"},
+{"id":"ID-D33","c":"ID","r":["33"],"place":"Banyumas","cat":"District signs","q":"Which province contains this local authority?","why":"Kabupaten Banyumas is in this province. Look for Kab. on shop addresses, schools and local government signs. It introduces the regency, one level below a province.","extra":true,"sign":"KABUPATEN BANYUMAS"},
+{"id":"ID-D34","c":"ID","r":["34"],"place":"Sleman","cat":"District signs","q":"Which province contains this local authority?","why":"Kabupaten Sleman is in this province. Look for Sleman north of the city toward Merapi. The special region is surrounded on land by Central Java.","extra":true,"sign":"KABUPATEN SLEMAN"},
+{"id":"ID-D35","c":"ID","r":["35"],"place":"Banyuwangi","cat":"District signs","q":"Which province contains this local authority?","why":"Kabupaten Banyuwangi is in this province. Surabaya is the large port opposite Madura.","extra":true,"sign":"KABUPATEN BANYUWANGI"},
+{"id":"ID-D36","c":"ID","r":["36"],"place":"Pandeglang","cat":"District signs","q":"Which province contains this local authority?","why":"Kabupaten Pandeglang is in this province. The west end of Java faces Sumatra across the Sunda Strait.","extra":true,"sign":"KABUPATEN PANDEGLANG"},
+{"id":"ID-D51","c":"ID","r":["51"],"place":"Gianyar","cat":"District signs","q":"Which province contains this local authority?","why":"Kabupaten Gianyar is in this province. Hindu shrines, split gateways and offerings outside shops support an island guess east of Java.","extra":true,"sign":"KABUPATEN GIANYAR"},
+{"id":"ID-D52","c":"ID","r":["52"],"place":"Lombok Tengah","cat":"District signs","q":"Which province contains this local authority?","why":"Kabupaten Lombok Tengah is in this province. Look for Kab. on shop addresses, schools and local government signs. It introduces the regency, one level below a province.","extra":true,"sign":"KABUPATEN LOMBOK TENGAH"},
+{"id":"ID-D53","c":"ID","r":["53"],"place":"Manggarai Barat","cat":"District signs","q":"Which province contains this local authority?","why":"Kabupaten Manggarai Barat is in this province. Flores is east of Sumbawa.","extra":true,"sign":"KABUPATEN MANGGARAI BARAT"},
+{"id":"ID-D61","c":"ID","r":["61"],"place":"Kubu Raya","cat":"District signs","q":"Which province contains this local authority?","why":"Kabupaten Kubu Raya is in this province. The equator crosses the Kapuas near Pontianak in western Borneo.","extra":true,"sign":"KABUPATEN KUBU RAYA"},
+{"id":"ID-D62","c":"ID","r":["62"],"place":"Kotawaringin Timur","cat":"District signs","q":"Which province contains this local authority?","why":"Kabupaten Kotawaringin Timur is in this province. This large province reaches the south coast of Borneo. Sampit is another useful town name.","extra":true,"sign":"KABUPATEN KOTAWARINGIN TIMUR"},
+{"id":"ID-D63","c":"ID","r":["63"],"place":"Banjar","cat":"District signs","q":"Which province contains this local authority?","why":"Kabupaten Banjar is in this province. Banjarmasin lies in the wet lowlands of the Barito delta.","extra":true,"sign":"KABUPATEN BANJAR"},
+{"id":"ID-D64","c":"ID","r":["64"],"place":"Kutai Kartanegara","cat":"District signs","q":"Which province contains this local authority?","why":"Kabupaten Kutai Kartanegara is in this province. Follow the Mahakam to Samarinda on the Makassar Strait side of Borneo.","extra":true,"sign":"KABUPATEN KUTAI KARTANEGARA"},
+{"id":"ID-D65","c":"ID","r":["65"],"place":"Bulungan","cat":"District signs","q":"Which province contains this local authority?","why":"Kabupaten Bulungan is in this province. Tarakan is an island near the northern coast, across from the mainland capital Tanjung Selor.","extra":true,"sign":"KABUPATEN BULUNGAN"},
+{"id":"ID-D71","c":"ID","r":["71"],"place":"Minahasa","cat":"District signs","q":"Which province contains this local authority?","why":"Kabupaten Minahasa is in this province. The long northern arm of Sulawesi ends near Manado and Bitung.","extra":true,"sign":"KABUPATEN MINAHASA"},
+{"id":"ID-D72","c":"ID","r":["72"],"place":"Donggala","cat":"District signs","q":"Which province contains this local authority?","why":"Kabupaten Donggala is in this province. Palu lies at the end of a deep, narrow bay between mountain ranges.","extra":true,"sign":"KABUPATEN DONGGALA"},
+{"id":"ID-D73","c":"ID","r":["73"],"place":"Gowa","cat":"District signs","q":"Which province contains this local authority?","why":"Kabupaten Gowa is in this province. Makassar faces west at the foot of the southwest peninsula.","extra":true,"sign":"KABUPATEN GOWA"},
+{"id":"ID-D74","c":"ID","r":["74"],"place":"Konawe","cat":"District signs","q":"Which province contains this local authority?","why":"Kabupaten Konawe is in this province. Look on the southeast peninsula and nearby islands including Buton.","extra":true,"sign":"KABUPATEN KONAWE"},
+{"id":"ID-D75","c":"ID","r":["75"],"place":"Boalemo","cat":"District signs","q":"Which province contains this local authority?","why":"Kabupaten Boalemo is in this province. The province occupies the middle of the northern arm along the Gulf of Tomini.","extra":true,"sign":"KABUPATEN BOALEMO"},
+{"id":"ID-D76","c":"ID","r":["76"],"place":"Polewali Mandar","cat":"District signs","q":"Which province contains this local authority?","why":"Kabupaten Polewali Mandar is in this province. This coastal strip faces Borneo across the Makassar Strait, north of South Sulawesi.","extra":true,"sign":"KABUPATEN POLEWALI MANDAR"},
+{"id":"ID-D81","c":"ID","r":["81"],"place":"Maluku Tengah","cat":"District signs","q":"Which province contains this local authority?","why":"Kabupaten Maluku Tengah is in this province. Ambon sits just south of Seram.","extra":true,"sign":"KABUPATEN MALUKU TENGAH"},
+{"id":"ID-D82","c":"ID","r":["82"],"place":"Halmahera Barat","cat":"District signs","q":"Which province contains this local authority?","why":"Kabupaten Halmahera Barat is in this province. Ternate and Tidore are volcanic islands off the western shore of Halmahera.","extra":true,"sign":"KABUPATEN HALMAHERA BARAT"},
+{"id":"ID-D91-A","c":"ID","r":["91-A"],"place":"Biak Numfor","cat":"District signs","q":"Which province contains this local authority?","why":"Kabupaten Biak Numfor is in this province. Jayapura is on the north coast near the international border. Biak sits offshore in Cenderawasih Bay.","extra":true,"sign":"KABUPATEN BIAK NUMFOR"},
+{"id":"ID-D91-B","c":"ID","r":["91-B"],"place":"Jayawijaya","cat":"District signs","q":"Which province contains this local authority?","why":"Kabupaten Jayawijaya is in this province. Wamena lies in the Baliem Valley. This is the landlocked highland province.","extra":true,"sign":"KABUPATEN JAYAWIJAYA"},
+{"id":"ID-D91-C","c":"ID","r":["91-C"],"place":"Merauke","cat":"District signs","q":"Which province contains this local authority?","why":"Kabupaten Merauke is in this province. The flat southern coast meets the border with Papua New Guinea near Merauke.","extra":true,"sign":"KABUPATEN MERAUKE"},
+{"id":"ID-D91-D","c":"ID","r":["91-D"],"place":"Mimika","cat":"District signs","q":"Which province contains this local authority?","why":"Kabupaten Mimika is in this province. Nabire faces Cenderawasih Bay. The province spans the central mountains to Timika in the south.","extra":true,"sign":"KABUPATEN MIMIKA"},
+{"id":"ID-D92-A","c":"ID","r":["92-A"],"place":"Manokwari","cat":"District signs","q":"Which province contains this local authority?","why":"Kabupaten Manokwari is in this province. Manokwari sits on the northeastern side of the Bird’s Head. Separate it from Sorong farther west.","extra":true,"sign":"KABUPATEN MANOKWARI"},
+{"id":"ID-D92-B","c":"ID","r":["92-B"],"place":"Raja Ampat","cat":"District signs","q":"Which province contains this local authority?","why":"Kabupaten Raja Ampat is in this province. Look for Sorong and the Raja Ampat islands at the far western tip of the Bird’s Head.","extra":true,"sign":"KABUPATEN RAJA AMPAT"},
+{"id":"US-R02","c":"US","r":["02"],"place":"Girdwood","cat":"Regional clues","q":"A road follows a narrow tidal inlet beneath steep snowy mountains.","why":"Long expanses of spruce or birch, broad gravel shoulders and steep snowy ranges fit southern Alaska. Check for tall snow stakes. Northern stretches can be nearly treeless."},
+{"id":"US-R05","c":"US","r":["05"],"place":"Upper Buffalo Wilderness","cat":"Regional clues","q":"Broad hardwood canopy and pale exposed bluffs above a deeply incised valley.","why":"Wooded limestone hills and pasture suggest the Ozarks in the north. Flat rice country in the east looks like Mississippi. Check the silhouette on state routes."},
+{"id":"US-R06","c":"US","r":["06"],"place":"Point Mugu","cat":"Regional clues","q":"Dry coastal scrub, a road cut into bare cliffs and the Pacific on one side.","why":"Check wooden poles for three yellow bands, then look for green spade-shaped route markers. Dry golden slopes with isolated oaks help on the coast and in the foothills."},
+{"id":"US-R09","c":"US","r":["09"],"place":"Merritt Parkway","cat":"Regional clues","q":"Wooded parkway approaches surrounded by older East Coast commuter suburbs.","why":"Fieldstone walls, wooded yards and painted clapboard put you in New England. State routes often use a plain white rectangle. Nearby New York uses a more ornate shield."},
+{"id":"US-R10","c":"US","r":["10"],"place":"Odessa","cat":"Regional clues","q":"Flat coastal plain, a broad grassy verge and a north–south road along the Delmarva peninsula.","why":"On the Delmarva peninsula expect flat sandy fields and stands of pine. A plain circular state route marker helps separate Delaware from Maryland’s more elaborate sign."},
+{"id":"US-R13","c":"US","r":["13"],"place":"Hampton","cat":"Regional clues","q":"A wide commercial road, red banks and pines across low rolling ground.","why":"Rust-red banks, pines and rolling subdivisions fit the Piedmont. Look for a state outline that is broad across the north with a sloping eastern side."},
+{"id":"US-R15","c":"US","r":["15"],"place":"Wailua Valley","cat":"Regional clues","q":"Dense tropical foliage fills a steep valley cut into a volcanic slope.","why":"Steep green volcanic ridges and tropical growth are common on windward slopes. Repeated Hawaiian vowel combinations and words with very few consonant clusters are more useful in towns."},
+{"id":"US-R16","c":"US","r":["16"],"place":"Kootenai County","cat":"Regional clues","q":"Snowy evergreens along a valley in the narrow inland Northwest.","why":"Pair irrigated fields beside dry hills with a long, narrow panhandle on a state route shield. North Idaho can instead resemble wooded eastern Washington."},
+{"id":"US-R17","c":"US","r":["17"],"place":"Romeoville","cat":"Regional clues","q":"A broad suburban road and a plain rectangular route marker in the Midwest.","why":"Look for level corn and soybean land crossed by straight grid roads. A plain white rectangle with a black route number is useful alongside the farmland."},
+{"id":"US-R18","c":"US","r":["18"],"place":"Indianapolis","cat":"Regional clues","q":"A low-rise Midwestern settlement with a regular road grid and scattered hardwoods.","why":"Corn, soybeans, farm silos and patches of woodland overlap with Ohio. Check for simple square route signs instead of Ohio’s state silhouette."},
+{"id":"US-R19","c":"US","r":["19"],"place":"Denison","cat":"Regional clues","q":"A straight old road through rolling corn country west of the Mississippi.","why":"Gently rolling cropland can extend to every horizon. Pale concrete roads, grain elevators and numbered rural roads reinforce a Corn Belt guess."},
+{"id":"US-R20","c":"US","r":["20"],"place":"Pratt","cat":"Regional clues","q":"Flat wheat country and a broad grass verge in the central Plains.","why":"Wheat, grassland and a very straight grid are common in the west. Check for a sunflower around a state route number or white strips below rural stop signs."},
+{"id":"US-R24","c":"US","r":["24"],"place":"Garrett County","cat":"Regional clues","q":"A National Road marker among dense deciduous woods in a narrow Appalachian panhandle.","why":"Tidal inlets and farmland mix east of the Chesapeake. Look for the black design across the top of state route signs. The west can look Appalachian."},
+{"id":"US-R26","c":"US","r":["26"],"place":"Keweenaw Peninsula","cat":"Regional clues","q":"A tunnel of hardwoods along a quiet road on a peninsula extending into Lake Superior.","why":"Check for signal heads suspended over intersections and signs carried on two posts. A black M above a number inside a white diamond is a strong confirmation."},
+{"id":"US-R27","c":"US","r":["27"],"place":"Grand Marais","cat":"Regional clues","q":"A small harbor and wooded hills along the northwestern shore of Lake Superior.","why":"Glacial lakes, wooded fringes and farmland are a starting point. Check the stop sign’s post for a small black and white horizontal marker."},
+{"id":"US-R29","c":"US","r":["29"],"place":"Mountain Grove","cat":"Regional clues","q":"A divided road crossing grassy clearings between wooded Ozark hills.","why":"Pasture and oak-covered hills overlap with Arkansas. Single or doubled letters on rectangular supplemental route signs are particularly useful."},
+{"id":"US-R30","c":"US","r":["30"],"place":"Essex","cat":"Regional clues","q":"An open valley with steep forested mountain slopes in the northern Rockies.","why":"Big open valleys can run right up to rocky mountains. Check the roadside for white diamond reflectors on dark posts. South Dakota also uses them."},
+{"id":"US-R31","c":"US","r":["31"],"place":"Hooker County","cat":"Regional clues","q":"Smooth, rounded grassy dunes with hardly any exposed rock.","why":"The Sandhills have smooth grassy dunes, very little exposed rock and sparse settlement. Eastern Nebraska looks more like Iowa’s corn country.","common":true},
+{"id":"US-R32","c":"US","r":["32"],"place":"Great Basin","cat":"Regional clues","q":"A long, empty sagebrush basin with widely separated bare ridges.","why":"Repeated bare ranges separated by long, flat sage-covered valleys fit the Great Basin. Look for thin reflector posts with dark-bordered white panels.","common":true},
+{"id":"US-R33","c":"US","r":["33"],"place":"Lincoln","cat":"Regional clues","q":"A small mountain town, snowbanks and densely wooded slopes in northern New England.","why":"Wooded slopes, stone walls and painted timber buildings overlap with Vermont. A rock profile in the top of a state route sign is a stronger clue."},
+{"id":"US-R34","c":"US","r":["34"],"place":"Absecon","cat":"Regional clues","q":"Wide suburban arterial and low sandy coastal plain in the mid-Atlantic.","why":"Look for jughandle turn signs on divided commercial roads. A black number in a white circle is useful when combined with dense suburbia or sandy pine woods."},
+{"id":"US-R36","c":"US","r":["36"],"place":"Alexander","cat":"Regional clues","q":"Rolling dairy farmland and scattered barns south of Lake Ontario.","why":"Look for small green reference markers with three rows of digits. Upstate, dairy barns and rolling wooded hills are common. Check for the distinctive crown-shaped route shield."},
+{"id":"US-R38","c":"US","r":["38"],"place":"Tioga","cat":"Regional clues","q":"A divided road across open prairie with few trees beyond the shelterbelts.","why":"Look for rolling open fields, shelterbelts and scattered shallow ponds. Oil equipment fits the west. Diamond reflectors by themselves also suggest neighboring states."},
+{"id":"US-R44","c":"US","r":["44"],"place":"North Kingstown","cat":"Regional clues","q":"A wooded divided highway through the coastal lowlands of southern New England.","why":"Stone walls and shingled houses fit coastal New England. Signs for beaches, small harbors and salt ponds in close succession strengthen a southern Rhode Island guess."},
+{"id":"US-R45","c":"US","r":["45"],"place":"ACE Basin","cat":"Regional clues","q":"Low bridges and tidal marshes below the coastal pine belt.","why":"Broad salt marshes, long low bridges, palmettos and hanging moss fit the Lowcountry. Verify with local text because coastal Georgia looks very similar.","common":true},
+{"id":"US-R46","c":"US","r":["46"],"place":"Badlands","cat":"Regional clues","q":"Pale banded outcrops eroded into narrow fins beside open prairie.","why":"White diamond reflectors occur on many open prairie roads. Pale eroded badlands and isolated pine-covered hills are useful in the west."},
+{"id":"US-R54","c":"US","r":["54"],"place":"Hico","cat":"Regional clues","q":"A highway hemmed in by steep, densely wooded slopes on the Appalachian plateau.","why":"Narrow valleys, steep forest right beside the road and homes following a creek are common. Look for county route numbers written like fractions.","common":true},
+{"id":"US-R55","c":"US","r":["55"],"place":"Central Wisconsin","cat":"Regional clues","q":"A long wooded stretch of highway in northern dairy country.","why":"Look for lettered county routes, marked ATV roads and colored address blades near driveways. Dairy barns and wooded lake country support the guess."},
+{"id":"US-R56","c":"US","r":["56"],"place":"Dubois","cat":"Regional clues","q":"Arid layered cliffs above a wide valley east of the Rockies.","why":"Dry sage flats, wind or snow fences and distant high ranges are common. Watch for white circular reflectors on slender dark posts."},
+{"id":"ID-R13","c":"ID","r":["13"],"place":"Bukittinggi","cat":"Regional clues","q":"A public building with several sharply curved roof tips.","why":"Minangkabau architecture carries these points onto public buildings. Nagari signs reinforce a West Sumatra guess."},
+{"id":"ID-R33","c":"ID","r":["33"],"place":"Serayu valley","cat":"Regional clues","q":"A steep volcanic backdrop beyond planted river valleys on Java.","why":"The Serayu flows south of Mount Slamet. Banyumas and Banjarnegara are useful regional names in its basin."},
+{"id":"ID-R51","c":"ID","r":["51"],"place":"Ubud","cat":"Regional clues","q":"Carved stone, red brick and elaborate gateways recur along the street.","why":"Repeated shrine compounds, carved gateways and offerings are useful Bali clues. This palace sits in Ubud, Gianyar.","common":true},
+{"id":"ID-R52","c":"ID","r":["52"],"place":"South Lombok","cat":"Regional clues","q":"A seasonally dry coastline with short grasses, low hills and small bays east of Bali.","why":"Lombok and Sumbawa form the western Nusa Tenggara province. DR on vehicles points toward Lombok."},
+{"id":"ID-R73","c":"ID","r":["73"],"place":"Kete Kesu","cat":"Regional clues","q":"A row of raised timber houses with huge projecting boat-shaped roofs.","why":"Tongkonan houses are a clue to Toraja in the northern highlands of South Sulawesi. Look for Toraja Utara or Tana Toraja."},
+{"id":"US-R21","c":"US","r":["21"],"place":"Bluegrass region","cat":"Regional clues","q":"Long plank fences cross rolling, closely grazed pasture.","why":"Fenced pastures, dark plank fences and low stone walls fit the Bluegrass. Eastern Kentucky is steeper and much more forested, like West Virginia.","common":true},
+{"id":"US-cue-pole","c":"US","r":["06"],"place":"Three yellow bands","cat":"Utility poles","q":"Several wooden poles have three yellow bands low down. Where would you lean?","why":"Scan several poles in a row. Repeated stacked yellow bands are useful in California. Dry grass, evergreen oaks or a green spade route sign add support. A single guy-wire guard is weaker.","common":true},
+{"id":"US-cue-speed","c":"US","r":["41"],"place":"Short speed legend","cat":"Road signs","q":"Older signs read SPEED above a number, omitting LIMIT.","why":"Older Oregon signs often drop the word LIMIT. Newer signs may use the standard wording, so its absence is more informative than its presence.","common":true},
+{"id":"US-cue-county","c":"US","r":["55"],"place":"Lettered county roads","cat":"Road signs","q":"Where would you expect COUNTY above a letter?","why":"Wisconsin labels county highways with letters. Look for COUNTY on the sign. Missouri also uses letters but on a different supplemental road marker.","common":true},
+{"id":"US-cue-letter","c":"US","r":["29"],"place":"Lettered routes","cat":"Road signs","q":"A black letter or doubled letter fills the route sign. There is no COUNTY heading.","why":"Missouri’s supplemental routes often use one letter or the same letter twice. Compare Wisconsin, where a separate COUNTY label is typical.","common":true},
+{"id":"US-cue-grid","c":"US","r":["49","16"],"place":"Numbered grid","cat":"Street names","q":"Several street names combine multiples of 100 with compass directions.","why":"A grid named by distance and direction from a central point is a useful Utah or Idaho lead. Other western cities also do this. A beehive sign settles Utah.","common":true},
+{"id":"US-cue-fraction","c":"US","r":["54"],"place":"Stacked route numbers","cat":"Road signs","q":"Which state often puts a fraction inside a circular county marker?","why":"Read the two numbers as a road and its branch. These markers are particularly useful in narrow wooded valleys in West Virginia.","common":false},
+{"id":"US-cue-diamond","c":"US","r":["46","30"],"place":"White diamonds","cat":"Reflectors","q":"Which two prairie or mountain states are good first checks for repeated white diamonds on dark posts?","why":"South Dakota and Montana are good starting points. Other western states use them too. The reflector shape matters more than the post color.","common":true},
+{"id":"US-cue-round","c":"US","r":["56"],"place":"Round white reflectors","cat":"Reflectors","q":"A run of round white reflectors, open sage country and long snow fences. Which state is a good fit?","why":"Start with Wyoming for this combination. A circular reflector alone is weak. Compare the white diamonds often seen in Montana and South Dakota.","common":false},
+{"id":"US-cue-nv","c":"US","r":["32"],"place":"Dark-rimmed rectangles","cat":"Reflectors","q":"Repeated slim dark posts carry a white rectangle in a black frame. Bare ranges alternate with salt flats.","why":"This pattern fits Nevada. Confirm it with long dry basins and sparse shrubs. Look for a border around the reflector, not just a dark pole.","common":false},
+{"id":"US-cue-wide","c":"US","r":["48","05","22","28","41"],"place":"Wide yellow pair","cat":"Road paint","q":"Which states are worth checking for a broad unpainted gap between double yellow lines?","why":"A useful hint in parts of Texas and the lower Mississippi region. Oregon is a western alternative. Check climate and vegetation before using this weak clue.","common":true},
+{"id":"US-cue-black","c":"US","r":["06"],"place":"Dark central stripe","cat":"Road paint","q":"There is black paint between the yellow lines. The hills have dry grass and scattered oaks.","why":"On some California roads the dark stripe boosts contrast. Look for three yellow pole bands or the miner’s spade before committing.","common":false},
+{"id":"US-cue-red","c":"US","r":["48"],"place":"Colored post bands","cat":"Road signs","q":"Repeated red or yellow wraps on posts beside broad paved shoulders and coarse grey road surfacing.","why":"Texas is a good first check for this combination. Reflective wraps and coarse chip seal both occur elsewhere. FM or RM signage is much stronger.","common":true},
+{"id":"US-cue-stop","c":"US","r":["27"],"place":"Strip under STOP","cat":"Road signs","q":"Which northern state often adds a small horizontal black and white marker below a rural stop sign?","why":"Look below the octagon for a short crosspiece. This is a useful Minnesota tendency. A white vertical strip down a post is a different clue.","common":false},
+{"id":"US-cue-vertical","c":"US","r":["20"],"place":"White post strip","cat":"Road signs","q":"Flat wheat country and repeated bright white strips down stop sign posts. Where would you start?","why":"Kansas is worth checking. A white strip is not enough on its own. A sunflower around a route number is a much stronger confirmation.","common":false},
+{"id":"US-cue-mich","c":"US","r":["26"],"place":"M inside a diamond","cat":"Route markers","q":"Which state puts a black M above a route number in a white diamond?","why":"Michigan. Check for the M first. Numbered diamonds without it occur in other states. At large crossings look for signals strung on wires.","common":true},
+{"id":"US-cue-atv","c":"US","r":["55"],"place":"ATV route signs","cat":"Road signs","q":"Where do green ATV route panels often appear with lettered county routes and driveway markers?","why":"Wisconsin is a good fit for all three clues. ATV access on its own is widespread. Check the lettering on county roads.","common":false},
+{"id":"US-cue-parish","c":"US","r":["22"],"place":"Parish government","cat":"Local words","q":"A public works notice uses PARISH where another state might use COUNTY.","why":"Louisiana calls its county equivalents parishes. The word on a local government notice is useful. A church sign alone tells you much less.","common":true},
+{"id":"US-cue-wire","c":"US","r":["26"],"place":"Suspended lights","cat":"Signals","q":"Many traffic lights hang on cables. Even small roadside panels often use paired posts. Which Great Lakes state is a good lead?","why":"Michigan often combines these two features. Wire-hung lights also occur widely in the South. Check for an M route diamond.","common":true},
+{"id":"US-cue-wall","c":"US","r":["09","44","25","33","50"],"place":"Low fieldstone walls","cat":"Street edges","q":"Where would you look for repeated low dry-stone walls beside leafy lanes and clapboard homes?","why":"Think southern and central New England. The walls are remnants of cleared farmland. They extend across borders, including into New York. Use house style and local signage to narrow down.","common":true},
+{"id":"US-cue-zion","c":"US","r":["35"],"place":"Red sun","cat":"Route markers","q":"Four groups of rays surround a highway number. Which state uses this symbol?","why":"The Zia sun is used on New Mexico state route markers. It is particularly useful when the high desert looks like Arizona or Colorado.","common":false},
+{"id":"US-cue-flag","c":"US","r":["47"],"place":"Inverted triangle","cat":"Route markers","q":"Which state uses a downward-pointing triangle for primary state routes?","why":"Tennessee uses this triangular symbol for its primary state routes. The secondary marker has a different shape. Avoid confusing it with a red-bordered yield sign.","common":false},
+{"id":"US-cue-blue","c":"US","r":["50","36","40"],"place":"Green reference tabs","cat":"Road signs","q":"A small green panel below a stop sign has three rows of numbers. Where should you check?","why":"Vermont and New York are useful in wooded northern country. Oklahoma has a similar clue on rural stop signs, often seen from behind. Read the landscape first.","common":false},
+{"id":"US-cue-corn","c":"US","r":["19","17","18","39","31","27","46","55","29"],"place":"Corn Belt","cat":"Crops","q":"Large, nearly level fields, right-angle roads and a horizon of farm trees. Choose a Corn Belt state.","why":"Look for tall parallel corn rows alternating with low, even soybean fields. Use the road surface, county markers and relief to narrow this broad Midwest guess.","common":true},
+{"id":"US-cue-georgia","c":"US","r":["13","45","12","22","28","01","48","37"],"place":"Hanging Spanish moss","cat":"Vegetation","q":"Grey strands hang from spreading live oaks in a humid lowland. Pick a plausible coastal state.","why":"Check the Atlantic and Gulf coastal plains. Moss hangs as wispy curtains rather than climbing up a trunk. Pair it with salt marsh, palmettos or local government wording.","common":true},
+{"id":"US-cue-forest","c":"US","r":["53","41","06"],"place":"Wet conifer forest","cat":"Vegetation","q":"Very tall evergreen trees, moss-coated trunks and a dense fern understory. Pick a Pacific coast state in the contiguous US.","why":"Start west of the Cascades or on the far northern California coast. Dry pine forest with bare soil is a different environment.","common":true},
+{"id":"US-cue-plains","c":"US","r":["38","46","30","31"],"place":"Northern grasslands","cat":"Terrain","q":"A rolling treeless horizon and continuous grass cover. Pick a northern Plains state.","why":"Check whether this is pasture or plowed cropland. Shallow ponds and shelterbelts suggest the Dakotas. Smooth dunes suggest Nebraska. Open grass by itself is weak.","common":true},
+{"id":"US-cue-bayou","c":"US","r":["22","28","05","48","12","13","45","01","37"],"place":"Flooded lowland","cat":"Terrain","q":"Broad slow channels run between wooded wetlands. Pick a Gulf or southeastern lowland state.","why":"Flooded timber and still backwaters suggest a low coastal plain or a large river floodplain. For Louisiana look for PARISH on civic signs. Elsewhere check state road markers.","common":true},
+{"id":"US-cue-x","c":"US","r":["47","37","51","54","21","13","42","01"],"place":"Layered forest ridges","cat":"Terrain","q":"Low rounded ridges recede into blue haze. Choose a state along the Appalachian belt.","why":"Continuous hardwood cover and long ridges suggest the East. Look at the valley width, exposed rock and route signs before narrowing to a state. The example is from the Smokies.","common":true},
+{"id":"ID-cue-gampong","c":"ID","r":["11"],"place":"Gampong","cat":"Village words","q":"A local notice uses GAMPONG as the administrative term for a village.","why":"Aceh uses gampong in local administration. Look for it before different village names on noticeboards. It is more diagnostic than a generic mosque or palm.","common":true},
+{"id":"ID-cue-nagari","c":"ID","r":["13"],"place":"Nagari","cat":"Village words","q":"The word NAGARI introduces multiple village names on government notices.","why":"Start in West Sumatra. A row of sharply upturned roof points strengthens the guess. A single name containing Nagari can also occur in Lampung.","common":true},
+{"id":"ID-cue-way","c":"ID","r":["18"],"place":"Way–","cat":"Place names","q":"Several signs for rivers and villages start with WAY. The terrain is humid and cultivated.","why":"Way recurs in Lampung at Sumatra’s southern tip. Compare Wai or Wae on the drier eastern islands. Look for multiple examples.","common":true},
+{"id":"ID-cue-ci","c":"ID","r":["32","36"],"place":"Ci– and eu","cat":"Place names","q":"Several local names start with Ci and other words use the letter pair eu.","why":"The combination is characteristic of Sundanese in western Java, including Banten. One instance of eu alone could point elsewhere, including Aceh.","common":true},
+{"id":"ID-cue-wono","c":"ID","r":["33","35","34"],"place":"Wono– and –rejo","cat":"Place names","q":"What area is suggested by several village names containing Wono, Suko or the ending rejo?","why":"These are common Javanese name elements. Check central and eastern Java including Yogyakarta first. Migrant communities can carry the names elsewhere.","common":true},
+{"id":"ID-cue-huta","c":"ID","r":["12"],"place":"Huta– and Aek–","cat":"Place names","q":"Several signs use Huta or Aek before different names.","why":"These prefixes are useful in the Batak-speaking parts of North Sumatra. Compare steep saddle-shaped roofs and the highlands near Lake Toba.","common":true},
+{"id":"ID-cue-nanga","c":"ID","r":["61"],"place":"Nanga–","cat":"Place names","q":"You have already narrowed it to Borneo. Multiple place names start with Nanga.","why":"Check interior West Kalimantan, particularly river settlements. The same prefix can also occur on Flores, so use the island context.","common":false},
+{"id":"ID-cue-tumbang","c":"ID","r":["62"],"place":"Tumbang–","cat":"Place names","q":"Several inland settlements on Borneo start with Tumbang.","why":"A useful Dayak place-name pattern in Central Kalimantan. Nanga more often points west.","common":false},
+{"id":"ID-cue-wai","c":"ID","r":["53"],"place":"Wai– and Wae–","cat":"Place names","q":"Dry hills, palms with fan-shaped leaves and names starting with Wai or Wae.","why":"Think East Nusa Tenggara. Wai occurs on Sumba and parts of Flores, while Wae is especially useful on western Flores. Compare Way on Sumatra.","common":false},
+{"id":"ID-cue-trident","c":"ID","r":["33","34"],"place":"Trident pole tops","cat":"Utility poles","q":"Multiple distribution poles have three upright prongs. Red tiled roofs and dense villages recur.","why":"Check Central Java and Yogyakarta first. Trident tops occur in pockets elsewhere too. Check separate poles rather than one transformer assembly.","common":true},
+{"id":"ID-cue-long","c":"ID","r":["52","53"],"place":"Long diagonal braces","cat":"Utility poles","q":"Long diagonal supports reach down the pole below the crossarm. The landscape is seasonally dry.","why":"Look at the Lesser Sunda Islands, especially the two Nusa Tenggara provinces. Bali can share the pole style, so compare vegetation and buildings.","common":true},
+{"id":"ID-cue-vents","c":"ID","r":["73"],"place":"Slotted gables","cat":"Rooflines","q":"Horizontal vent slits repeat in the triangular ends of raised houses. Which province is a strong lead?","why":"This combination is useful in Bugis areas of South Sulawesi. Check several houses and look for ornamental gable tips before settling.","common":true},
+{"id":"ID-cue-tower","c":"ID","r":["53"],"place":"Tower roofs","cat":"Rooflines","q":"A cluster of very tall, steep central roof peaks rises over dry grassland.","why":"Traditional Sumba houses have especially high central towers. Sumba belongs to East Nusa Tenggara. Compare the low sweeping ridge and pointed ends of Minangkabau roofs.","common":false},
+{"id":"ID-cue-bollard","c":"ID","r":["72"],"place":"Three-color posts","cat":"Roadside","q":"On Sulawesi, short roadside posts repeat a black base, white middle and yellow top.","why":"This sequence is worth checking in Central Sulawesi. A single yellow and black post without the white band is much less helpful.","common":false},
+{"id":"ID-cue-rail1","c":"ID","r":["82"],"place":"Blue rail and posts","cat":"Bridge paint","q":"Bridge ends and roadside posts repeat blue and yellow. The rail itself is blue.","why":"North Maluku is a good lead. Compare the combination of a red rail and black and white posts in northern Sulawesi. Repainting can change individual bridges.","common":false},
+{"id":"ID-cue-rail2","c":"ID","r":["71","75"],"place":"Red rail and posts","cat":"Bridge paint","q":"A red rail runs between blue and yellow bridge ends, beside black and white posts.","why":"Check North Sulawesi or Gorontalo. The end colors alone can also suggest North Maluku, where the rail and post pattern often differs.","common":false},
+{"id":"ID-cue-green","c":"ID","r":["35","62","63"],"place":"Green bridge panels","cat":"Bridge paint","q":"Several white and green painted bridges occur along the road. Name a plausible province.","why":"Green paint also occurs on Borneo. Dense tiled villages favor East Java. Raised houses with metal roofs make South or Central Kalimantan more plausible.","common":false},
+{"id":"ID-cue-palm","c":"ID","r":["14","15","16","12","61","62","63","64","11","18","17","13","19","32"],"place":"Oil palm estates","cat":"Crops","q":"Thick crowns in geometric plantation rows. Where are these estates widespread?","why":"Look for rows of heavy frond bases, not a few thin coconut trunks. Sumatra and Kalimantan are the two big belts. This example comes from West Java, an exception also accepted here.","common":true},
+{"id":"ID-cue-tea","c":"ID","r":["32"],"place":"Clipped tea bushes","cat":"Crops","q":"Low hedges form dense patches on cool, misty hills among Sundanese place names.","why":"Tea grows in several highlands. Pair the clipped rows with repeated Ci names to favor West Java. Compare flooded, mirror-like rice plots.","common":true},
+{"id":"ID-cue-rice","c":"ID","r":["32","33","34","35","36","73","16","63","52","51"],"place":"Paddy fields","cat":"Crops","q":"Low plants in level flooded plots separated by narrow banks. Choose one major rice area.","why":"Paddy fields are widespread. Densely spaced villages with tile roofs favor Java. Raised homes with vented gables suggest South Sulawesi. Bali and Lombok also have irrigated rice.","common":true},
+{"id":"ID-cue-tile","c":"ID","r":["32","33","34","35","36","31","51"],"place":"Clay roof tiles","cat":"Rooflines","q":"In a dense settlement, many roofs have overlapping reddish clay tiles. Pick a Java or Bali province.","why":"Look for distinct rows of curved tiles rather than rust-colored sheet metal. Large stretches of tiled roofs favor Java. Bali also uses tiles. This pattern occurs elsewhere, including southern Sumatra.","common":true},
+{"id":"ID-cue-bali","c":"ID","r":["51"],"place":"Leaf offerings","cat":"Street details","q":"Small woven trays with flowers or incense recur outside houses and shops.","why":"Look down at doorways. Repeated daily offerings, small shrines and stone gates together are strong Bali clues. A single offering may occur elsewhere.","common":true},
+{"id":"ID-cue-minang","c":"ID","r":["13"],"place":"Sweeping roof tips","cat":"Rooflines","q":"Several roof sections curve up into sharp points like horns.","why":"Minangkabau architecture is characteristic of West Sumatra. The silhouette repeats on civic buildings and ordinary storefronts. Compare the much deeper boat-like Toraja roof.","common":true},
+{"id":"ID-cue-kal","c":"ID","r":["63"],"place":"Raised timber houses","cat":"Rooflines","q":"In a riverside Banjar settlement, a tall central roof rises above lower side sections.","why":"Banjar houses on stilts occur around the southern river lowlands of Kalimantan. Check for Banjar names and canals. Raised floors alone are common throughout the islands.","common":false},
+{"id":"US-cue-delta","c":"US","r":["28"],"place":"Delta fields","cat":"Terrain","q":"Flat open cropland and drainage ditches extend to the horizon in the Yazoo floodplain.","why":"The Delta is a wide alluvial plain between the Yazoo and Mississippi rivers. Nearby Arkansas and Louisiana look similar. Check local wording before locking in a state.","common":false},
+{"id":"US-cue-neweng","c":"US","r":["25"],"place":"Town common","cat":"Town centers","q":"A village common with deciduous trees and clapboard buildings. Where was this New England example taken?","why":"This example is in Massachusetts. The layout also occurs in Connecticut, Vermont and other parts of New England. Check town or route signs for the final state.","common":false},
+{"id":"US-cue-outline01","c":"US","r":["01"],"place":"Gulf Coast outline","cat":"Route markers","q":"Which state is drawn around the route number?","why":"The nearly rectangular body ends in a small Gulf Coast foot at the lower left. Compare the angled eastern edge of Georgia.","common":false},
+{"id":"US-cue-outline39","c":"US","r":["39"],"place":"River edge","cat":"Route markers","q":"A state outline on a route marker has a straight western side and a winding base.","why":"Ohio has a flat western edge and a winding southern edge following the Ohio River. Look for the Lake Erie indentation at the top.","common":false},
+{"id":"US-cue-outline40","c":"US","r":["40"],"place":"Long panhandle","cat":"Route markers","q":"Which state uses this long westward projection on route signs?","why":"Oklahoma’s thin western panhandle is visible even from a distance. Compare the much wider panhandle above the Florida peninsula.","common":false},
+{"id":"US-cue-outline13","c":"US","r":["13"],"place":"Sloping east side","cat":"Route markers","q":"The east side of the state outline slopes down towards a short Atlantic coast.","why":"Georgia’s state road marker has an irregular left edge and a long sloping edge on the right. Neighboring Alabama has a little foot at the bottom.","common":false},
+{"id":"US-cue-outline12","c":"US","r":["12"],"place":"Panhandle and peninsula","cat":"Route markers","q":"Which state uses this peninsula-shaped route marker?","why":"Florida’s panhandle stretches to the left. The much longer peninsula drops toward the lower right.","common":false},
+{"id":"US-cue-va","c":"US","r":["51"],"place":"Secondary route","cat":"Road signs","q":"A small white roadside marker has a three-digit number inside a black circle. The surrounding country is wooded and hilly.","why":"Check Virginia for these secondary road signs, particularly numbers from 600 upward. Other states use circles too. Watch for a separate state route shield.","common":false},
+{"id":"US-cue-nc","c":"US","r":["37"],"place":"Numbered street blades","cat":"Road signs","q":"A green street blade shows the street name, a small arrow and a block number. Similar blades repeat in the Piedmont.","why":"North Carolina often includes block numbers and arrows. Use another clue such as a plain diamond route marker. Similar blades also occur outside the state.","common":false},
+{"id":"US-cue-profile","c":"US","r":["53"],"place":"White portrait shield","cat":"Route markers","q":"Which state uses a white head in profile behind its highway numbers?","why":"Look at the outer edge, not the digits. Washington uses a portrait silhouette. Oregon to its south uses a much simpler oval.","common":false},
+{"id":"ID-cue-dry","c":"ID","r":["52","53"],"place":"Dry tropical hills","cat":"Terrain","q":"Seasonal grassland, scattered palms and much less closed forest. Which island chain would you try first?","why":"West and East Nusa Tenggara are strong candidates. Eastern Java can be dry too. Check for tall roof peaks on Sumba or long braces on power poles.","common":true},
+{"id":"ID-cue-tin","c":"ID","r":["61","62","63","64","65","14","15","16","12","13","17","18","71","72","73","74","75","76"],"place":"Corrugated metal","cat":"Rooflines","q":"Compared with Java, which large islands would you try for a run of buildings with sheet-metal roofs?","why":"Kalimantan, Sumatra and Sulawesi are all plausible. Metal roofing alone is weak. Try roof ornaments, province abbreviations or place-name prefixes. This example is from Lampung.","common":true},
+{"id":"ID-A12","c":"ID","r":["12"],"place":"SUMUT","cat":"Province names","q":"Which province is abbreviated on this local banner?","why":"SUMUT stands for Sumatera Utara. Look for the same abbreviation on a second banner or shop address. Barat means west, Timur east, Tengah central, Selatan south and Utara north.","sign":"SUMUT"},
+{"id":"ID-A13","c":"ID","r":["13"],"place":"SUMBAR","cat":"Province names","q":"Which province is abbreviated on this local banner?","why":"SUMBAR stands for Sumatera Barat. Look for the same abbreviation on a second banner or shop address. Barat means west, Timur east, Tengah central, Selatan south and Utara north.","sign":"SUMBAR"},
+{"id":"ID-A16","c":"ID","r":["16"],"place":"SUMSEL","cat":"Province names","q":"Which province is abbreviated on this local banner?","why":"SUMSEL stands for Sumatera Selatan. Look for the same abbreviation on a second banner or shop address. Barat means west, Timur east, Tengah central, Selatan south and Utara north.","sign":"SUMSEL"},
+{"id":"ID-A19","c":"ID","r":["19"],"place":"BABEL","cat":"Province names","q":"Which province is abbreviated on this local banner?","why":"BABEL stands for Kepulauan Bangka Belitung. Look for the same abbreviation on a second banner or shop address. Barat means west, Timur east, Tengah central, Selatan south and Utara north.","sign":"BABEL"},
+{"id":"ID-A21","c":"ID","r":["21"],"place":"KEPRI","cat":"Province names","q":"Which province is abbreviated on this local banner?","why":"KEPRI stands for Kepulauan Riau. Look for the same abbreviation on a second banner or shop address. Barat means west, Timur east, Tengah central, Selatan south and Utara north.","sign":"KEPRI"},
+{"id":"ID-A31","c":"ID","r":["31"],"place":"DKI","cat":"Province names","q":"Which province is abbreviated on this local banner?","why":"DKI stands for DKI Jakarta. Look for the same abbreviation on a second banner or shop address. Barat means west, Timur east, Tengah central, Selatan south and Utara north.","sign":"DKI"},
+{"id":"ID-A32","c":"ID","r":["32"],"place":"JABAR","cat":"Province names","q":"Which province is abbreviated on this local banner?","why":"JABAR stands for Jawa Barat. Look for the same abbreviation on a second banner or shop address. Barat means west, Timur east, Tengah central, Selatan south and Utara north.","sign":"JABAR"},
+{"id":"ID-A33","c":"ID","r":["33"],"place":"JATENG","cat":"Province names","q":"Which province is abbreviated on this local banner?","why":"JATENG stands for Jawa Tengah. Look for the same abbreviation on a second banner or shop address. Barat means west, Timur east, Tengah central, Selatan south and Utara north.","sign":"JATENG"},
+{"id":"ID-A34","c":"ID","r":["34"],"place":"DIY","cat":"Province names","q":"Which province is abbreviated on this local banner?","why":"DIY stands for DI Yogyakarta. Look for the same abbreviation on a second banner or shop address. Barat means west, Timur east, Tengah central, Selatan south and Utara north.","sign":"DIY"},
+{"id":"ID-A35","c":"ID","r":["35"],"place":"JATIM","cat":"Province names","q":"Which province is abbreviated on this local banner?","why":"JATIM stands for Jawa Timur. Look for the same abbreviation on a second banner or shop address. Barat means west, Timur east, Tengah central, Selatan south and Utara north.","sign":"JATIM"},
+{"id":"ID-A52","c":"ID","r":["52"],"place":"NTB","cat":"Province names","q":"Which province is abbreviated on this local banner?","why":"NTB stands for Nusa Tenggara Barat. Look for the same abbreviation on a second banner or shop address. Barat means west, Timur east, Tengah central, Selatan south and Utara north.","sign":"NTB"},
+{"id":"ID-A53","c":"ID","r":["53"],"place":"NTT","cat":"Province names","q":"Which province is abbreviated on this local banner?","why":"NTT stands for Nusa Tenggara Timur. Look for the same abbreviation on a second banner or shop address. Barat means west, Timur east, Tengah central, Selatan south and Utara north.","sign":"NTT"},
+{"id":"ID-A61","c":"ID","r":["61"],"place":"KALBAR","cat":"Province names","q":"Which province is abbreviated on this local banner?","why":"KALBAR stands for Kalimantan Barat. Look for the same abbreviation on a second banner or shop address. Barat means west, Timur east, Tengah central, Selatan south and Utara north.","sign":"KALBAR"},
+{"id":"ID-A62","c":"ID","r":["62"],"place":"KALTENG","cat":"Province names","q":"Which province is abbreviated on this local banner?","why":"KALTENG stands for Kalimantan Tengah. Look for the same abbreviation on a second banner or shop address. Barat means west, Timur east, Tengah central, Selatan south and Utara north.","sign":"KALTENG"},
+{"id":"ID-A63","c":"ID","r":["63"],"place":"KALSEL","cat":"Province names","q":"Which province is abbreviated on this local banner?","why":"KALSEL stands for Kalimantan Selatan. Look for the same abbreviation on a second banner or shop address. Barat means west, Timur east, Tengah central, Selatan south and Utara north.","sign":"KALSEL"},
+{"id":"ID-A64","c":"ID","r":["64"],"place":"KALTIM","cat":"Province names","q":"Which province is abbreviated on this local banner?","why":"KALTIM stands for Kalimantan Timur. Look for the same abbreviation on a second banner or shop address. Barat means west, Timur east, Tengah central, Selatan south and Utara north.","sign":"KALTIM"},
+{"id":"ID-A65","c":"ID","r":["65"],"place":"KALTARA","cat":"Province names","q":"Which province is abbreviated on this local banner?","why":"KALTARA stands for Kalimantan Utara. Look for the same abbreviation on a second banner or shop address. Barat means west, Timur east, Tengah central, Selatan south and Utara north.","sign":"KALTARA"},
+{"id":"ID-A71","c":"ID","r":["71"],"place":"SULUT","cat":"Province names","q":"Which province is abbreviated on this local banner?","why":"SULUT stands for Sulawesi Utara. Look for the same abbreviation on a second banner or shop address. Barat means west, Timur east, Tengah central, Selatan south and Utara north.","sign":"SULUT"},
+{"id":"ID-A72","c":"ID","r":["72"],"place":"SULTENG","cat":"Province names","q":"Which province is abbreviated on this local banner?","why":"SULTENG stands for Sulawesi Tengah. Look for the same abbreviation on a second banner or shop address. Barat means west, Timur east, Tengah central, Selatan south and Utara north.","sign":"SULTENG"},
+{"id":"ID-A73","c":"ID","r":["73"],"place":"SULSEL","cat":"Province names","q":"Which province is abbreviated on this local banner?","why":"SULSEL stands for Sulawesi Selatan. Look for the same abbreviation on a second banner or shop address. Barat means west, Timur east, Tengah central, Selatan south and Utara north.","sign":"SULSEL"},
+{"id":"ID-A74","c":"ID","r":["74"],"place":"SULTRA","cat":"Province names","q":"Which province is abbreviated on this local banner?","why":"SULTRA stands for Sulawesi Tenggara. Look for the same abbreviation on a second banner or shop address. Barat means west, Timur east, Tengah central, Selatan south and Utara north.","sign":"SULTRA"},
+{"id":"ID-A76","c":"ID","r":["76"],"place":"SULBAR","cat":"Province names","q":"Which province is abbreviated on this local banner?","why":"SULBAR stands for Sulawesi Barat. Look for the same abbreviation on a second banner or shop address. Barat means west, Timur east, Tengah central, Selatan south and Utara north.","sign":"SULBAR"},
+{"id":"ID-A82","c":"ID","r":["82"],"place":"MALUT","cat":"Province names","q":"Which province is abbreviated on this local banner?","why":"MALUT stands for Maluku Utara. Look for the same abbreviation on a second banner or shop address. Barat means west, Timur east, Tengah central, Selatan south and Utara north.","sign":"MALUT"},
+{"c":"PH","id":"PH-road-mesh","r":["09"],"place":"Open steel lattice","q":"A square utility pole has open crisscross sides. Small distribution lines follow a village road.","why":"Start on the Zamboanga Peninsula in western Mindanao. A tall highway structure with three hanging insulators is much less diagnostic. Check the small poles beyond the junction.","cat":"Poles","common":true},
+{"c":"PH","id":"PH-road-slot","r":["01","02","03","18"],"place":"Grooved concrete","q":"Two long recessed faces run down square concrete poles, with solid edges and no holes.","why":"Start north of Manila. Keep Bacolod on Negros in play, especially among cane fields. Look for a continuous channel rather than a ladder of holes.","cat":"Poles","common":true},
+{"c":"PH","id":"PH-road-ladder","r":["13","03","04"],"place":"Ladder above the pole","q":"Two tall metal angles rise above the pole with several fine horizontal links between them.","why":"Look around Metro Manila and its adjoining urban belt. Zoom into the top. Two square rods with only one or two links are widespread and much weaker.","cat":"Poles"},
+{"c":"PH","id":"PH-road-meter","r":["06"],"place":"Yellow meter boards","q":"Several electricity meters sit against bright yellow backing panels outside homes.","why":"Panay and nearby Guimaras are good candidates. Check the panel directly behind the meter. It may hold several round meters side by side or in a column.","cat":"Poles","common":true},
+{"c":"PH","id":"PH-road-sleeve","r":["07"],"place":"Thick insulator stem","q":"A small insulator sits on a conspicuously thick pin, almost as if the stem has a sleeve.","why":"Check Bohol in Central Visayas. Compare several supports before trusting it. A thick stem under the insulator is different from extra ceramic discs.","cat":"Poles"},
+{"c":"PH","id":"PH-road-double","r":["08"],"place":"Two flat discs","q":"Two thin, wide saucers are stacked on each pin along a coastal road.","why":"A local clue for eastern Samar. Count discs on one pin, then check neighbouring poles. Ordinary rounded insulators can look doubled from below.","cat":"Poles"},
+{"c":"PH","id":"PH-road-quad","r":["11"],"place":"Four flat discs","q":"Four flat, pancake-like discs are stacked on a single pin along a coastal road.","why":"A narrow lead for Davao Occidental on southern Mindanao. Count the layers on one insulator, not separate insulators across the arm. Use only with a clear view.","cat":"Poles"},
+{"c":"PH","id":"PH-road-paint","r":["01","02","03","04","05","13"],"place":"Bright pole bases","q":"The lower sections of many poles are painted saturated pink, blue or orange in a busy flat settlement.","why":"Lean toward the populated plains of Luzon. Repetition matters. Plain yellow, white and black pole bases are widespread nationally.","cat":"Poles"},
+{"c":"PH","id":"PH-road-lamp","r":["18"],"place":"Yellow street lamps","q":"Several curved lamp posts are yellow from top to bottom with black bands near ground level.","why":"Check Siquijor, grouped with Negros in this map. Look for painted streetlights along the road. Yellow supports under a guardrail cover a much wider area.","cat":"Poles"},
+{"c":"PH","id":"PH-road-triple","r":["05"],"place":"Three-stripe rail","q":"Black slashes recur in groups of three along an otherwise white guardrail.","why":"Start in Bicol, including Masbate. Count a few complete groups. One patch of black hazard paint on a bridge end is weaker.","cat":"Guardrails","common":true},
+{"c":"PH","id":"PH-road-yellow","r":["06","07","18"],"place":"Yellow supports","q":"A silver rail rests on yellow supports. Some are chunky and square, others narrow and round.","why":"Try the central islands of Panay, Negros or Cebu. Yellow supports appear elsewhere too. Check cane fields, concrete blocks or meter boards before narrowing further.","cat":"Guardrails","common":true},
+{"c":"PH","id":"PH-road-aggregate","r":["04"],"place":"Pebbled blocks","q":"The faces of roadside blocks are studded with stones and their ends slope inward.","why":"Check southern Quezon in eastern Calabarzon. The combination of rough aggregate and tapered shape matters. Alternate red and blue blocks can confirm this part of Luzon.","cat":"Guardrails"},
+{"c":"PH","id":"PH-road-bands","r":["14","07"],"place":"Striped concrete","q":"Repeated yellow and black diagonals cover concrete barriers. The background is hidden. Which two areas are worth checking?","why":"Both the Cordillera and Cebu use this treatment. Pines on steep cool slopes favour the Cordillera. Yellow-edged blocks support northern Cebu. Either region earns credit.","cat":"Guardrails"},
+{"c":"PH","id":"PH-road-cane","r":["18","06"],"place":"Sugarcane fields","q":"Tall grass-like rows crowd together. The narrow blades arch over jointed stems, often with dry leaves underneath.","why":"Check Negros and Panay first. Cane grows much taller than paddy rice. Corn has broader leaves and a conspicuous tassel. Look for cane loads near mills.","cat":"Crops","common":true},
+{"c":"PH","id":"PH-road-pineapple","r":["10","12"],"place":"Pineapple rows","q":"Dense rows of low, spiky rosettes extend across a rolling agricultural plateau.","why":"Bukidnon in Northern Mindanao and South Cotabato around Polomolok are useful anchors. The crop stays low and forms rigid, star-like tufts. Do not wait to see fruit.","cat":"Crops","common":true},
+{"c":"PH","id":"PH-road-bananas","r":["10","11","12","19"],"place":"Commercial bananas","q":"Paddle-shaped leaves with torn edges repeat in rows at the same height for field after field.","why":"Try central and southern Mindanao, especially the Davao lowlands. The scale of the plantation matters. A few banana plants by a house tell you very little.","cat":"Crops","common":true},
+{"c":"PH","id":"PH-road-palm","r":["09","10","11","12","16","19"],"place":"Oil palm estates","q":"Heavy, spreading crowns on short thick trunks form straight rows across an estate.","why":"Mindanao is the first island to test. Caraga and central Mindanao have extensive plantings. Check for rough old leaf bases. Tall, slender coconut palms occur widely.","cat":"Crops","common":true},
+{"c":"PH","id":"PH-road-maize","r":["01","02","09","10","11","12","16","19"],"place":"Corn belts","q":"Broad blades stick out from upright stems with pale tassels. Which agricultural belts fit?","why":"Northern Luzon, especially the Cagayan Valley, and Mindanao are both sensible. Compare the taller, narrower, denser leaves of mature cane. Corn alone is a weak regional clue.","cat":"Crops"},
+{"c":"PH","id":"PH-road-rubber","r":["09","12","19"],"place":"Tapped rubber","q":"Evenly spaced trees have diagonal cuts and small cups attached low on the trunks.","why":"Check western and southern Mindanao. Scan the row closest to the road for repeated cups. Even spacing alone fits many other planted trees.","cat":"Crops"},
+{"c":"PH","id":"PH-road-calamansi","r":["17"],"place":"Calamansi groves","q":"Small citrus trees carry clusters of tiny round green to orange fruit in a low orchard.","why":"Oriental Mindoro is worth testing when several orchards or stalls identify the crop as calamansi. Other citrus looks similar at road distance. Treat this as supporting evidence.","cat":"Crops"},
+{"c":"PH","id":"PH-road-albizia","r":["10","11","16"],"place":"Pale plantation trunks","q":"Fast-growing trees have tall light trunks, branching high into airy spreading crowns.","why":"Check eastern and central Mindanao for stands of falcata, also called Moluccan albizia. The fine foliage sits high above the ground. A single pale tree is weak evidence.","cat":"Terrain"},
+{"c":"PH","id":"PH-road-candles","r":["17"],"place":"Yellow flower spikes","q":"Repeated shrubs have upright, candle-like yellow spikes above rows of paired oval leaflets.","why":"Consider Palawan when stands of candle bush line the road. It also grows elsewhere in the tropics. Use this only alongside other island clues.","cat":"Terrain"},
+{"c":"PH","id":"PH-road-taro","r":["17"],"place":"Giant arrow leaves","q":"Clusters of enormous upright arrow-shaped leaves crowd the verge.","why":"Dense stands of Alocasia support a Palawan guess. Scattered individual plants are widespread across the country. Confirm with terrain and signs.","cat":"Terrain"},
+{"c":"ID","id":"ID-road-slot","r":["32","31","36"],"place":"Recessed pole faces","q":"Repeated power poles have long recessed vertical panels on both sides of the shaft.","why":"Start in western Java, including Jakarta and Banten. Walk your eye down the shaft. A groove is different from paint bands or a separate conduit.","cat":"Poles","common":true},
+{"c":"ID","id":"ID-road-even","r":["12"],"place":"Centred arm, offset pins","q":"The pole bisects its crossarm, but one insulator stands on one side and two on the other.","why":"North Sumatra is a strong lead. Check the lengths of the two ends first, then count pins. A genuinely offset arm with three pins is a different layout.","cat":"Poles","common":true},
+{"c":"ID","id":"ID-road-frame","r":["51"],"place":"Rectangular fitting","q":"Several pole tops have a small rectangular frame attached near the crossarm.","why":"Look for Bali. Arm length and symmetry vary here, so use the rectangle alongside carved gateways or shrines. Exclude large transformer platforms.","cat":"Poles","common":true},
+{"c":"ID","id":"ID-road-under","r":["71","72","75"],"place":"Under-arm fitting","q":"A second small fitting repeats immediately below the main crossarm on ordinary roadside poles.","why":"Try the northern arm of Sulawesi and Central Sulawesi. Check plain poles between junctions. A double circuit with two complete arms is less useful.","cat":"Poles","common":true},
+{"c":"ID","id":"ID-road-tape","r":["72","74"],"place":"Taped companion poles","q":"A thin black pole runs alongside the main power line. Two small blue and green bands sit near its tip.","why":"Check the east peninsula of Central Sulawesi first. Northern parts of Southeast Sulawesi can also fit. The little companion pole matters more than tape colour alone.","cat":"Poles"},
+{"c":"ID","id":"ID-road-flap","r":["72"],"place":"Clamped white flaps","q":"A white flap is fastened high on the shaft by two horizontal straps. Nearby posts have yellow tops over white and black.","why":"Central Sulawesi is a good fit. The recurring flap and three-colour posts are stronger together than a single white placard.","cat":"Poles"},
+{"c":"ID","id":"ID-road-spikes","r":["72"],"place":"Downward spike collar","q":"Pointed metal spikes fan downwards from a ring around several poles. Short roadside posts have yellow heads and white middles.","why":"Look in Central Sulawesi. Animal guards occur elsewhere. Check the downward angle and the three-part roadside markers before committing.","cat":"Poles"},
+{"c":"ID","id":"ID-road-arms","r":["11"],"place":"Stack of crossarms","q":"Near a busy town in northern Sumatra, several ordinary poles carry three or four horizontal crossarms.","why":"Look around Langsa in northeastern Aceh. Check the next few poles. A single heavily equipped junction can have extra arms anywhere.","cat":"Poles"},
+{"c":"ID","id":"ID-road-ads","r":["21"],"place":"Metal service adverts","q":"An island city has clusters of small metal adverts fixed to utility poles reading SEDOT WC or MAMPET.","why":"On Batam these drain-service ads can appear in large numbers. Bintan also fits. The words are ordinary Indonesian, so use the concentration of metal signs.","cat":"Poles"},
+{"c":"ID","id":"ID-road-red","r":["21"],"place":"Dark red spike guards","q":"An island road has deep red spiked animal guards wrapped around the poles.","why":"Consider Bintan in the Riau Islands. Separate the painted spikes from ordinary red and white bands on the pole itself.","cat":"Poles"},
+{"c":"ID","id":"ID-road-siger","r":["18"],"place":"Crown on bridge ends","q":"A many-pointed golden crown repeats on red, black and yellow bridge ends and on street lights.","why":"The Siger headdress is a strong Lampung clue in southern Sumatra. Count the peaks on a clear example. Red, black and yellow paint alone is much weaker.","cat":"Guardrails","common":true},
+{"c":"ID","id":"ID-road-hex","r":["18"],"place":"Honeycomb and yellow rail","q":"A black and white honeycomb design covers the end block. The railing is yellow with black and white supports.","why":"Check Lampung. Look beyond the yellow rail to the hexagons. A Siger crown on the next gateway would reinforce the guess.","cat":"Guardrails"},
+{"c":"ID","id":"ID-road-redrail","r":["16"],"place":"Two red bands","q":"A white bridge end carries two red bands. Red rails continue between white uprights.","why":"Start in South Sumatra. The banded end and rail supports together are the useful part. National red and white decoration by itself tells you little.","cat":"Guardrails","common":true},
+{"c":"ID","id":"ID-road-flower","r":["16"],"place":"Floral bridge ends","q":"On Sumatra, a red and yellow flower pattern repeats on bridge ends. No pointed crown is visible.","why":"Check South Sumatra first. Look for petals around a centre. Farther south, Lampung often uses the same colours around a peaked Siger headdress.","cat":"Guardrails"},
+{"c":"ID","id":"ID-road-diagonal","r":["65"],"place":"Blue and yellow diagonals","q":"Oblique blue and yellow stripes cover the solid bridge ends. The colours alternate several times.","why":"Check North Kalimantan, particularly inland from Tanjung Selor. Solid blue and yellow panels with coloured posts are more typical of several eastern islands.","cat":"Guardrails"},
+{"c":"ID","id":"ID-road-sumba","r":["53"],"place":"Contrasting patterned panels","q":"Yellow and black end blocks flank panels with repeated white shapes on deep red or black. Dry pasture lies beyond.","why":"Try Sumba in East Nusa Tenggara. Check for clusters of very tall central roof peaks. Yellow and black hazard paint alone is widespread.","cat":"Guardrails"},
+{"c":"ID","id":"ID-road-scroll","r":["61","62","63","64","65"],"place":"Interlocking curves","q":"Elaborate paired hooks and curling painted forms repeat on a bridge and nearby gates.","why":"Dayak ornament is a lead for Kalimantan. Look for similar motifs on walls and poles. The pattern helps more at island scale than at provincial scale.","cat":"Guardrails"},
+{"c":"ID","id":"ID-road-sticks","r":["18","63"],"place":"Narrow painted stakes","q":"Thin sticks mark a road edge in a repeated line. Many have red and white paint.","why":"Lampung and southern South Kalimantan both use these narrow markers. Check whether nearby names begin with Way and look for a crown to favour Lampung.","cat":"Guardrails"},
+{"c":"ID","id":"ID-road-cassava","r":["18","32","33","34","35","36"],"place":"Cassava fields","q":"Low shrubs have hand-shaped leaves with long narrow lobes on bare branching stems.","why":"Look in Lampung and on Java. Search for more than a few plants in a garden. Way on stream signs combined with broad cassava fields strengthens the Lampung guess.","cat":"Crops"},
+{"c":"ID","id":"ID-road-cane","r":["33","34","35"],"place":"Cane belt","q":"Narrow arching leaves grow densely above tall segmented stalks. Dry straw hangs near their base among red-tile villages.","why":"Start in central or eastern Java. Compare maize, which has broader blades and obvious tassels. Canal banks around low, flooded plots suggest rice instead.","cat":"Crops","common":true},
+{"c":"ID","id":"ID-road-maize","r":["12","18","32","33","34","35","73"],"place":"Corn fields","q":"Large upright plants carry tassels above broad leaves in rows on dry ground.","why":"Consider Java, Lampung, North Sumatra or South Sulawesi. Corn is widespread. Combine it with roof materials, place names and several pole tops.","cat":"Crops"},
+{"c":"ID","id":"ID-road-teak","r":["33","35"],"place":"Teak plantations","q":"Tall trunks in regular rows rise into a canopy of unusually large, broad leaves.","why":"Check Central and East Java, especially if clay tile roofs recur. Individual teak trees grow on other islands. Small collection cups on trunks suggest rubber instead.","cat":"Crops"},
+{"c":"ID","id":"ID-road-rubber","r":["12","15","16","17","18","61","63"],"place":"Rubber plantations","q":"A slanting incision leads down to a small collecting cup on many trees in the same row.","why":"Look in northern and southern Sumatra or western and southern Kalimantan. Rubber often has pale straight trunks, but a line of tapping cups is better evidence.","cat":"Crops","common":true},
+{"c":"ID","id":"ID-road-cacao","r":["71","72","73","74","75","76","13"],"place":"Cacao trees","q":"Large ribbed pods grow directly on trunks or thick branches under broad leaves.","why":"Sulawesi and western Sumatra are good starting points. Look for rusty red new leaves on several trees. The attached pods help distinguish cacao from coffee.","cat":"Crops"},
+{"c":"ID","id":"ID-road-palmyra","r":["52","53","73"],"place":"Dense fan palms","q":"Round, compact crowns of stiff fan leaves stand above dry pasture and scattered scrub.","why":"Think of the Nusa Tenggara islands and drier South Sulawesi. Compare a tall palm with a much looser crown. Dry vegetation provides an important second clue.","cat":"Terrain","common":true},
+{"c":"ID","id":"ID-road-sugar","r":["71","72","73","74","75","76"],"place":"Sugar palms","q":"Several scattered palms have heavy dark fronds and long hanging fruit clusters. There are no straight plantation rows.","why":"Start on Sulawesi. These palms grow on other islands too. Compare the dark untidy crowns with the regular spacing of commercial oil palms.","cat":"Terrain"},
+{"id":"PH-road-rib","c":"PH","r":["13","03","04"],"place":"Fine grey ribs","q":"A short grey insulator looks almost solid. Many shallow ribs run closely together.","why":"Check Metro Manila and the urban belt on either side. The ribs barely interrupt the outline. Deep, separated saucers suggest a different fitting. Look for the ladder top on nearby streets.","common":false,"cat":"Poles"},
+{"id":"PH-road-neck","c":"PH","r":["08"],"place":"Three ribs and a long neck","q":"Three raised rings sit below a tall, narrow extension carrying the wire.","why":"Check Biliran and northwest Leyte. Count the three ridges below the extension. In Bohol the thick part sits below the insulator, closer to the crossarm.","common":false,"cat":"Poles"},
+{"id":"PH-road-cylinder","c":"PH","r":["01","08"],"place":"Four ridges on a cylinder","q":"Four ridges protrude slightly from a barrel-shaped insulator. There is very little air between them.","why":"Start in Ilocos Norte. Southern Biliran is an alternative. Check whether the four rims hug a solid cylinder. Four broad, clearly separated plates suggest the Davao Occidental clue.","common":false,"cat":"Poles"},
+{"id":"PH-road-gamu","c":"PH","r":["02"],"place":"GMI or GMU on a box","q":"Two black boxes attached to nearby poles read GMI and GMU. Both strings are repeated down the street.","why":"Try Gamu in Isabela, on the Cagayan valley floor. Pole boxes sometimes shorten the municipality and sometimes include a province initial. Confirm on a school sign. There is no universal codebook.","common":true,"cat":"Poles"},
+{"id":"PH-road-abra","c":"PH","r":["14"],"place":"BGE on a box","q":"Small white boxes have the letters BGE in large print above a line of numbers.","why":"Check Bangued in Abra, inland from Ilocos Sur. Look for another box or a barangay address. The equipment colour itself is widespread.","common":false,"cat":"Poles"},
+{"id":"ID-road-offset","c":"ID","r":["11","12","13","14","15","16","17","18","73","76","74"],"place":"Offset arm with two braces","q":"On straight stretches, one end of the arm sticks out farther than the other. Two diagonal braces reach the shaft.","why":"Start with Sumatra or southern Sulawesi. This is a broad clue. Trace the metal bar to its ends. A centred arm carrying a shifted group of pins is a better lead for North Sumatra.","common":true,"cat":"Poles"},
+{"id":"ID-road-paintcode","c":"ID","r":["51"],"place":"Horizontal painted codes","q":"Short lines of lettering run across a blue rectangle painted directly on the shaft.","why":"Bali is worth checking. Focus on horizontal writing in a painted patch. Some patches are green. Look for a rectangular fitting at the top or a split gate along the street.","common":true,"cat":"Poles"},
+{"id":"ID-road-reverse","c":"ID","r":["71","72","73","74","75","76"],"place":"Flat face outwards","q":"Viewed from the side, the flat back of a metal channel faces away from the shaft. Its open edges point inward.","why":"Try Sulawesi. Normally the flat face lies against the pole. This is a close-up detail. If you cannot see the channel edges, check the fitting below the arm instead.","common":false,"cat":"Poles"},
+{"id":"ID-road-aframe","c":"ID","r":["61","62","63","64","65","52","53"],"place":"A-shaped support","q":"Several supports form a capital A, even where the wires continue straight.","why":"Compare Kalimantan with the Nusa Tenggara islands. Dry grass slopes and extra-long top braces favour the latter. A single reinforced bend has little value because wire tension can require a second leg anywhere.","common":false,"cat":"Poles"},
+{"id":"ID-road-greenlamp","c":"ID","r":["72"],"place":"Long green lamps","q":"Long green lamp arms extend from distribution poles. Several layers of forested mountains rise behind town.","why":"Try Ampana on the coast of Central Sulawesi. Check for the bay and overlapping ridges. A single green light gives little information.","common":false,"cat":"Poles"},
+{"id":"ID-road-blue","c":"ID","r":["72"],"place":"Blue shafts and fences","q":"Blue poles recur alongside blue-and-white fences and blue gateways. Raised homes are common.","why":"Look around Tolitoli on the northwest coast of Central Sulawesi. The repeated colour across several kinds of street furniture is the useful part. Blue paint on its own is weak.","common":false,"cat":"Poles"},
+{"id":"ID-road-power","c":"ID","r":["21"],"place":"Orange utility label","q":"An orange and white BRIGHT PLN label repeats on meter boxes and other electrical equipment.","why":"Check Batam in the Riau Islands. Read the word BRIGHT. PLN by itself is nationwide. Look for clusters of small metal plumbing ads on nearby posts.","common":false,"cat":"Poles"},
+{"id":"ID-road-cabinet","c":"ID","r":["21"],"place":"Two-tone electrical cabinets","q":"An island road features small blue-and-white cabinets attached to poles. Some have yellow doors instead.","why":"When choosing between Bintan and Batam, favour Bintan. Check for a dark red spike collar. Blue and yellow cabinets alone are common elsewhere in Indonesia.","common":false,"cat":"Poles"}
+];
+const stateNotes={
+ "01": "Look for rolling pine woods, red road cuts and humid lowlands farther south. An outline-shaped state route sign with a short Gulf Coast foot helps separate Alabama from Georgia.",
+ "02": "Long expanses of spruce or birch, broad gravel shoulders and steep snowy ranges fit southern Alaska. Check for tall snow stakes. Northern stretches can be nearly treeless.",
+ "04": "Branching saguaros and gravel yards are strong in the south. In the high country around Flagstaff the same state has pine forest and snow.",
+ "05": "Wooded limestone hills and pasture suggest the Ozarks in the north. Flat rice country in the east looks like Mississippi. Check the silhouette on state routes.",
+ "06": "Check wooden poles for three yellow bands, then look for green spade-shaped route markers. Dry golden slopes with isolated oaks help on the coast and in the foothills.",
+ "08": "Dry prairie meeting a high mountain wall is typical of the Front Range. In mountain towns look for high conifers, aspen and big changes in elevation.",
+ "09": "Fieldstone walls, wooded yards and painted clapboard put you in New England. State routes often use a plain white rectangle. Nearby New York uses a more ornate shield.",
+ "10": "On the Delmarva peninsula expect flat sandy fields and stands of pine. A plain circular state route marker helps separate Delaware from Maryland’s more elaborate sign.",
+ "12": "Very flat roads, palms, drainage canals and frequent screened lanais fit peninsular Florida. Look for the panhandle and long peninsula on state route signs.",
+ "13": "Rust-red banks, pines and rolling subdivisions fit the Piedmont. Look for a state outline that is broad across the north with a sloping eastern side.",
+ "15": "Steep green volcanic ridges and tropical growth are common on windward slopes. Repeated Hawaiian vowel combinations and words with very few consonant clusters are more useful in towns.",
+ "16": "Pair irrigated fields beside dry hills with a long, narrow panhandle on a state route shield. North Idaho can instead resemble wooded eastern Washington.",
+ "17": "Look for level corn and soybean land crossed by straight grid roads. A plain white rectangle with a black route number is useful alongside the farmland.",
+ "18": "Corn, soybeans, farm silos and patches of woodland overlap with Ohio. Check for simple square route signs instead of Ohio’s state silhouette.",
+ "19": "Gently rolling cropland can extend to every horizon. Pale concrete roads, grain elevators and numbered rural roads reinforce a Corn Belt guess.",
+ "20": "Wheat, grassland and a very straight grid are common in the west. Check for a sunflower around a state route number or white strips below rural stop signs.",
+ "21": "Fenced pastures, dark plank fences and low stone walls fit the Bluegrass. Eastern Kentucky is steeper and much more forested, like West Virginia.",
+ "22": "Look for canals, cypress swamps, elevated homes and live oaks with moss. Parish on a local government sign is an especially useful separator.",
+ "23": "Dark evergreens, rocky shore, older wood-sided houses and lobster businesses fit coastal Maine. Inland roads have much denser forest.",
+ "24": "Tidal inlets and farmland mix east of the Chesapeake. Look for the black design across the top of state route signs. The west can look Appalachian.",
+ "25": "Look for small town greens, white steeples and tightly spaced wood houses. Cape Cod adds low grey shingled houses and scrubby coastal vegetation.",
+ "26": "Check for signal heads suspended over intersections and signs carried on two posts. A black M above a number inside a white diamond is a strong confirmation.",
+ "27": "Glacial lakes, wooded fringes and farmland are a starting point. Check the stop sign’s post for a small black and white horizontal marker.",
+ "28": "Long straight roads through broad cultivated flats fit the Delta. In the east, pine woods return. Look for levees and wide drainage ditches as a second cue.",
+ "29": "Pasture and oak-covered hills overlap with Arkansas. Single or doubled letters on rectangular supplemental route signs are particularly useful.",
+ "30": "Big open valleys can run right up to rocky mountains. Check the roadside for white diamond reflectors on dark posts. South Dakota also uses them.",
+ "31": "The Sandhills have smooth grassy dunes, very little exposed rock and sparse settlement. Eastern Nebraska looks more like Iowa’s corn country.",
+ "32": "Repeated bare ranges separated by long, flat sage-covered valleys fit the Great Basin. Look for thin reflector posts with dark-bordered white panels.",
+ "33": "Wooded slopes, stone walls and painted timber buildings overlap with Vermont. A rock profile in the top of a state route sign is a stronger clue.",
+ "34": "Look for jughandle turn signs on divided commercial roads. A black number in a white circle is useful when combined with dense suburbia or sandy pine woods.",
+ "35": "Adobe walls, flat roofs with protruding beams and dry high country suggest New Mexico. A red Zia sun around a route number is an excellent check.",
+ "36": "Look for small green reference markers with three rows of digits. Upstate, dairy barns and rolling wooded hills are common. Check for the distinctive crown-shaped route shield.",
+ "37": "Red Piedmont soil gives way to pine country toward the coast. Check green street blades for block numbers and arrows, then look for diamond route signs.",
+ "38": "Look for rolling open fields, shelterbelts and scattered shallow ponds. Oil equipment fits the west. Diamond reflectors by themselves also suggest neighboring states.",
+ "39": "Compare open crop fields in the west with wooded hills in the southeast. Look for a route number inside a white state outline with a wavy lower edge.",
+ "40": "Red dirt, low scrub oaks, oil pumps and a square road grid are useful together. Look for a state route shape with a long thin panhandle to the left.",
+ "41": "An older sign reading only SPEED above a number is useful. Wet evergreens fit the west, but dry sage is normal east of the Cascades.",
+ "42": "Look for keystone shapes on route signs and town markers. Long wooded ridges, farms in valleys and older brick towns often occur together.",
+ "44": "Stone walls and shingled houses fit coastal New England. Signs for beaches, small harbors and salt ponds in close succession strengthen a southern Rhode Island guess.",
+ "45": "Broad salt marshes, long low bridges, palmettos and hanging moss fit the Lowcountry. Verify with local text because coastal Georgia looks very similar.",
+ "46": "White diamond reflectors occur on many open prairie roads. Pale eroded badlands and isolated pine-covered hills are useful in the west.",
+ "47": "Wooded rolling ridges, pasture and limestone cuts are common in the middle of the state. Look for triangular primary route markers to distinguish nearby Kentucky.",
+ "48": "Broad paved shoulders, coarse chip seal, bands on signposts and FM or RM roads work well together. East Texas can look like Louisiana.",
+ "49": "Watch for street names built from numbers and compass directions and a beehive route shield. Red sandstone canyon country is concentrated in the south.",
+ "50": "Farm meadows enclosed by forested hills, dairy barns, white villages and occasional covered bridges fit Vermont. Look for green state route signs.",
+ "51": "Long parallel ridges and pastures show up in the west. At rural turns watch for small white secondary route signs with black numbers in circles.",
+ "53": "Dense, wet conifers fit the west and dry irrigated cropland the east. A white portrait silhouette behind a route number identifies Washington.",
+ "54": "Narrow valleys, steep forest right beside the road and homes following a creek are common. Look for county route numbers written like fractions.",
+ "55": "Look for lettered county routes, marked ATV roads and colored address blades near driveways. Dairy barns and wooded lake country support the guess.",
+ "56": "Dry sage flats, wind or snow fences and distant high ranges are common. Watch for white circular reflectors on slender dark posts."
+},anchorNames={
+ "US": {
+  "47": "Nashville",
+  "08": "Colorado Springs",
+  "35": "Albuquerque",
+  "02": "Anchorage",
+  "22": "New Orleans",
+  "23": "Portland",
+  "50": "Burlington",
+  "15": "Honolulu",
+  "01": "Birmingham",
+  "04": "Tucson",
+  "05": "Little Rock",
+  "06": "San Diego",
+  "09": "Hartford",
+  "10": "Wilmington",
+  "12": "Miami",
+  "13": "Atlanta",
+  "16": "Boise",
+  "17": "Chicago",
+  "18": "Indianapolis",
+  "19": "Des Moines",
+  "20": "Wichita",
+  "21": "Lexington",
+  "24": "Baltimore",
+  "25": "Boston",
+  "26": "Detroit",
+  "27": "Minneapolis",
+  "28": "Jackson",
+  "29": "St. Louis",
+  "30": "Billings",
+  "31": "Omaha",
+  "32": "Las Vegas",
+  "33": "Manchester",
+  "34": "Trenton",
+  "36": "Albany",
+  "37": "Charlotte",
+  "38": "Fargo",
+  "39": "Columbus",
+  "40": "Oklahoma City",
+  "41": "Portland",
+  "42": "Pittsburgh",
+  "44": "Providence",
+  "45": "Columbia",
+  "46": "Sioux Falls",
+  "48": "Austin",
+  "49": "Salt Lake City",
+  "51": "Richmond",
+  "53": "Seattle",
+  "54": "Charleston",
+  "55": "Milwaukee",
+  "56": "Cheyenne"
+ },
+ "ID": {
+  "11": "Aceh Besar",
+  "12": "Deli Serdang",
+  "13": "Agam",
+  "14": "Kampar",
+  "15": "Muaro Jambi",
+  "16": "Banyuasin",
+  "17": "Rejang Lebong",
+  "18": "Pesawaran",
+  "19": "Belitung Timur",
+  "21": "Bintan",
+  "31": "Kota Administrasi Jakarta Pusat",
+  "32": "Garut",
+  "33": "Banyumas",
+  "34": "Sleman",
+  "35": "Banyuwangi",
+  "36": "Pandeglang",
+  "51": "Gianyar",
+  "52": "Lombok Tengah",
+  "53": "Manggarai Barat",
+  "61": "Kubu Raya",
+  "62": "Kotawaringin Timur",
+  "63": "Banjar",
+  "64": "Kutai Kartanegara",
+  "65": "Bulungan",
+  "71": "Minahasa",
+  "72": "Donggala",
+  "73": "Gowa",
+  "74": "Konawe",
+  "75": "Boalemo",
+  "76": "Polewali Mandar",
+  "81": "Maluku Tengah",
+  "82": "Halmahera Barat",
+  "91-A": "Biak Numfor",
+  "91-B": "Jayawijaya",
+  "91-C": "Merauke",
+  "91-D": "Mimika",
+  "92-A": "Manokwari",
+  "92-B": "Raja Ampat"
  }
-], SOURCES={
- "TR-001": [
-  "Rize Tea culture 4532.jpg",
-  "Dosseman",
-  "CC BY-SA 4.0",
-  "https://commons.wikimedia.org/wiki/File:Rize_Tea_culture_4532.jpg"
- ],
- "TR-002": [
-  "Tanzimat St., Kadıköy.jpg",
-  "Adem",
-  "CC BY 4.0",
-  "https://commons.wikimedia.org/wiki/File:Tanzimat_St.%2C_Kad%C4%B1k%C3%B6y.jpg"
- ],
- "TR-003": [
-  "Tuz Gölü 2.jpg",
-  "Wokege",
-  "CC0 1.0",
-  "https://commons.wikimedia.org/wiki/File:Tuz_G%C3%B6l%C3%BC_2.jpg"
- ],
- "TR-004": [
-  "Amasya river houses and tombs from SW (1993) 01a.jpg",
-  "Mark Landon",
-  "CC BY 4.0",
-  "https://commons.wikimedia.org/wiki/File:Amasya_river_houses_and_tombs_from_SW_(1993)_01a.jpg"
- ],
- "TR-005": [
-  "Kale-Demre 26 09 2003 Demre Gewächshäuser.jpg",
-  "Volker Höhfeld",
-  "CC BY-SA 4.0",
-  "https://commons.wikimedia.org/wiki/File:Kale-Demre_26_09_2003_Demre_Gew%C3%A4chsh%C3%A4user.jpg"
- ],
- "TR-006": [
-  "Iğdır'dan Kışın Ağrı Dağı'nın Görünümü.jpg",
-  "Sabri76",
-  "Public domain",
-  "https://commons.wikimedia.org/wiki/File:I%C4%9Fd%C4%B1r'dan_K%C4%B1%C5%9F%C4%B1n_A%C4%9Fr%C4%B1_Da%C4%9F%C4%B1'n%C4%B1n_G%C3%B6r%C3%BCn%C3%BCm%C3%BC.jpg"
- ],
- "TR-007": [
-  "Konya'da levha 20210310 150610 03.jpg",
-  "Satirdan kahraman",
-  "CC0 1.0",
-  "https://commons.wikimedia.org/wiki/File:Konya'da_levha_20210310_150610_03.jpg"
- ],
- "TR-008": [
-  "Traditional Houses in Safranbolu - 2014.10 - panoramio.jpg",
-  "rheins",
-  "CC BY 3.0",
-  "https://commons.wikimedia.org/wiki/File:Traditional_Houses_in_Safranbolu_-_2014.10_-_panoramio.jpg"
- ],
- "TR-009": [
-  "Gulf of Antalya and the Taurus Mountains from the cliffs - October 2025.jpg",
-  "Tetiana Stepanets",
-  "CC BY-SA 4.0",
-  "https://commons.wikimedia.org/wiki/File:Gulf_of_Antalya_and_the_Taurus_Mountains_from_the_cliffs_-_October_2025.jpg"
- ],
- "TR-010": [
-  "Landscape with Outer Walls - Ani (Ancient Armenian Capital) - Near Kars - Turkey - 01 (5812409140).jpg",
-  "Adam Jones from Kelowna, BC, Canada",
-  "CC BY-SA 2.0",
-  "https://commons.wikimedia.org/wiki/File:Landscape_with_Outer_Walls_-_Ani_(Ancient_Armenian_Capital)_-_Near_Kars_-_Turkey_-_01_(5812409140).jpg"
- ],
- "TR-011": [
-  "Hazelnut orchard, Giresun 02.jpg",
-  "Zeynel Cebeci",
-  "CC BY-SA 4.0",
-  "https://commons.wikimedia.org/wiki/File:Hazelnut_orchard%2C_Giresun_02.jpg"
- ],
- "TR-012": [
-  "Bosphorus Bridge in 2026.jpg",
-  "Joseolgon",
-  "CC BY 4.0",
-  "https://commons.wikimedia.org/wiki/File:Bosphorus_Bridge_in_2026.jpg"
- ],
- "TR-013": [
-  "Göreme Surroundings Fairy Chimneys.jpg",
-  "OzzOnTheRoad",
-  "CC BY-SA 4.0",
-  "https://commons.wikimedia.org/wiki/File:G%C3%B6reme_Surroundings_Fairy_Chimneys.jpg"
- ],
- "TR-014": [
-  "TramEskişehir (2).jpg",
-  "CeeGee",
-  "CC BY-SA 4.0",
-  "https://commons.wikimedia.org/wiki/File:TramEski%C5%9Fehir_(2).jpg"
- ],
- "TR-015": [
-  "Diyarbakır surları.jpg",
-  "İbrahimtrn00",
-  "CC BY-SA 4.0",
-  "https://commons.wikimedia.org/wiki/File:Diyarbak%C4%B1r_surlar%C4%B1.jpg"
- ],
- "TR-016": [
-  "Uzungöl, Trabzon.jpg",
-  "Ozbakanelwan",
-  "CC BY-SA 4.0",
-  "https://commons.wikimedia.org/wiki/File:Uzung%C3%B6l%2C_Trabzon.jpg"
- ],
- "TR-017": [
-  "Skyline of Ankara at golden hour - January 2023.jpg",
-  "Tetiana Stepanets",
-  "CC BY-SA 4.0",
-  "https://commons.wikimedia.org/wiki/File:Skyline_of_Ankara_at_golden_hour_-_January_2023.jpg"
- ],
- "TR-018": [
-  "Süphan Dağı Süphan Mountain.jpg",
-  "Ecehanarslan",
-  "CC BY-SA 4.0",
-  "https://commons.wikimedia.org/wiki/File:S%C3%BCphan_Da%C4%9F%C4%B1_S%C3%BCphan_Mountain.jpg"
- ],
- "TR-019": [
-  "İzmir Clock Tower 1.jpg",
-  "Dudva",
-  "CC BY-SA 4.0",
-  "https://commons.wikimedia.org/wiki/File:%C4%B0zmir_Clock_Tower_1.jpg"
- ],
- "TR-020": [
-  "Urfa-Harran Ovası 25 09 1989 ohne GAP-Bewässerung.jpg",
-  "Volker Höhfeld",
-  "CC BY-SA 4.0",
-  "https://commons.wikimedia.org/wiki/File:Urfa-Harran_Ovas%C4%B1_25_09_1989_ohne_GAP-Bew%C3%A4sserung.jpg"
- ],
- "TR-021": [
-  "Mount Erciyes from Kayseri 01.jpg",
-  "MirkoS18",
-  "CC BY-SA 4.0",
-  "https://commons.wikimedia.org/wiki/File:Mount_Erciyes_from_Kayseri_01.jpg"
- ],
- "TR-022": [
-  "Mardin - View of town and nearby country 2364.jpg",
-  "Dosseman",
-  "CC BY-SA 4.0",
-  "https://commons.wikimedia.org/wiki/File:Mardin_-_View_of_town_and_nearby_country_2364.jpg"
- ],
- "TR-023": [
-  "00 3385 Akdamar Island - Lake Van.jpg",
-  "W. Bulach",
-  "CC BY-SA 4.0",
-  "https://commons.wikimedia.org/wiki/File:00_3385_Akdamar_Island_-_Lake_Van.jpg"
- ],
- "TR-024": [
-  "Street signs in Ankara 20220224 152010.jpg",
-  "Jelican9",
-  "CC BY-SA 4.0",
-  "https://commons.wikimedia.org/wiki/File:Street_signs_in_Ankara_20220224_152010.jpg"
- ],
- "TR-025": [
-  "Pamukkale 1998 05.jpg",
-  "LBM1948",
-  "CC BY-SA 4.0",
-  "https://commons.wikimedia.org/wiki/File:Pamukkale_1998_05.jpg"
- ],
- "PH-001": [
-  "Mayon Volcano 20240707.jpg",
-  "Juntivi",
-  "CC BY-SA 4.0",
-  "https://commons.wikimedia.org/wiki/File:Mayon_Volcano_20240707.jpg"
- ],
- "PH-002": [
-  "Banaue Rice Terraces - Banaue, Ifugao.jpg",
-  "Ian B. Alvarez",
-  "CC BY-SA 4.0",
-  "https://commons.wikimedia.org/wiki/File:Banaue_Rice_Terraces_-_Banaue%2C_Ifugao.jpg"
- ],
- "PH-003": [
-  "Bohol - Chocolate Hills.jpg",
-  "Theglennpalacio",
-  "CC BY-SA 4.0",
-  "https://commons.wikimedia.org/wiki/File:Bohol_-_Chocolate_Hills.jpg"
- ],
- "PH-004": [
-  "Calle Crisologo in Vigan, Ilocos Sur Philippines.jpg",
-  "Malousmagno",
-  "CC BY-SA 4.0",
-  "https://commons.wikimedia.org/wiki/File:Calle_Crisologo_in_Vigan%2C_Ilocos_Sur_Philippines.jpg"
- ],
- "PH-005": [
-  "Downtown Davao City.jpg",
-  "Herbertkikoy",
-  "CC BY-SA 4.0",
-  "https://commons.wikimedia.org/wiki/File:Downtown_Davao_City.jpg"
- ],
- "PH-006": [
-  "Jeepney in Cebu City route 04L Lahug-JY-Ayala-SM January 2021.jpg",
-  "Martin Michlmayr",
-  "CC BY-SA 4.0",
-  "https://commons.wikimedia.org/wiki/File:Jeepney_in_Cebu_City_route_04L_Lahug-JY-Ayala-SM_January_2021.jpg"
- ],
- "PH-007": [
-  "MRT-3 Train Taft Avenue 1.jpg",
-  "Mithril Cloud at English Wikipedia",
-  "CC BY-SA 3.0",
-  "https://commons.wikimedia.org/wiki/File:MRT-3_Train_Taft_Avenue_1.jpg"
- ],
- "PH-008": [
-  "Zamboanga vinta boats along RT Lim Boulevard 07 (Zamboanga City; 10-06-2023).jpg",
-  "Patrickroque01",
-  "CC BY-SA 4.0",
-  "https://commons.wikimedia.org/wiki/File:Zamboanga_vinta_boats_along_RT_Lim_Boulevard_07_(Zamboanga_City%3B_10-06-2023).jpg"
- ],
- "PH-009": [
-  "Limestone island in Bacuit Bay, El Nido, Palawan, Philippines.jpg",
-  "Vyacheslav Argenberg",
-  "CC BY 4.0",
-  "https://commons.wikimedia.org/wiki/File:Limestone_island_in_Bacuit_Bay%2C_El_Nido%2C_Palawan%2C_Philippines.jpg"
- ],
- "PH-010": [
-  "Baguio skyline - residential villages (Baguio, Benguet)(2018-02-25).jpg",
-  "Patrickroque01, English Wikipedia",
-  "CC BY-SA 4.0",
-  "https://commons.wikimedia.org/wiki/File:Baguio_skyline_-_residential_villages_(Baguio%2C_Benguet)(2018-02-25).jpg"
- ],
- "PH-011": [
-  "Batanes Chavayan Village.jpg",
-  "EMMAN A. FORONDA",
-  "CC BY-SA 4.0",
-  "https://commons.wikimedia.org/wiki/File:Batanes_Chavayan_Village.jpg"
- ],
- "PH-012": [
-  "Bangui windmills.jpg",
-  "Iandelgado",
-  "CC BY-SA 3.0",
-  "https://commons.wikimedia.org/wiki/File:Bangui_windmills.jpg"
- ],
- "RU-001": [
-  "VladivostokGoldenHorn.jpg",
-  "Роберт Рэй",
-  "CC0 1.0",
-  "https://commons.wikimedia.org/wiki/File:VladivostokGoldenHorn.jpg"
- ],
- "RU-002": [
-  "Irkutsk, Russia (29053377641).jpg",
-  "Sergio Tittarini from Shanghai, China",
-  "CC BY 2.0",
-  "https://commons.wikimedia.org/wiki/File:Irkutsk%2C_Russia_(29053377641).jpg"
- ],
- "RU-003": [
-  "Petropavlovsk-Kamchatsky, Lake Kultuchnoye, city center.jpg",
-  "Nikita Zhuravlev",
-  "CC BY-SA 4.0",
-  "https://commons.wikimedia.org/wiki/File:Petropavlovsk-Kamchatsky%2C_Lake_Kultuchnoye%2C_city_center.jpg"
- ],
- "RU-004": [
-  "Kazan Kulsharif.jpg",
-  "Ncnever",
-  "CC BY-SA 2.5",
-  "https://commons.wikimedia.org/wiki/File:Kazan_Kulsharif.jpg"
- ],
- "RU-005": [
-  "Spb 06-2012 Griboedov Canal.jpg",
-  "A.Savin",
-  "CC BY-SA 3.0",
-  "https://commons.wikimedia.org/wiki/File:Spb_06-2012_Griboedov_Canal.jpg"
- ],
- "RU-006": [
-  "Morskoi vokzal Sochi, Russia.jpg",
-  "Жанетта Багаджиян",
-  "CC BY-SA 4.0",
-  "https://commons.wikimedia.org/wiki/File:Morskoi_vokzal_Sochi%2C_Russia.jpg"
- ],
- "RU-007": [
-  "Murmansk - view from hills.jpg",
-  "Separation51",
-  "CC BY-SA 3.0",
-  "https://commons.wikimedia.org/wiki/File:Murmansk_-_view_from_hills.jpg"
- ],
- "RU-008": [
-  "Moscow Kotelnicheskaya Embankment Building 2024-08 1724102898.jpg",
-  "Safa.daneshvar",
-  "CC BY 4.0",
-  "https://commons.wikimedia.org/wiki/File:Moscow_Kotelnicheskaya_Embankment_Building_2024-08_1724102898.jpg"
- ],
- "RU-009": [
-  "Mountains of dagestan.jpg",
-  "Vladislav Bychkov Petrovich",
-  "CC BY 4.0",
-  "https://commons.wikimedia.org/wiki/File:Mountains_of_dagestan.jpg"
- ],
- "RU-010": [
-  "Yakutsk flat 14-7 building on permafrost.jpg",
-  "Zwiet150",
-  "CC BY 3.0",
-  "https://commons.wikimedia.org/wiki/File:Yakutsk_flat_14-7_building_on_permafrost.jpg"
- ],
- "RU-011": [
-  "Novosibirsk Ob.jpg",
-  "User:Aladux",
-  "CC BY-SA 3.0",
-  "https://commons.wikimedia.org/wiki/File:Novosibirsk_Ob.jpg"
- ],
- "RU-012": [
-  "Kaliningrad - Fishery Village view from water.jpg",
-  "Alexander Grebenkov",
-  "CC BY 3.0",
-  "https://commons.wikimedia.org/wiki/File:Kaliningrad_-_Fishery_Village_view_from_water.jpg"
- ],
- "FR-001": [
-  "Mellionnec - panneau d'entrée bilingue.jpg",
-  "Skimel",
-  "CC BY-SA 4.0",
-  "https://commons.wikimedia.org/wiki/File:Mellionnec_-_panneau_d'entr%C3%A9e_bilingue.jpg"
- ],
- "FR-002": [
-  "Houses in Petite Venise 1.jpg",
-  "Einaz80",
-  "CC BY-SA 4.0",
-  "https://commons.wikimedia.org/wiki/File:Houses_in_Petite_Venise_1.jpg"
- ],
- "FR-003": [
-  "France Provence lavender fields.jpg",
-  "Dmytro Ivashchenko",
-  "CC BY-SA 4.0",
-  "https://commons.wikimedia.org/wiki/File:France_Provence_lavender_fields.jpg"
- ],
- "FR-004": [
-  "Vineyard in St. Emilion, France.jpg",
-  "Bahugala",
-  "CC BY 2.0",
-  "https://commons.wikimedia.org/wiki/File:Vineyard_in_St._Emilion%2C_France.jpg"
- ],
- "FR-005": [
-  "Lille — Maisons à l'entrée de la rue Jeanne d'Arc.jpg",
-  "Jpcuvelier",
-  "CC BY-SA 4.0",
-  "https://commons.wikimedia.org/wiki/File:Lille_%E2%80%94_Maisons_%C3%A0_l'entr%C3%A9e_de_la_rue_Jeanne_d'Arc.jpg"
- ],
- "FR-006": [
-  "Street sign avenue de Tourville Paris.jpg",
-  "Jastrow",
-  "CC BY 3.0",
-  "https://commons.wikimedia.org/wiki/File:Street_sign_avenue_de_Tourville_Paris.jpg"
- ],
- "FR-007": [
-  "Etretat beach and cliffs.JPG",
-  "Demeester",
-  "CC BY-SA 3.0",
-  "https://commons.wikimedia.org/wiki/File:Etretat_beach_and_cliffs.JPG"
- ],
- "FR-008": [
-  "France Agen maison en brique.jpg",
-  "John Seb Barber from Leeds, UK",
-  "CC BY 2.0",
-  "https://commons.wikimedia.org/wiki/File:France_Agen_maison_en_brique.jpg"
- ],
- "FR-009": [
-  "Eurotram Strasbourg Langstross tram A (2004).jpg",
-  "C. Horwitz",
-  "CC BY-SA 3.0",
-  "https://commons.wikimedia.org/wiki/File:Eurotram_Strasbourg_Langstross_tram_A_(2004).jpg"
- ],
- "FR-010": [
-  "View of Clermont-Ferrand with its black cathedral.jpg",
-  "Thibdx",
-  "CC BY 4.0",
-  "https://commons.wikimedia.org/wiki/File:View_of_Clermont-Ferrand_with_its_black_cathedral.jpg"
- ],
- "FR-011": [
-  "Citadel and cliffs of Bonifacio.jpg",
-  "Einaz80",
-  "CC BY-SA 4.0",
-  "https://commons.wikimedia.org/wiki/File:Citadel_and_cliffs_of_Bonifacio.jpg"
- ],
- "FR-012": [
-  "Château de la Loire - Chambord.jpg",
-  "Capucine Jacquotte",
-  "CC BY-SA 3.0",
-  "https://commons.wikimedia.org/wiki/File:Ch%C3%A2teau_de_la_Loire_-_Chambord.jpg"
- ]
-}, LINKS={
- "TR": [
-  [
-   "6857bcf673045641271a96df",
-   "Regional clues · RMRG and contributors"
-  ],
-  [
-   "676f42551d0a37970a864bfe",
-   "Turkey · BabeLincoln"
-  ]
- ],
- "PH": [
-  [
-   "678821e4ea6d67d630d365f8",
-   "Philippines · Oliver"
-  ],
-  [
-   "672c29044d6bde5fefe6a013",
-   "Philippine provinces · όլδօ"
-  ]
- ],
- "FR": [
-  [
-   "6813e19f970c7b33d310fa43",
-   "France · Benoît M"
-  ],
-  [
-   "680e2a29fb0f32a9e2bc9097",
-   "France · Major Bajor"
-  ]
- ],
- "RU": [
-  [
-   "6447040b0517cbd5807a5145",
-   "Russia · Illusion"
-  ],
-  [
-   "66ab2cd85d18e95700fa096c",
-   "Russia+ · bones"
-  ]
- ],
- "US": [
-  [
-   "675dda62d4778cbeacd16ed2",
-   "USA · Vincent Skerved"
-  ]
- ],
- "ID": [
-  [
-   "674e3a3ec04532f1eaa44d77",
-   "All regencies · Indonesia"
-  ],
-  [
-   "674e385e870a32eb46e7d5aa",
-   "Java · local names"
-  ],
-  [
-   "673cdb583c4833f95fc2ae16",
-   "Sumatra · local names"
-  ]
- ]
-}, LEGAL="MIT License\n\nCopyright (c) James Faeldon.\n\nPermission is hereby granted, free of charge, to any person obtaining a copy\nof this software and associated documentation files (the \"Software\"), to deal\nin the Software without restriction, including without limitation the rights\nto use, copy, modify, merge, publish, distribute, sublicense, and/or sell\ncopies of the Software, and to permit persons to whom the Software is\nfurnished to do so, subject to the following conditions:\n\nThe above copyright notice and this permission notice shall be included in all\ncopies or substantial portions of the Software.\n\nTHE SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR\nIMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,\nFITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE\nAUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER\nLIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,\nOUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE\nSOFTWARE.\n\n\nCopyright 2014 The DM Sans Project Authors (https://github.com/googlefonts/dm-fonts)\n\nThis Font Software is licensed under the SIL Open Font License, Version 1.1.\nThis license is copied below, and is also available with a FAQ at:\nhttps://scripts.sil.org/OFL\n\n\n-----------------------------------------------------------\nSIL OPEN FONT LICENSE Version 1.1 - 26 February 2007\n-----------------------------------------------------------\n\nPREAMBLE\nThe goals of the Open Font License (OFL) are to stimulate worldwide\ndevelopment of collaborative font projects, to support the font creation\nefforts of academic and linguistic communities, and to provide a free and\nopen framework in which fonts may be shared and improved in partnership\nwith others.\n\nThe OFL allows the licensed fonts to be used, studied, modified and\nredistributed freely as long as they are not sold by themselves. The\nfonts, including any derivative works, can be bundled, embedded, \nredistributed and/or sold with any software provided that any reserved\nnames are not used by derivative works. The fonts and derivatives,\nhowever, cannot be released under any other type of license. The\nrequirement for fonts to remain under this license does not apply\nto any document created using the fonts or their derivatives.\n\nDEFINITIONS\n\"Font Software\" refers to the set of files released by the Copyright\nHolder(s) under this license and clearly marked as such. This may\ninclude source files, build scripts and documentation.\n\n\"Reserved Font Name\" refers to any names specified as such after the\ncopyright statement(s).\n\n\"Original Version\" refers to the collection of Font Software components as\ndistributed by the Copyright Holder(s).\n\n\"Modified Version\" refers to any derivative made by adding to, deleting,\nor substituting -- in part or in whole -- any of the components of the\nOriginal Version, by changing formats or by porting the Font Software to a\nnew environment.\n\n\"Author\" refers to any designer, engineer, programmer, technical\nwriter or other person who contributed to the Font Software.\n\nPERMISSION & CONDITIONS\nPermission is hereby granted, free of charge, to any person obtaining\na copy of the Font Software, to use, study, copy, merge, embed, modify,\nredistribute, and sell modified and unmodified copies of the Font\nSoftware, subject to the following conditions:\n\n1) Neither the Font Software nor any of its individual components,\nin Original or Modified Versions, may be sold by itself.\n\n2) Original or Modified Versions of the Font Software may be bundled,\nredistributed and/or sold with any software, provided that each copy\ncontains the above copyright notice and this license. These can be\nincluded either as stand-alone text files, human-readable headers or\nin the appropriate machine-readable metadata fields within text or\nbinary files as long as those fields can be easily viewed by the user.\n\n3) No Modified Version of the Font Software may use the Reserved Font\nName(s) unless explicit written permission is granted by the corresponding\nCopyright Holder. This restriction only applies to the primary font name as\npresented to the users.\n\n4) The name(s) of the Copyright Holder(s) or the Author(s) of the Font\nSoftware shall not be used to promote, endorse or advertise any\nModified Version, except to acknowledge the contribution(s) of the\nCopyright Holder(s) and the Author(s) or with their explicit written\npermission.\n\n5) The Font Software, modified or unmodified, in part or in whole,\nmust be distributed entirely under this license, and must not be\ndistributed under any other license. The requirement for fonts to\nremain under this license does not apply to any document created\nusing the Font Software.\n\nTERMINATION\nThis license becomes null and void if any of the above conditions are\nnot met.\n\nDISCLAIMER\nTHE FONT SOFTWARE IS PROVIDED \"AS IS\", WITHOUT WARRANTY OF ANY KIND,\nEXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO ANY WARRANTIES OF\nMERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT\nOF COPYRIGHT, PATENT, TRADEMARK, OR OTHER RIGHT. IN NO EVENT SHALL THE\nCOPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER LIABILITY,\nINCLUDING ANY GENERAL, SPECIAL, INDIRECT, INCIDENTAL, OR CONSEQUENTIAL\nDAMAGES, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING\nFROM, OUT OF THE USE OR INABILITY TO USE THE FONT SOFTWARE OR FROM\nOTHER DEALINGS IN THE FONT SOFTWARE.\n";
+};

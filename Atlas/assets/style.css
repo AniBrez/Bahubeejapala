@@ -169,3 +169,59 @@
 .svExternal,.svLegal a,.svFrame a{color:#b7f775}
 @media(max-width:364px){.streetHub .tabs{gap:1px}.streetHub .tabs button{font-size:11px}.svPair{gap:5px}.svPair figcaption{padding:7px 2px}.svPair figcaption a,.svPair figcaption span:not(.svBrand){font-size:11px}}
 .svPair.svStack{grid-template-columns:minmax(0,1fr)}
+
+/* 2.0 shared guide layout */
+body{padding-top:env(safe-area-inset-top)}
+main{padding-bottom:calc(94px + env(safe-area-inset-bottom))}
+nav{padding-bottom:env(safe-area-inset-bottom)}
+.top{min-height:64px}
+.top h2{font-size:20px}
+.top h1{font-size:25px}
+.brand{font-size:17px}
+.launch{width:100%;text-align:left;border-radius:19px;padding:21px;background:linear-gradient(118deg,#193c40,#183035);border:1px solid #295157;margin:7px 0 3px}
+.launch strong{display:block;font-size:23px;margin:6px 0;letter-spacing:-.7px}
+.launch small{color:#bed1d2;font-weight:400}
+.launchIcon{height:42px;width:42px;display:grid;place-items:center;border-radius:50%;background:var(--l);color:#122514}
+.listPanel{background:#172126;border:1px solid #28373c;border-radius:16px;padding:0 15px}
+.guideRow{display:flex;text-align:left;gap:10px;width:100%;min-height:54px;padding:10px 0;border-bottom:1px solid #28363c;font-size:15px}
+.guideRow:last-child{border-bottom:0}
+.guideRow .grow{display:flex;align-items:center;gap:13px;overflow-wrap:anywhere}
+.guideRow .flag{font-size:23px;line-height:1.1}
+.guideRow small{font-size:13px;font-weight:400}
+.guideRow svg,.listbtn>svg{color:var(--m);width:17px}
+.home .guideRow{min-height:clamp(50px,7.1vh,68px);font-size:16px}
+.idStack p{font-size:15px;line-height:1.5;color:#c9d4d8;margin:12px 0}
+.idStack b{color:var(--w);margin-right:4px}
+.sceneGroups{margin-top:12px}
+.sceneGroups details{border-bottom:1px solid #2c393e}
+.sceneGroups summary,.language summary{cursor:pointer;min-height:51px;display:flex;align-items:center;font-weight:bold;font-size:15px}
+.sceneGroups summary small{margin-left:auto;font-weight:400}
+.sceneGroups summary:after,.language summary:after{content:'+';width:22px;text-align:right;color:var(--m);font-size:20px}
+.sceneGroups details[open] summary:after,.language details[open] summary:after{content:'−';color:var(--l)}
+.sceneGroups details[open] summary{color:var(--l)}
+.sceneGroups .guideRow{font-weight:400;min-height:45px}
+.sceneGroups .link{margin-bottom:10px}
+.deckPage .listbtn,.atlas .listbtn{gap:8px}
+.listbtn .grow{min-width:0;overflow-wrap:anywhere}
+.listbtn small{display:block;font-weight:400}
+.svTurn{display:flex;align-items:center;justify-content:space-between;margin:6px 0}
+.svTurn .link{min-height:38px;min-width:70px}
+.svExternal{display:block;padding:14px;background:#254345;text-align:center;border-radius:12px;font-weight:bold}
+.svNote p{margin:6px 0 0}
+.streetRound,.streetStudy,.identifyQuiz{padding-bottom:36px}
+.mapActions{margin:12px 0}
+.language{padding:16px;border-radius:18px;background:var(--p);margin:10px 0 6px}
+.glyphs{font-weight:bold;color:var(--l);font-size:30px;line-height:1.38;margin:10px 0}
+.language summary{justify-content:space-between;min-height:36px;margin-top:10px}
+.language .example{padding:11px;background:#121c20;border-radius:10px;font-size:14px}
+.allGlyphs{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:8px 0;text-align:center;font-size:16px;line-height:1.8}
+.textSign{font-size:clamp(19px,5.6vw,30px);overflow-wrap:anywhere;text-align:center}
+.quiz .sign,.detail .sign{min-height:74px;height:auto;padding:18px 12px}
+.quiz .map:not(.big){height:clamp(190px,35vh,380px)}
+.quiz.vnBlind .map:not(.big){height:clamp(270px,53vh,600px)}
+.quiz .clue{font-size:17px;line-height:1.4;margin-top:12px}
+.quiz .choice small:empty{display:none}
+.identifyQuiz .readsign strong{overflow-wrap:anywhere;font-size:clamp(23px,6.4vw,36px)}
+.identifyQuiz .choice{justify-content:center}
+.sheet .guideRow{margin:10px 0}
+@media(max-width:360px){.launch{padding:16px}.launch strong{font-size:20px}.top h2{font-size:17px}.brand{font-size:15px}.guideRow{font-size:14px}.allGlyphs{grid-template-columns:repeat(5,1fr)}}

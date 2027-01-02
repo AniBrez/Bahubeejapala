@@ -5,7 +5,7 @@ with ui() as p:
  p.on('pageerror',lambda e:errors.append(str(e)))
  ev=p.evaluate
  p.set_default_timeout(12000)
- p.get_by_text('Read Cyrillic').first.tap()
+ ev("go('scripts');startAcademy()")
  assert ev("view==='academy' && alphabet.map(x=>x.ru).join('')==='АБВГДЕЁЖЗИЙКЛМНОПРСТУФХЦЧШЩЪЫЬЭЮЯ'")
  assert ev("""republics.length===21 && republics.every((d,i)=>Number(d.k)===i+1&&d.cap.k===d.k) &&
  cities.length===100 && new Set(cities.map(d=>d.k)).size===83 && cities.filter(d=>d.major).length===16 &&
@@ -56,20 +56,5 @@ with ui() as p:
  assert not ev("$('#results').innerText.includes('Москва')||$('#results').innerText.includes('Moskva')")
  ev("closeSheet();selectRegion('77');grade(false)")
  assert ev("$('.answer').innerText.includes('Moskva') && $('.answer').innerText.includes('Moscow')")
- ev("advance(2);go('home');D.mode='guided';openRoads('PH')")
- for cc,expected in [('PH',[14,9,7,9]),('ID',[20,12,9,6])]:
-  ev("roadSwitch('"+cc+"')")
-  counts=ev("""()=>Object.keys(roadTopics).map(t=>{
-   roadChange(t);
-   if(document.documentElement.scrollWidth>innerWidth)throw Error('guide width '+t);
-   let list=roadSet();if(list.some(d=>d.extra||d.r.some(k=>!regionName(d.c,k))||d.pic&&!SOURCES[d.id]))throw Error(t);
-   if(document.querySelectorAll('.signalrow').length!==list.length)throw Error('rows');
-   $('.signalrow').click();goBack();if(view!=='roads')throw Error('return');
-   return list.length
-  })""")
-  print(cc,counts)
-  assert counts==expected
- ev("roadSwitch('PH');roadChange('Guardrails');D.mode='open';launch([byID['PH-road-bands']],'Shared');selectRegion('07');grade(false)")
- assert ev('session.results[0].ok')
  assert not errors,errors
- print('Reading, persistence, retry, search, map feedback and roadside guides passed.')
+ print('Reading, persistence, retry and search passed.')

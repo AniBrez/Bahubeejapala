@@ -1,6 +1,4 @@
 'use strict';
-NAMES.VN='Vietnam';
-LINKS.VN=[['68b7ff05f53f81ad9c215845','Vietnam · regional clues by trausi']];
 const vnR=MAPS.VN.r;
 // Modern map ID | locating cue | name used on signs, town, fixed line, historic plate prefixes.
 const vnRows=`12|Find the far northwest corner along China, north of Điện Biên.|Lai Châu,Lai Châu,213,25
@@ -62,10 +60,9 @@ vnCards.push({id:'VN-old-hue',c:'VN',r:['46'],vnKind:'old',cat:vnLabels.old,plac
 const vnNorth='01 04 08 11 12 14 15 19 20 22 24 25 31 33 37',vnCentral='38 40 42 44 46 48 51 52 66 56 68',vnSouth='75 79 80 82 86 91 92 96';
 const vnDelta='82 86 91 92 96 80',vnRed='01 24 31 33 37 25',vnHill='11 12 14 15 08';
 function vnLesson(cat,rows){
- for(const [art,ids,place,q,why,importance,pic] of rows){
+ for(const [art,ids,place,q,why,importance] of rows){
   const card={id:'VN-road-'+art,c:'VN',r:ids.split(' '),cat,place,q,why,common:!!importance,pattern:true,vnKind:'visual'};
-  if(pic){card.pic=pic;card.specimen=true;SOURCES[card.id]=SOURCES[pic]||plants[pic]}
-  else card.art=art;
+  card.art=art;
   vnCards.push(card)
  }
 }
@@ -146,4 +143,8 @@ vnLesson('Highways',[
  ['road51','75 79','Industrial road to the sea','QL51 points south towards Bà Rịa and Vũng Tàu, with container depots along the road.','Check the corridor from Biên Hòa in Đồng Nai to the coast. The old Bà Rịa–Vũng Tàu end now maps to Hồ Chí Minh City.'],
  ['road91','92 91','Western Mekong corridor','A QL91 sign lists Long Xuyên and Châu Đốc. Canals parallel the road.','Follow the Hậu River from Cần Thơ northwest through An Giang. The corridor to the Cambodian border is a stronger clue than the general delta landscape.']
 ]);
-CARDS.push(...vnCards);
+for(const c of vnCards){
+ if(c.vnKind==='visual'){if(vnSigns[c.art])c.sign=vnSigns[c.art].join(' · ')}
+ else c.sign=c.art;
+ delete c.art;CARDS.push(c)
+}
